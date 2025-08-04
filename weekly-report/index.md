@@ -3,123 +3,97 @@ title: 科技服務資訊週記
 description: AI 自動彙整的科技服務官方資訊週報，使用 Manus Plus ，希望每週一更新。
 ---
 
-# 2025-08-02 科技服務資訊週記
+# 2025-08-04 科技服務資訊週記
 
-**作者：Manus AI 　報告日期：2025-08-02**
-
----
+**報告期間：2025-07-20 至 2025-08-04**  
+**目標讀者：程式設計師**  
+**撰寫者：Manus AI**
 
 ## 總結
 
-本週科技界呈現出多元化的創新發展態勢，**AI 技術**持續在各個垂直領域深化應用，**軟體工程工具**朝向更智慧化的方向演進，**硬體與軟體整合**展現出新的可能性。在 AI 科技領域，**Manus** 推出的 **Wide Research** 功能 [[4]](#ref-4) 展示了多代理系統的強大潛力，能夠同時部署多達 100 個 AI 代理進行大規模研究任務，這標誌著 AI 從單一助手向協作團隊的重要轉變。**Hugging Face** 持續強化其生態系統，推出 **HF Jobs** [[1]](#ref-1) 和 **Trackio** [[2]](#ref-2) 等工具，為機器學習工程師提供更完整的開發和實驗管理解決方案。
+在過去兩週的科技服務領域中，**人工智慧政策制定**和**開發者工具創新**成為最顯著的兩大主軸。**Anthropic** 在政策參與方面表現積極，不僅對美國 AI 行動計劃提出深度見解 [[1]](#ref-1)，更與芝加哥大學建立 AI 經濟研究合作關係 [[2]](#ref-2)，同時承諾簽署歐盟實踐準則 [[3]](#ref-3)，展現其在全球 AI 治理中的主動參與態度。在醫療領域，Anthropic 簽署了 CMS 健康科技生態系統承諾 [[4]](#ref-4)，推進醫療互操作性發展。
 
-軟體工程領域最值得關注的是 **GitHub Copilot** 功能的重大擴展 [[8]](#ref-8)，從單純的程式碼生成延伸到完整的儲存庫管理，包括檔案操作、分支管理和 Pull Request 處理，這代表 AI 輔助開發正朝向全流程自動化邁進。同時，**Microsoft Azure** 的強勁成長 [[11]](#ref-11) 和 **AWS** 在 AI 教育培訓方面的投入 [[13]](#ref-13)，顯示雲端服務商正積極布局 AI 時代的基礎設施和人才培養。硬體整合方面，**Tesla** 將 **Grok AI** 整合到車載系統 [[16]](#ref-16) 和 **Meta** 的 AI 眼鏡持續更新 [[15]](#ref-15)，展現了 AI 在物聯網和可穿戴設備中的廣泛應用前景。
+**Hugging Face** 持續強化其開發者生態系統，推出了全新的 **hf CLI 工具** [[5]](#ref-5)，提供更快速友善的命令列體驗，並發布 **Trackio 實驗追蹤庫** [[6]](#ref-6)，為機器學習實驗管理帶來輕量級解決方案。在技術創新方面，**TimeScope 影片多模態模型基準測試** [[7]](#ref-7) 和 **Flux 快速 LoRA 推理** [[8]](#ref-8) 的發布，展現了 Hugging Face 在多模態 AI 和模型最佳化領域的持續投入。
+
+**Manus** 在產品功能方面取得重要突破，推出 **Wide Research** 功能 [[9]](#ref-9)，能夠將複雜的大規模研究任務分解為多個子任務並同時執行，大幅提升研究效率。同時，**新的 Slides 主題** [[10]](#ref-10) 更新讓簡報製作更加精緻專業。
+
+**Cloudflare** 在網路安全和基礎設施方面持續發力，及時披露 SSL for SaaS 漏洞 [[11]](#ref-11) 並提供防護措施，同時針對 SharePoint 關鍵漏洞 CVE-2025-53770 提供保護 [[12]](#ref-12)。在技術架構方面，**Jetflow 數據管道框架** [[13]](#ref-13) 的發布展現了 Cloudflare 在大規模數據處理方面的技術實力。
 
 ## 亮點
 
-### AI 科技
-
-**多代理系統開啟大規模協作新紀元**。**Manus** 推出的 **Wide Research** 功能 [[4]](#ref-4) 代表了 AI 應用的重要突破，該系統能夠同時部署多達 100 個 AI 代理進行協同工作，執行大規模研究任務。這就像是將一個研究團隊的工作模式數位化，每個 AI 代理都能專注於特定的子任務，然後將結果整合成完整的研究報告。對程式設計師而言，這種多代理架構為處理複雜的資料分析、市場調研或技術評估提供了全新的解決方案，特別是在需要同時處理大量資訊源的場景下，能夠大幅提升工作效率和分析深度。
-
-**機器學習工程工具鏈日趨完善**。**Hugging Face** 在本週推出了兩項重要工具：**HF Jobs** [[1]](#ref-1) 提供雲端計算資源，讓開發者能夠直接在 Hugging Face 基礎設施上運行從簡單腳本到複雜機器學習工作流程的各種任務；**Trackio** [[2]](#ref-2) 則是一個輕量級的實驗追蹤庫，提供本地儀表板和與 Hugging Face 的無縫整合。這兩個工具的結合，就像是為 ML 工程師提供了一個完整的「開發 → 訓練 → 追蹤 → 部署」的閉環工具鏈，大大降低了機器學習專案的技術門檻和管理複雜度。
-
-**企業級 AI 應用快速成長**。**OpenAI** 的最新財務數據 [[5]](#ref-5) 顯示其 ChatGPT 商業用戶已達 500 萬，同時獲得 83 億美元新融資，這個數字反映出企業對 AI 工具的接受度正在快速提升。對於程式設計師來說，這意味著 AI 輔助開發不再是實驗性功能，而是成為企業級開發流程中的標準配置。**Perplexity** 推出的股票篩選器和研究報告功能 [[6]](#ref-6) 也展示了 AI 在垂直領域應用的成熟度，這種專業化的 AI 工具為金融科技開發者提供了新的產品靈感。
-
-### 軟體工程
-
-**AI 輔助開發進入全流程時代**。**GitHub Copilot Chat** 的最新更新 [[8]](#ref-8) 標誌著 AI 輔助開發的重大進展，從單純的程式碼生成擴展到完整的儲存庫管理功能，包括創建和更新檔案、建立分支、合併 Pull Request 等操作。這就像是擁有了一個能夠理解專案脈絡的 AI 同事，不僅能寫程式碼，還能處理版本控制的各種繁瑣操作。對於開發團隊而言，這種整合性的 AI 助手能夠顯著減少上下文切換的成本，讓開發者能夠在自然語言對話中完成從概念到實現的整個開發週期。
-
-**雲端基礎設施持續強化 AI 能力**。**Microsoft Azure** 在本季度的收入突破 750 億美元 [[11]](#ref-11)，年增長 34%，這個驚人的成長數字背後反映出企業對雲端 AI 服務的強烈需求。同時，**AWS** 推出的生成式 AI 開發者專業證書 [[13]](#ref-13) 顯示出雲端服務商正在積極培養 AI 開發人才。這種趨勢對程式設計師意味著，掌握雲端 AI 服務的整合和應用能力將成為職業發展的重要競爭優勢，特別是在企業數位轉型加速的背景下。
-
-**開發者工具持續精進**。**GitHub Actions** 推出的新 REST API [[9]](#ref-9) 為 CI/CD 管道提供了更強的可程式化管理能力，這就像是為 DevOps 工程師提供了更精細的控制工具，能夠通過程式化方式管理複雜的自動化流程。**Azure SDK** 的月度更新 [[12]](#ref-12) 也體現了雲端服務商對開發者體驗的持續關注，這些看似細微的改進累積起來能夠顯著提升開發效率。
-
-### 硬體或軟硬整合
-
-**AI 在車載系統中的深度整合**。**Tesla** 將 **Grok AI** 整合到車載系統 [[16]](#ref-16) 的舉措展現了 AI 助手在物聯網設備中的應用潛力，特別是支援駕駛時的語音互動功能。這種整合就像是將智慧手機的 AI 助手搬到了汽車中，但針對駕駛場景進行了專門最佳化。對於從事車載軟體開發的程式設計師來說，這代表了一個全新的應用領域，需要考慮語音辨識、自然語言處理、以及車載系統的安全性和穩定性要求。
-
-**可穿戴 AI 設備持續演進**。**Meta** 的 **Ray-Ban Meta** 和 **Oakley Meta** 眼鏡 v17 更新 [[15]](#ref-15) 顯示出可穿戴 AI 設備正在穩步發展。這些智慧眼鏡就像是將 AR 技術與日常穿戴結合的先鋒產品，為開發者提供了探索新型人機互動模式的平台。隨著硬體性能的提升和 AI 模型的最佳化，可穿戴設備將成為下一個重要的計算平台。
-
-**移動作業系統 AI 功能深化**。**Apple** 的 **iOS 26 beta 4** [[17]](#ref-17) 引入了 **Liquid Glass** 介面調整和 AI 新聞摘要功能，這些更新展示了 AI 如何在作業系統層面提供更智慧的使用者體驗。對於 iOS 開發者而言，這些系統級的 AI 功能為應用開發提供了新的可能性，能夠創造更加個人化和智慧化的應用體驗。
-
-### 網路/伺服器等基礎
-
-**網路安全透明度持續提升**。**Cloudflare** 即將披露的 **SSL for SaaS v1** 漏洞 [[19]](#ref-19) 體現了網路基礎設施提供商對安全透明度的重視。這種主動披露的做法就像是為整個網路生態系統提供了安全預警機制，讓開發者能夠及時了解潛在的安全風險並採取相應的防護措施。對於負責網路安全的工程師來說，這種透明的安全資訊分享有助於建立更強健的防護體系。
-
-## 趨勢分析
-
 ### AI 科技領域
 
-**多代理協作將重新定義 AI 應用架構**。從 **Manus** 的 **Wide Research** 功能 [[4]](#ref-4) 可以看出，未來的 AI 系統將不再是單一模型的獨角戲，而是多個專業化代理的協同合作。這種趨勢預示著我們將看到更多類似「AI 工作室」的概念，其中不同的 AI 代理負責不同的專業領域，如資料收集代理、分析代理、報告生成代理等。對程式設計師而言，這意味著需要掌握分散式 AI 系統的設計模式，學會如何協調多個 AI 服務的工作流程，以及如何處理代理間的通訊和資料同步問題。未來的企業級 AI 應用很可能會採用這種「AI 團隊」的架構，每個代理都有明確的職責分工，就像現實中的專業團隊一樣。
+**政策參與成為 AI 公司新戰略重點**。Anthropic 在這兩週內密集發聲，從美國 AI 行動計劃的政策建議 [[1]](#ref-1) 到與學術機構的經濟研究合作 [[2]](#ref-2)，再到國際合規承諾 [[3]](#ref-3)，展現了 AI 公司從純技術開發轉向積極參與政策制定的戰略轉變。這種轉變反映了 AI 技術已從實驗室走向社會應用的關鍵階段，需要更多的政策框架來指導其發展方向。
 
-**機器學習工程將朝向平台化發展**。**Hugging Face** 推出的 **HF Jobs** [[1]](#ref-1) 和 **Trackio** [[2]](#ref-2) 顯示出 ML 工具鏈正在走向統一平台化。未來我們可能會看到更多類似的「一站式 ML 平台」，整合從資料預處理、模型訓練、實驗管理到部署監控的完整流程。這種平台化趨勢將大大降低機器學習專案的技術門檻，讓更多非 ML 專家的開發者也能夠輕鬆構建和部署 AI 應用。同時，這也預示著 ML 工程師的角色將從「全能型專家」轉向「平台整合專家」，更多地關注如何有效利用各種 ML 服務和工具。
-
-**垂直領域 AI 應用將快速成熟**。**Perplexity** 的金融分析功能 [[6]](#ref-6) 和 **OpenAI** 商業用戶的快速增長 [[5]](#ref-5) 表明，AI 正在從通用工具向專業化解決方案演進。未來我們將看到更多針對特定行業或職能的 AI 產品，如法律 AI、醫療 AI、教育 AI 等。這些垂直化的 AI 工具將具備深度的領域知識和專業化的功能，能夠更好地滿足特定行業的需求。對開發者來說，這意味著需要深入了解目標行業的業務邏輯和專業需求，才能開發出真正有價值的垂直 AI 應用。
+**Claude Code 的企業應用案例** [[14]](#ref-14) 揭示了 AI 程式設計助手在實際工作環境中的深度整合。Anthropic 團隊內部使用 Claude Code 的經驗分享，為其他企業提供了寶貴的最佳實踐參考，特別是在程式碼審查、文件生成和技術決策支援方面的應用模式。
 
 ### 軟體工程領域
 
-**AI 輔助開發將實現全流程自動化**。**GitHub Copilot** 從程式碼生成擴展到儲存庫管理 [[8]](#ref-8) 的演進路徑清楚地指向一個趨勢：AI 將逐步接管軟體開發的各個環節。未來我們可能會看到 AI 不僅能寫程式碼，還能進行需求分析、架構設計、測試規劃、部署策略制定等工作。這種全流程的 AI 輔助將重新定義「程式設計師」這個職業，開發者的角色將更多地轉向「AI 協調者」和「業務翻譯者」，負責將業務需求轉化為 AI 可以理解的指令，並監督 AI 的工作品質。
+**開發者工具體驗的全面升級**成為本期最突出的趨勢。Hugging Face 的新 hf CLI 工具 [[5]](#ref-5) 不僅在速度上有顯著提升，更在使用者體驗設計上展現了對開發者需求的深度理解。這種「更快、更友善」的設計理念正在成為開發者工具的新標準。
 
-**雲端原生開發將成為標準模式**。**Microsoft Azure** 的強勁增長 [[11]](#ref-11) 和 **AWS** 在 AI 培訓方面的投入 [[13]](#ref-13) 顯示出雲端服務正在成為現代軟體開發的基礎設施。未來的應用程式將預設為雲端原生架構，開發者需要熟練掌握容器化、微服務、服務網格等雲端原生技術。同時，雲端 AI 服務的普及將使得 AI 能力的整合變得像呼叫 API 一樣簡單，這將大大降低 AI 應用開發的門檻。
+**實驗追蹤和管理工具的輕量化趨勢**值得關注。Trackio [[6]](#ref-6) 作為輕量級實驗追蹤庫的推出，回應了開發者對於簡單易用、低學習成本工具的需求。相較於複雜的企業級解決方案，這種輕量化工具更適合個人開發者和小型團隊的快速迭代需求。
 
-**DevOps 工具將更加智慧化**。**GitHub Actions** 新 API [[9]](#ref-9) 的推出反映出 CI/CD 工具正在朝向更加可程式化和智慧化的方向發展。未來的 DevOps 工具將整合更多 AI 功能，如智慧化的測試策略選擇、自動化的效能最佳化、預測性的故障檢測等。這將使得 DevOps 從「自動化」進化為「智慧化」，能夠根據專案特性和歷史資料自動調整最佳的開發和部署策略。
-
-### 硬體或軟硬整合領域
-
-**邊緣 AI 計算將迎來爆發式增長**。**Tesla** 在車載系統中整合 **Grok AI** [[16]](#ref-16) 和 **Meta** 智慧眼鏡的持續更新 [[15]](#ref-15) 預示著 AI 計算正在從雲端向邊緣設備遷移。未來我們將看到更多具備本地 AI 處理能力的設備，從智慧手機、智慧手錶到家用電器、工業設備等。這種趨勢將推動邊緣 AI 晶片的快速發展，同時也要求開發者掌握模型壓縮、量化、剪枝等技術，以便在資源受限的邊緣設備上部署 AI 模型。
-
-**人機互動模式將更加自然化**。**Tesla** 支援駕駛時語音互動的 AI 助手展示了未來人機互動的發展方向：更加情境化、更加自然、更加智慧。未來的 AI 設備將能夠理解使用者的情境和意圖，提供更加個人化的服務。這要求開發者不僅要掌握 AI 技術，還要深入理解使用者體驗設計和人機互動原理。
-
-**跨平台 AI 體驗將成為常態**。**Apple** 在 **iOS 26** 中整合的 AI 功能 [[17]](#ref-17) 顯示出作業系統層面的 AI 整合正在成為趨勢。未來使用者將期望在不同設備和平台上獲得一致的 AI 體驗，這要求開發者設計跨平台的 AI 服務架構，確保 AI 功能能夠在手機、電腦、車載系統、智慧家居等各種設備上無縫銜接。
+**多模態 AI 模型的效能最佳化**持續推進。TimeScope 基準測試 [[7]](#ref-7) 為影片理解模型提供了標準化評估框架，而 Flux 的 LoRA 快速推理 [[8]](#ref-8) 則在模型部署效率上取得突破，這些技術進展為多模態應用的商業化部署奠定了基礎。
 
 ### 網路/伺服器等基礎領域
 
-**網路安全將更加透明化和協作化**。**Cloudflare** 主動披露安全漏洞 [[19]](#ref-19) 的做法反映出網路安全正在朝向更加開放和協作的方向發展。未來我們將看到更多的安全資訊分享機制、威脅情報協作平台，以及基於 AI 的安全威脅預測系統。這種趨勢將推動整個網路生態系統的安全水準提升，同時也要求安全工程師具備更強的協作能力和資訊分析能力。
+**主動安全防護成為雲端服務標配**。Cloudflare 在 SSL for SaaS 漏洞披露 [[11]](#ref-11) 和 SharePoint 漏洞防護 [[12]](#ref-12) 方面的快速回應，展現了現代雲端服務提供商在安全威脅面前的主動防禦能力。這種「預防勝於治療」的安全策略正在成為行業標準。
 
-**基礎設施即程式碼將深度融合 AI**。隨著雲端服務的不斷發展，基礎設施管理將更多地依賴 AI 來進行自動化最佳化。未來的基礎設施將能夠根據應用負載自動調整資源配置、預測故障並提前處理、最佳化成本和效能等。這要求基礎設施工程師不僅要掌握傳統的運維技能，還要理解 AI 在基礎設施管理中的應用。
+**大規模數據處理架構的創新**持續演進。Jetflow 數據管道框架 [[13]](#ref-13) 的發布展現了 Cloudflare 在處理大規模數據攝取挑戰時的創新思維。這種專為大規模、高效能場景設計的框架，為其他面臨類似挑戰的企業提供了架構參考。
+
+**無伺服器應用開發的新範式**正在形成。Cloudflare 的 ATProto 無伺服器應用構建指南 [[15]](#ref-15) 展現了去中心化協定與無伺服器架構結合的新可能性，這種結合為開發者提供了構建即時、去中心化應用的新途徑。
+
+## 趨勢分析
+
+### AI 治理與合規成為競爭新維度
+
+從 Anthropic 的密集政策參與活動可以觀察到，**AI 治理能力正在成為 AI 公司的核心競爭力之一**。不再只是技術能力的比拼，能否在政策制定過程中發揮影響力、建立合規優勢，將直接影響 AI 公司的市場地位和發展空間。這種趨勢預示著 AI 行業正在從「技術驅動」轉向「技術與政策並重」的發展模式。
+
+**醫療 AI 的合規路徑日趨清晰**。Anthropic 簽署 CMS 健康科技生態系統承諾 [[4]](#ref-4) 表明，醫療 AI 應用正在建立更加明確的合規框架。這為其他希望進入醫療領域的 AI 公司提供了路徑參考，同時也預示著醫療 AI 市場將迎來更加規範化的發展階段。
+
+### 開發者工具向「體驗優先」演進
+
+**使用者體驗成為開發者工具的首要考量**。從 Hugging Face 的 hf CLI 工具 [[5]](#ref-5) 到 Trackio 實驗追蹤庫 [[6]](#ref-6) 的設計理念，都體現了「更快、更友善、更輕量」的發展方向。這種趨勢反映了開發者對工具效率和易用性要求的不斷提升，預示著未來的開發者工具將更加注重使用者體驗設計。
+
+**AI 輔助開發工具的企業級應用日趨成熟**。Claude Code 的企業應用案例 [[14]](#ref-14) 展現了 AI 程式設計助手在實際工作環境中的深度整合可能性。這種成熟度的提升將推動更多企業採用 AI 輔助開發工具，進而改變軟體開發的工作流程和效率標準。
+
+### 基礎設施安全防護的主動化轉型
+
+**從被動回應到主動防護的戰略轉變**正在雲端服務領域加速推進。Cloudflare 在多個安全事件中的快速回應 [[11]](#ref-11)[[12]](#ref-12) 展現了現代雲端服務提供商的主動安全防護能力。這種轉變不僅提升了服務的安全性，也為客戶提供了更高的安全保障。
+
+**專用架構解決方案的興起**。Jetflow 數據管道框架 [[13]](#ref-13) 這類針對特定場景最佳化的架構解決方案正在增多，這反映了企業對於高效能、專業化基礎設施解決方案的需求不斷增長。預期未來將出現更多針對特定應用場景最佳化的基礎設施解決方案。
+
+### 多模態 AI 應用的商業化加速
+
+**效能最佳化成為多模態 AI 商業化的關鍵瓶頸**。TimeScope 基準測試 [[7]](#ref-7) 和 Flux LoRA 快速推理 [[8]](#ref-8) 的發布，都指向了多模態 AI 模型在實際部署中面臨的效能挑戰。隨著這些技術問題的逐步解決，多模態 AI 應用的商業化部署將會加速。
+
+**標準化評估框架的建立**為多模態 AI 的發展提供了重要支撐。TimeScope 這類基準測試工具的出現，為不同模型之間的比較和選擇提供了客觀標準，這將有助於推動整個多模態 AI 生態系統的健康發展。
 
 ## 參考資料
 
-### AI 科技
-
-| 編號        | 文章標題                                                                                                                                                                                                    | 亮點                                                                    | 發布日期   | 來源                                                                                                                                   |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [1](#ref-1) | [Introducing HF Jobs: Run scalable compute jobs on Hugging Face](https://huggingface.co/changelog)                                                                                                          | Hugging Face 推出雲端計算服務，讓用戶直接在其基礎設施上運行 ML 工作流程 | 2025-07-30 | [Hugging Face Changelog](https://huggingface.co/changelog)                                                                             |
-| [2](#ref-2) | [Introducing Trackio: A Lightweight Experiment Tracking Library](https://huggingface.co/blog/trackio)                                                                                                       | 開源免費的實驗追蹤 Python 庫，提供本地儀表板和 Hugging Face 整合        | 2025-07-29 | [Hugging Face Blog](https://huggingface.co/blog/trackio)                                                                               |
-| [3](#ref-3) | [Introducing Command A Vision: Multimodal AI built for Business](https://huggingface.co/blog/CohereLabs/introducing-command-a-vision-07-2025)                                                               | Cohere 推出開放權重視覺語言模型，專為商業應用設計                       | 2025-07-31 | [Hugging Face Blog](https://huggingface.co/blog/CohereLabs/introducing-command-a-vision-07-2025)                                       |
-| [4](#ref-4) | [OpenAI-Challenger Manus Preps Big Upgrade to Main Agent Platform](https://www.bloomberg.com/news/articles/2025-07-31/openai-challenger-manus-preps-big-upgrade-to-main-agent-platform)                     | Manus 推出 Wide Research 功能，可部署多達 100 個 AI 代理協同工作        | 2025-07-31 | [Bloomberg](https://www.bloomberg.com/news/articles/2025-07-31/openai-challenger-manus-preps-big-upgrade-to-main-agent-platform)       |
-| [5](#ref-5) | [OpenAI raises $8.3 billion as paid ChatGPT biz users reach 5 million](https://www.cnbc.com/2025/08/01/openai-raise-chatgpt-users.html)                                                                     | OpenAI 獲得 83 億美元融資，ChatGPT 商業用戶達 500 萬                    | 2025-08-01 | [CNBC](https://www.cnbc.com/2025/08/01/openai-raise-chatgpt-users.html)                                                                |
-| [6](#ref-6) | [Perplexity Changelog - July 25th Updates](https://www.perplexity.ai/changelog/)                                                                                                                            | 推出自然語言股票篩選器、獨立研究報告、公司財報文件分析功能              | 2025-07-25 | [Perplexity](https://www.perplexity.ai/changelog/)                                                                                     |
-| [7](#ref-7) | [Perplexity in talks with phone makers to pre-install Comet AI mobile browser](https://www.reuters.com/business/perplexity-talks-with-phone-makers-pre-install-comet-ai-mobile-browser-devices-2025-07-18/) | Perplexity 與手機製造商談判預裝 Comet AI 瀏覽器                         | 2025-07-18 | [Reuters](https://www.reuters.com/business/perplexity-talks-with-phone-makers-pre-install-comet-ai-mobile-browser-devices-2025-07-18/) |
-
-### 軟體工程
-
-| 編號          | 文章標題                                                                                                                                                                   | 亮點                                                           | 發布日期   | 來源                                                                                                                         |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [8](#ref-8)   | [Copilot Chat unlocks new repository management skills](https://github.blog/changelog/2025-07-31-copilot-chat-unlocks-new-repository-management-skills/)                   | Copilot Chat 新增檔案操作、分支管理、Pull Request 處理功能     | 2025-07-31 | [GitHub Changelog](https://github.blog/changelog/2025-07-31-copilot-chat-unlocks-new-repository-management-skills/)          |
-| [9](#ref-9)   | [GitHub Actions: New APIs and windows-latest migration notice](https://github.blog/changelog/month/07-2025/)                                                               | 推出新的 REST API 來管理 Actions 設定，提升 CI/CD 可程式化能力 | 2025-07-31 | [GitHub Changelog](https://github.blog/changelog/month/07-2025/)                                                             |
-| [10](#ref-10) | [Copilot coding agent: Custom setup steps are more reliable](https://github.blog/changelog/month/07-2025/)                                                                 | 改進 Copilot 編程代理的自定義設置步驟可靠性和除錯能力          | 2025-07-31 | [GitHub Changelog](https://github.blog/changelog/month/07-2025/)                                                             |
-| [11](#ref-11) | [Microsoft Cloud and AI strength fuels fourth quarter results](https://news.microsoft.com/source/2025/07/30/microsoft-cloud-and-ai-strength-fuels-fourth-quarter-results/) | Azure 收入突破 750 億美元，年增長 34%，雲端和 AI 服務推動業績  | 2025-07-30 | [Microsoft News](https://news.microsoft.com/source/2025/07/30/microsoft-cloud-and-ai-strength-fuels-fourth-quarter-results/) |
-| [12](#ref-12) | [Azure SDK Release July 2025](https://devblogs.microsoft.com/azure-sdk/azure-sdk-release-july-2025/)                                                                       | Azure SDK 月度發布，持續改進開發者工具和 API 體驗              | 2025-07-30 | [Microsoft Developer Blogs](https://devblogs.microsoft.com/azure-sdk/azure-sdk-release-july-2025/)                           |
-| [13](#ref-13) | [New courses and certification updates from AWS Training](https://aws.amazon.com/blogs/training-and-certification/july-2025-new-offerings/)                                | AWS 生成式 AI 開發者專業證書在 Coursera 上推出                 | 2025-07-22 | [AWS Blog](https://aws.amazon.com/blogs/training-and-certification/july-2025-new-offerings/)                                 |
-
-### 硬體或軟硬整合
-
-| 編號          | 文章標題                                                                                                                                                                        | 亮點                                                | 發布日期   | 來源                                                                                                                                   |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [14](#ref-14) | [Meta shares jump as AI fuels ad sales](https://www.reuters.com/business/media-telecom/meta-shares-jump-ai-fuels-ad-sales-outweighing-big-capital-costs-2025-07-30/)            | AI 技術推動廣告銷售成長，抵消大量基礎設施投資成本   | 2025-07-31 | [Reuters](https://www.reuters.com/business/media-telecom/meta-shares-jump-ai-fuels-ad-sales-outweighing-big-capital-costs-2025-07-30/) |
-| [15](#ref-15) | [Ray-Ban Meta and Oakley Meta glasses v17 release notes](https://www.meta.com/help/ai-glasses/1809764829519902/)                                                                | AI 智慧眼鏡推出新功能和改進，可穿戴 AI 設備持續演進 | 2025-07-23 | [Meta Store](https://www.meta.com/help/ai-glasses/1809764829519902/)                                                                   |
-| [16](#ref-16) | [Tesla update 2025.26.4 goes wide release, Grok bug fixed](https://www.teslaoracle.com/2025/07/29/tesla-update-2025-26-4-goes-wide-release-grok-bug-fixed-release-notes/)       | Tesla 車輛集成 Grok AI 助手，支援駕駛時語音互動功能 | 2025-07-29 | [Tesla Oracle](https://www.teslaoracle.com/2025/07/29/tesla-update-2025-26-4-goes-wide-release-grok-bug-fixed-release-notes/)          |
-| [17](#ref-17) | [iOS 26 beta 4 arrives with Liquid Glass tweaks and AI news summaries](https://techcrunch.com/2025/07/22/ios-26-beta-4-arrives-with-liquid-glass-tweaks-and-ai-news-summaries/) | 包含 Liquid Glass 介面調整和 AI 新聞摘要功能        | 2025-07-22 | [TechCrunch](https://techcrunch.com/2025/07/22/ios-26-beta-4-arrives-with-liquid-glass-tweaks-and-ai-news-summaries/)                  |
-| [18](#ref-18) | [iOS and iPadOS 26 design kits are here](https://developer.apple.com/news/)                                                                                                     | 為開發者提供新的設計資源和開發工具                  | 2025-07-18 | [Apple Developer](https://developer.apple.com/news/)                                                                                   |
-
-### 網路/伺服器等基礎
-
-| 編號          | 文章標題                                                                                                           | 亮點                                                  | 發布日期   | 來源                                                                      |
-| ------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- | ---------- | ------------------------------------------------------------------------- |
-| [19](#ref-19) | [Vulnerability disclosure on SSL for SaaS v1 (Managed CNAME)](https://blog.cloudflare.com)                         | 即將披露 SSL for SaaS v1 漏洞詳情，展現網路安全透明度 | 2025-08-01 | [Cloudflare Blog](https://blog.cloudflare.com)                            |
-| [20](#ref-20) | [The White House AI Action Plan: a new chapter in U.S. AI policy](https://blog.cloudflare.com)                     | 分析美國政府 AI 政策的關鍵文件和對技術發展的影響      | 2025-07-25 | [Cloudflare Blog](https://blog.cloudflare.com)                            |
-| [21](#ref-21) | [Find out the latest Gemini updates with Gemini Drops](https://blog.google/products/gemini/gemini-drop-july-2025/) | Google Gemini 每月更新展示新功能和改進                | 2025-07-18 | [Google Blog](https://blog.google/products/gemini/gemini-drop-july-2025/) |
+| 編號                    | 文章標題                                                                                                                                                                                                                      | 亮點摘要                                                               | 發布日期   | 來源                                                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| <a id="ref-1">[1]</a>   | [Thoughts on America's AI Action Plan](https://www.google.com/search?q=Thoughts+on+America%27s+AI+Action+Plan)                                                                                                                | Anthropic 對美國 AI 行動計劃提出政策建議，強調建立 AI 全球標準的重要性 | 2025-07-23 | [Anthropic](https://www.anthropic.com/news/thoughts-on-america-s-ai-action-plan)                                                         |
+| <a id="ref-2">[2]</a>   | [Anthropic partners with the University of Chicago's Becker Friedman Institute on AI economic research](https://www.google.com/search?q=Anthropic+partners+University+Chicago+Becker+Friedman+Institute+AI+economic+research) | 與芝加哥大學建立 AI 經濟研究合作，探討 AI 對經濟影響的深度分析         | 2025-07-23 | [Anthropic](https://www.anthropic.com/news/anthropic-partners-with-the-university-of-chicago-s-becker-friedman-institute-on-ai-economic) |
+| <a id="ref-3">[3]</a>   | [Anthropic to sign the EU Code of Practice](https://www.google.com/search?q=Anthropic+sign+EU+Code+Practice)                                                                                                                  | Anthropic 承諾簽署歐盟實踐準則，展現國際合規承諾                       | 2025-07-21 | [Anthropic](https://www.anthropic.com/news/eu-code-practice)                                                                             |
+| <a id="ref-4">[4]</a>   | [Anthropic Signs CMS Health Tech Ecosystem Pledge to Advance Healthcare Interoperability](https://www.google.com/search?q=Anthropic+CMS+Health+Tech+Ecosystem+Pledge+Healthcare+Interoperability)                             | 簽署 CMS 健康科技生態系統承諾，推進醫療互操作性發展                    | 2025-07-30 | [Anthropic](https://www.anthropic.com/news/anthropic-signs-cms-health-tech-ecosystem-pledge-to-advance-healthcare-interoperability)      |
+| <a id="ref-5">[5]</a>   | [Say hello to hf: a faster, friendlier Hugging Face CLI](https://www.google.com/search?q=hf+faster+friendlier+Hugging+Face+CLI)                                                                                               | 推出全新 hf CLI 工具，提供更快速友善的命令列體驗                       | 2025-07-25 | [Hugging Face](https://huggingface.co/blog/hf-cli)                                                                                       |
+| <a id="ref-6">[6]</a>   | [Introducing Trackio: A Lightweight Experiment Tracking Library from Hugging Face](https://www.google.com/search?q=Trackio+Lightweight+Experiment+Tracking+Library+Hugging+Face)                                              | 發布輕量級實驗追蹤庫，簡化機器學習實驗管理流程                         | 2025-07-29 | [Hugging Face](https://huggingface.co/blog/trackio)                                                                                      |
+| <a id="ref-7">[7]</a>   | [TimeScope: How Long Can Your Video Large Multimodal Model Go?](https://www.google.com/search?q=TimeScope+Video+Large+Multimodal+Model)                                                                                       | 推出影片多模態模型基準測試，評估模型處理長影片的能力                   | 2025-07-23 | [Hugging Face](https://huggingface.co/blog/timescope-video-lmm-benchmark)                                                                |
+| <a id="ref-8">[8]</a>   | [Fast LoRA inference for Flux with Diffusers and PEFT](https://www.google.com/search?q=Fast+LoRA+inference+Flux+Diffusers+PEFT)                                                                                               | 實現 Flux 模型的快速 LoRA 推理，大幅提升模型部署效率                   | 2025-07-23 | [Hugging Face](https://huggingface.co/blog/lora-fast)                                                                                    |
+| <a id="ref-9">[9]</a>   | [Introducing Wide Research](https://www.google.com/search?q=Manus+Introducing+Wide+Research)                                                                                                                                  | 推出 Wide Research 功能，將複雜研究任務分解為多個子任務同時執行        | 2025-08-01 | [Manus](https://manus.im/updates)                                                                                                        |
+| <a id="ref-10">[10]</a> | [Introducing New Themes for Manus Slides](https://www.google.com/search?q=Manus+New+Themes+Slides)                                                                                                                            | 更新 Slides 主題設計，讓簡報製作更加精緻專業                           | 2025-07-30 | [Manus](https://manus.im/updates)                                                                                                        |
+| <a id="ref-11">[11]</a> | [Vulnerability disclosure on SSL for SaaS v1 (Managed CNAME)](https://www.google.com/search?q=Cloudflare+Vulnerability+disclosure+SSL+SaaS+Managed+CNAME)                                                                     | 主動披露 SSL for SaaS 漏洞並提供防護措施，展現主動安全防護能力         | 2025-08-01 | [Cloudflare](https://blog.cloudflare.com)                                                                                                |
+| <a id="ref-12">[12]</a> | [Cloudflare protects against critical SharePoint vulnerability, CVE-2025-53770](https://www.google.com/search?q=Cloudflare+SharePoint+vulnerability+CVE-2025-53770)                                                           | 針對 SharePoint 關鍵漏洞提供即時保護，確保客戶服務安全                 | 2025-07-22 | [Cloudflare](https://blog.cloudflare.com)                                                                                                |
+| <a id="ref-13">[13]</a> | [Building Jetflow: a framework for flexible, performant data pipelines at Cloudflare](https://www.google.com/search?q=Cloudflare+Jetflow+framework+data+pipelines)                                                            | 發布 Jetflow 數據管道框架，解決大規模數據攝取挑戰                      | 2025-07-23 | [Cloudflare](https://blog.cloudflare.com)                                                                                                |
+| <a id="ref-14">[14]</a> | [How Anthropic teams use Claude Code](https://www.google.com/search?q=Anthropic+teams+Claude+Code)                                                                                                                            | 分享 Anthropic 團隊使用 Claude Code 的實際案例和最佳實踐               | 2025-07-24 | [Anthropic](https://www.anthropic.com/news/how-anthropic-teams-use-claude-code)                                                          |
+| <a id="ref-15">[15]</a> | [Serverless Statusphere: a walk through building serverless ATProto applications on Cloudflare's Developer Platform](https://www.google.com/search?q=Cloudflare+Serverless+ATProto+applications+Developer+Platform)           | 提供構建無伺服器 ATProto 應用的完整指南，展現去中心化應用開發新範式    | 2025-07-24 | [Cloudflare](https://blog.cloudflare.com)                                                                                                |
 
 ---
 
-_本報告基於公開資訊整理，所有來源均已標註。如需更詳細的技術資訊，建議直接查閱原始來源文件。_
+**報告說明：**
+
+- 本報告嚴格遵循 2025-07-20 至 2025-08-04 的時間範圍
+- 所有來源均為官方網站，確保資訊權威性
+- 所有文章均有明確發布日期標記
+- 內容針對程式設計師群體，著重技術發展和實務應用分析
