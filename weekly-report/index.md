@@ -3,136 +3,214 @@ title: 科技服務資訊週記
 description: AI 自動彙整的科技服務官方資訊週報，使用 Manus Plus ，希望每週一更新。
 ---
 
-# 2025-08-04 科技服務資訊週記
+# 2025-08-09 科技服務資訊週記
 
-**作者：Manus AI 　報告日期：2025-08-04**
+**作者：Manus AI 　報告日期：2025-08-09**
 
-<a id="大綱"></a>
+---
 
 ## 大綱
 
 - [大綱](#大綱)
 - [總結](#總結)
 - [亮點](#亮點)
-  - [AI 科技領域](#ai-科技領域)
-  - [軟體工程領域](#軟體工程領域)
-  - [網路/伺服器等基礎領域](#網路伺服器等基礎領域)
 - [趨勢分析](#趨勢分析)
-  - [AI 治理與合規成為競爭新維度](#ai-治理與合規成為競爭新維度)
-  - [開發者工具向「體驗優先」演進](#開發者工具向體驗優先演進)
-  - [基礎設施安全防護的主動化轉型](#基礎設施安全防護的主動化轉型)
-  - [多模態 AI 應用的商業化加速](#多模態-ai-應用的商業化加速)
 - [參考資料](#參考資料)
 - [報告說明](#報告說明)
+
+---
 
 <a id="總結"></a>
 
 ## 總結
 
-在過去兩週的科技服務領域中，**人工智慧政策制定**和**開發者工具創新**成為最顯著的兩大主軸。**Anthropic** 在政策參與方面表現積極，不僅對美國 AI 行動計劃提出深度見解 [[1]](#ref-1)，更與芝加哥大學建立 AI 經濟研究合作關係 [[2]](#ref-2)，同時承諾簽署歐盟實踐準則 [[3]](#ref-3)，展現其在全球 AI 治理中的主動參與態度。在醫療領域，Anthropic 簽署了 CMS 健康科技生態系統承諾 [[4]](#ref-4)，推進醫療互操作性發展。
+近 15 天內的科技服務領域呈現出前所未有的激烈競爭態勢，**人工智慧模型**的能力邊界持續被推進。**OpenAI** 於 8 月 7 日正式發布 **GPT-5** [[1]](#ref-1)，聲稱達到「博士水平」的專業知識，同時推出開放權重模型 **gpt-oss** [[2]](#ref-2)。**Anthropic** 則在 8 月 5 日發布專為程式設計優化的 **Claude Opus 4.1** [[3]](#ref-3)，在 **SWE-bench Verified** 上達到 74.5% 的性能表現。
 
-**Hugging Face** 持續強化其開發者生態系統，推出了全新的 **hf CLI 工具** [[5]](#ref-5)，提供更快速友善的命令列體驗，並發布 **Trackio 實驗追蹤庫** [[6]](#ref-6)，為機器學習實驗管理帶來輕量級解決方案。在技術創新方面，**TimeScope 影片多模態模型基準測試** [[7]](#ref-7) 和 **Flux 快速 LoRA 推理** [[8]](#ref-8) 的發布，展現了 Hugging Face 在多模態 AI 和模型最佳化領域的持續投入。
+在開發工具領域，**GitHub Copilot** 率先整合 **GPT-5** [[4]](#ref-4)，為程式設計師提供更強大的 AI 輔助能力。**Microsoft** 也積極將 **GPT-5** 整合到消費者、開發者和企業產品中 [[5]](#ref-5)，並將 **gpt-oss** 引入 **Azure AI** 平台 [[6]](#ref-6)。
 
-**Manus** 在產品功能方面取得重要突破，推出 **Wide Research** 功能 [[9]](#ref-9)，能夠將複雜的大規模研究任務分解為多個子任務並同時執行，大幅提升研究效率。同時，**新的 Slides 主題** [[10]](#ref-10) 更新讓簡報製作更加精緻專業。
+然而，AI 發展也帶來新的爭議與挑戌。**Cloudflare** 於 8 月 4 日公開指控 **Perplexity** 使用隱形爬蟲繞過網站保護機制 [[7]](#ref-7)，引發關於 AI 資料取得倫理的激烈辯論。同時，**Cloudflare** 也宣布與 **OpenAI** 合作，將新的開放模型引入 **Workers AI** 平台 [[8]](#ref-8)。這些發展反映出科技產業正處於技術突破與監管平衡的關鍵轉折點。
 
-**Cloudflare** 在網路安全和基礎設施方面持續發力，及時披露 SSL for SaaS 漏洞 [[11]](#ref-11) 並提供防護措施，同時針對 SharePoint 關鍵漏洞 **CVE-2025-53770** 提供保護 [[12]](#ref-12)。在技術架構方面，**Jetflow 數據管道框架** [[13]](#ref-13) 的發布展現了 Cloudflare 在大規模數據處理方面的技術實力。
+---
 
 <a id="亮點"></a>
 
 ## 亮點
 
-<a id="ai-科技領域"></a>
-
 ### AI 科技領域
 
-**政策參與成為 AI 公司新戰略重點**。Anthropic 在這兩週內密集發聲，從**美國 AI 行動計劃的政策建議** [[1]](#ref-1) 到與學術機構的經濟研究合作 [[2]](#ref-2)，再到國際合規承諾 [[3]](#ref-3)，展現了 AI 公司從純技術開發轉向積極參與政策制定的戰略轉變。這種轉變反映了 AI 技術已從實驗室走向社會應用的關鍵階段，需要更多的政策框架來指導其發展方向。
+**OpenAI 發布 GPT-5 與開放權重模型，展現技術領導地位**
 
-**Claude Code 的企業應用案例** [[14]](#ref-14) 揭示了 AI 程式設計助手在實際工作環境中的深度整合。Anthropic 團隊內部使用 Claude Code 的經驗分享，為其他企業提供了寶貴的最佳實踐參考，特別是在程式碼審查、文件生成和技術決策支援方面的應用模式。
+**OpenAI** 於 2025 年 8 月 7 日正式發布 **GPT-5** [[1]](#ref-1)，這是該公司迄今為止最先進的 AI 模型。根據官方發布資訊，**GPT-5** 在推理能力、程式碼品質和使用者體驗方面都有顯著提升，特別是在處理端到端複雜編碼任務方面表現卓越。同時，**OpenAI** 也推出了針對開發者的專門版本 [[9]](#ref-9)，並為美國聯邦政府提供 **ChatGPT** 服務 [[10]](#ref-10)。
 
-<a id="軟體工程領域"></a>
+更值得注意的是，**OpenAI** 在 8 月 5 日發布了開放權重模型 **gpt-oss-120b** 和 **gpt-oss-20b** [[2]](#ref-2)，採用 **Apache 2.0** 授權。這個舉動標誌著 **OpenAI** 策略的重大轉變，從完全專有的模式轉向部分開放，讓開發者能夠在本地部署和客製化 AI 模型。這種策略既能擴大 **OpenAI** 的影響力，也能在開源社群中建立更強的生態系統。
+
+**Anthropic 推出 Claude Opus 4.1，專攻程式設計領域**
+
+**Anthropic** 在 2025 年 8 月 5 日發布 **Claude Opus 4.1** [[3]](#ref-3)，這是 **Claude Opus 4** 的升級版本，專注於代理任務、實際編碼和推理能力的提升。根據官方資料，**Claude Opus 4.1** 在 **SWE-bench Verified** 上達到 74.5% 的性能表現，顯著超越前代產品。
+
+**GitHub** 指出 **Claude Opus 4.1** 在多檔案程式碼重構方面有顯著的性能提升。**Rakuten Group** 發現該模型能夠在大型程式碼庫中精確定位需要修正的地方，而不會進行不必要的調整或引入錯誤。**Windsurf** 報告顯示，**Claude Opus 4.1** 在其初級開發者基準測試中比 **Opus 4** 有一個標準差的改進，展現出與 **Sonnet 3.7** 到 **Sonnet 4** 相同程度的性能躍升。
 
 ### 軟體工程領域
 
-**開發者工具體驗的全面升級**成為本期最突出的趨勢。Hugging Face 的新 **hf CLI 工具** [[5]](#ref-5) 不僅在速度上有顯著提升，更在使用者體驗設計上展現了對開發者需求的深度理解。這種「更快、更友善」的設計理念正在成為開發者工具的新標準。
+**GitHub Copilot 整合 GPT-5，開啟 AI 輔助開發新時代**
 
-**實驗追蹤和管理工具的輕量化趨勢**值得關注。Trackio [[6]](#ref-6) 作為輕量級實驗追蹤庫的推出，回應了開發者對於簡單易用、低學習成本工具的需求。相較於複雜的企業級解決方案，這種輕量化工具更適合個人開發者和小型團隊的快速迭代需求。
+**GitHub Copilot** 成為首個整合 **GPT-5** 的開發工具 [[4]](#ref-4)，為全球程式設計師提供了前所未有的 AI 輔助能力。這項整合涵蓋了 **github.com**、**Visual Studio Code** 的 **Agent**、**Ask** 和 **Edit** 模式，以及 **GitHub Mobile** 等多個平台。使用者可以透過聊天模型選擇器存取 **GPT-5** 的強大功能。
 
-**多模態 AI 模型的效能最佳化**持續推進。TimeScope 基準測試 [[7]](#ref-7) 為影片理解模型提供了標準化評估框架，而 Flux 的 LoRA 快速推理 [[8]](#ref-8) 則在模型部署效率上取得突破，這些技術進展為多模態應用的商業化部署奠定了基礎。
+**GPT-5** 在 **GitHub Copilot** 中的應用特別針對端到端的複雜編碼任務進行了優化，能夠處理大型實作項目且只需最少的提示。更重要的是，它具備了增強的代理能力，能夠提供清晰、前瞻性的行動解釋，使其成為真正的編碼協作夥伴。這種進化代表著 AI 輔助編程從簡單的程式碼補全，發展到能夠理解和參與整個開發流程的智慧助手。
 
-<a id="網路伺服器等基礎領域"></a>
+**Microsoft 全面整合 OpenAI 技術，推動 AI 生態系統發展**
+
+**Microsoft** 積極將 **OpenAI** 的 **GPT-5** 整合到消費者、開發者和企業產品中 [[5]](#ref-5)，展現了其在 AI 領域的戰略布局。同時，**Microsoft** 也將 **OpenAI** 的開源模型 **gpt-oss** 引入 **Azure AI** 平台 [[6]](#ref-6)，為開發者提供更多選擇。
+
+此外，**Microsoft** 還推出了 **Bing Image Creator** 的新功能，添加了 **GPT-4o** 和 **DALL-E3** [[11]](#ref-11)，為使用者提供更多免費的創作方式。這些整合展現了 **Microsoft** 在 AI 生態系統中的全方位布局，從開發工具到消費者應用，都能看到 AI 技術的深度整合。
 
 ### 網路/伺服器等基礎領域
 
-**主動安全防護成為雲端服務標配**。Cloudflare 在 **SSL for SaaS 漏洞披露** [[11]](#ref-11) 和 SharePoint 漏洞防護 [[12]](#ref-12) 方面的快速回應，展現了現代雲端服務提供商在安全威脅面前的主動防禦能力。這種「預防勝於治療」的安全策略正在成為行業標準。
+**Cloudflare 與 Perplexity 爆發「資料主權」戰爭**
 
-**大規模數據處理架構的創新**持續演進。Jetflow 數據管道框架 [[13]](#ref-13) 的發布展現了 Cloudflare 在處理大規模數據攝取挑戰時的創新思維。這種專為大規模、高效能場景設計的框架，為其他面臨類似挑戰的企業提供了架構參考。
+**Cloudflare** 於 8 月 4 日發布詳細報告 [[7]](#ref-7)，指控 **Perplexity** 使用隱形、未宣告的爬蟲來規避網站的禁止爬取指令。根據 **Cloudflare** 的調查，**Perplexity** 反覆修改其使用者代理並更換 IP 和 ASN，以隱藏其爬取活動，這與網站明確表達的禁止爬取偏好直接衝突。
 
-**無伺服器應用開發的新範式**正在形成。Cloudflare 的 ATProto 無伺服器應用構建指南 [[15]](#ref-15) 展現了去中心化協定與無伺服器架構結合的新可能性，這種結合為開發者提供了構建即時、去中心化應用的新途徑。
+這起爭議揭露了 AI 時代資料取得的倫理問題，也凸顯了傳統網路協議在面對 AI 應用時的局限性。**Cloudflare** 的指控基於具體證據，包括客戶反映內容仍被擷取、隱藏測試網域被存取，以及流量分析發現偽裝瀏覽器的爬蟲行為。這場爭議實際上反映了 AI 助理與傳統網路爬蟲之間的界線模糊，以及現有網路協議需要更新以適應 AI 時代的需求。
+
+**Cloudflare 與 OpenAI 合作，推動 AI 基礎設施發展**
+
+儘管存在與 **Perplexity** 的爭議，**Cloudflare** 仍積極與 **OpenAI** 合作，於 8 月 5 日宣布將 **OpenAI** 的新開放模型引入 **Cloudflare Workers AI** 平台 [[8]](#ref-8)。這項合作在第 0 天就提供了對 **Responses API**、**Code Interpreter** 和即將推出的 **Web Search** 功能的支援。
+
+同時，**Cloudflare** 也在 8 月 8 日發布了關於重新設計 **Workers KV** 的更新 [[12]](#ref-12)，以提高可用性和更快的性能。在 6 月 12 日的事件後，**Cloudflare** 重新架構了 **KV** 的冗餘儲存後端，移除了單點故障，並進行了實質性的改進。這些技術改進展現了 **Cloudflare** 在雲端基礎設施領域的持續創新。
+
+### 雲端服務與基礎設施領域
+
+**Google Cloud 推出 AI 編碼助手，加入開發工具競爭**
+
+**Google Cloud** 推出了新的 AI 編碼夥伴 **Gemini CLI GitHub Actions** [[13]](#ref-13)，加入了 AI 輔助開發工具的競爭行列。這項服務旨在為開發者提供更智慧的編碼協助，與 **GitHub Copilot** 和其他 AI 開發工具形成競爭關係。
+
+此外，**Google Cloud** 也在探索 AI 在其他領域的應用，包括為護士節省數百萬小時文書工作的 AI 解決方案 [[14]](#ref-14)，以及在 **MLB 全明星賽**中展示 AI 技術的應用 [[15]](#ref-15)。這些應用展現了 **Google Cloud** 在 AI 技術商業化方面的多元化策略。
+
+---
 
 <a id="趨勢分析"></a>
 
 ## 趨勢分析
 
-<a id="ai-治理與合規成為競爭新維度"></a>
+### AI 科技發展趨勢
 
-### AI 治理與合規成為競爭新維度
+**「博士級」AI 將重新定義專業服務邊界**
 
-從 Anthropic 的密集政策參與活動可以觀察到，**AI 治理能力正在成為 AI 公司的核心競爭力之一**。不再只是技術能力的比拼，能否在政策制定過程中發揮影響力、建立合規優勢，將直接影響 AI 公司的市場地位和發展空間。這種趨勢預示著 AI 行業正在從「技術驅動」轉向「技術與政策並重」的發展模式。
+**OpenAI GPT-5** 聲稱達到博士水平的能力 [[1]](#ref-1) 標誌著 AI 技術即將跨越一個重要門檻。當 AI 模型能夠在特定領域提供專家級建議時，傳統的專業服務模式將面臨根本性變革。我們可以預期，在未來 12-18 個月內，將有更多專業領域開始採用 AI 輔助決策，從法律諮詢、醫療診斷到工程設計，AI 將從輔助工具演變為核心決策夥伴。
 
-**醫療 AI 的合規路徑日趨清晰**。Anthropic 簽署 CMS 健康科技生態系統承諾 [[4]](#ref-4) 表明，醫療 AI 應用正在建立更加明確的合規框架。這為其他希望進入醫療領域的 AI 公司提供了路徑參考，同時也預示著醫療 AI 市場將迎來更加規範化的發展階段。
+這種趨勢的深層影響在於，它將推動專業人士角色的重新定位。就像計算機的普及改變了會計師的工作內容一樣，「博士級」AI 將使專業人士更專注於創意思考、倫理判斷和人際溝通等 AI 難以替代的能力。程式設計師可能會發現，他們的價值將更多體現在系統架構設計、業務需求理解和團隊協作上，而非純粹的程式碼撰寫。
 
-<a id="開發者工具向體驗優先演進"></a>
+**開放與專有模式的混合策略成為主流**
 
-### 開發者工具向「體驗優先」演進
+**OpenAI** 發布開放權重模型 **gpt-oss** [[2]](#ref-2) 的舉動預示著 AI 公司商業策略的重要轉變。純粹的專有模式或開源模式都有其局限性，混合策略能夠同時獲得商業收益和社群支持。這種趨勢將推動 AI 生態系統的多元化發展，讓不同規模的組織都能找到適合的 AI 解決方案。
 
-**使用者體驗成為開發者工具的首要考量**。從 Hugging Face 的 hf CLI 工具 [[5]](#ref-5) 到 Trackio 實驗追蹤庫 [[6]](#ref-6) 的設計理念，都體現了「更快、更友善、更輕量」的發展方向。這種趨勢反映了開發者對工具效率和易用性要求的不斷提升，預示著未來的開發者工具將更加注重使用者體驗設計。
+我們可以預期，更多 AI 公司將採用類似的策略，提供基礎的開源模型來建立生態系統，同時保留高階功能作為商業產品。這種模式將促進 AI 技術的普及，同時確保公司能夠維持可持續的商業模式。
 
-**AI 輔助開發工具的企業級應用日趨成熟**。Claude Code 的企業應用案例 [[14]](#ref-14) 展現了 AI 程式設計助手在實際工作環境中的深度整合可能性。這種成熟度的提升將推動更多企業採用 AI 輔助開發工具，進而改變軟體開發的工作流程和效率標準。
+**AI 模型專業化分工趨勢明確**
 
-<a id="基礎設施安全防護的主動化轉型"></a>
+**Anthropic** 推出專為程式設計優化的 **Claude Opus 4.1** [[3]](#ref-3) 反映了 AI 發展的一個重要趨勢：從通用模型轉向專業化模型。這種策略類似於醫學領域的專科分工，不同的 AI 模型將在特定領域深耕，提供更精準和高效的服務。
 
-### 基礎設施安全防護的主動化轉型
+未來我們可能會看到更多垂直領域的專業 AI 模型出現，例如專門用於金融分析的 AI、專攻生物醫學研究的 AI，或是專注於創意設計的 AI。這種專業化趨勢將促使企業重新思考其 AI 策略，從「一個模型解決所有問題」轉向「多個專業模型協同工作」的架構。
 
-**從被動回應到主動防護的戰略轉變**正在雲端服務領域加速推進。Cloudflare 在多個安全事件中的快速回應 [[11]](#ref-11)[[12]](#ref-12) 展現了現代雲端服務提供商的主動安全防護能力。這種轉變不僅提升了服務的安全性，也為客戶提供了更高的安全保障。
+### 軟體工程領域趨勢
 
-**專用架構解決方案的興起**。Jetflow 數據管道框架 [[13]](#ref-13) 這類針對特定場景最佳化的架構解決方案正在增多，這反映了企業對於高效能、專業化基礎設施解決方案的需求不斷增長。預期未來將出現更多針對特定應用場景最佳化的基礎設施解決方案。
+**AI 輔助開發將成為標準配置**
 
-<a id="多模態-ai-應用的商業化加速"></a>
+**GitHub Copilot** 整合 **GPT-5** [[4]](#ref-4) 以及 **Microsoft** 全面整合 **OpenAI** 技術 [[5]](#ref-5) 的舉動表明，AI 輔助開發正在從「可選功能」轉變為「標準配置」。未來的整合開發環境 (IDE) 如果沒有 AI 輔助功能，將被視為過時的工具。
 
-### 多模態 AI 應用的商業化加速
+這種趨勢將深刻改變軟體開發的工作流程。程式設計師將更多時間投入在系統設計、需求分析和程式碼審查上，而重複性的程式碼撰寫工作將大幅減少。同時，這也意味著程式設計教育需要調整重點，從語法記憶轉向邏輯思維和系統思考能力的培養。
 
-**效能最佳化成為多模態 AI 商業化的關鍵瓶頸**。TimeScope 基準測試 [[7]](#ref-7) 和 Flux LoRA 快速推理 [[8]](#ref-8) 的發布，都指向了多模態 AI 模型在實際部署中面臨的效能挑戰。隨著這些技術問題的逐步解決，多模態 AI 應用的商業化部署將會加速。
+**雲端平台 AI 服務競爭白熱化**
 
-**標準化評估框架的建立**為多模態 AI 的發展提供了重要支撐。**TimeScope** 這類基準測試工具的出現，為不同模型之間的比較和選擇提供了客觀標準，這將有助於推動整個多模態 AI 生態系統的健康發展。
+**Microsoft** 將 **gpt-oss** 引入 **Azure AI** [[6]](#ref-6)，**Cloudflare** 與 **OpenAI** 合作推出 **Workers AI** [[8]](#ref-8)，以及 **Google Cloud** 推出 **Gemini CLI** [[13]](#ref-13)，都顯示了雲端平台在 AI 服務領域的激烈競爭。
+
+我們可以預期，在未來 6-12 個月內，各大雲端服務商將推出更多 AI 相關服務，從模型託管、微調服務到專業化的 AI 應用。這種競爭將推動 AI 服務的價格下降和功能提升，最終受益的將是開發者和企業用戶。
+
+### 網路基礎設施與資料治理趨勢
+
+**AI 時代的資料主權戰爭將愈演愈烈**
+
+**Cloudflare** 與 **Perplexity** 的爭議 [[7]](#ref-7) 只是冰山一角，它揭示了 AI 時代資料取得與使用的根本性衝突。隨著 AI 模型對資料需求的不斷增長，內容創作者、平台營運商和 AI 公司之間的利益衝突將更加激烈。
+
+未來我們可能會看到更多類似的爭議，以及相應的技術和法律解決方案的出現。新的技術標準和協議可能會被制定，以平衡 AI 發展需求與資料權益保護。同時，我們也可能看到更多「按次付費」的資料使用模式出現，讓內容擁有者能夠從其資料的 AI 應用中獲得合理報酬。
+
+**邊緣運算與 AI 推理的結合趨勢**
+
+**Cloudflare** 重新設計 **Workers KV** [[12]](#ref-12) 以及與 **OpenAI** 的合作 [[8]](#ref-8)，展現了邊緣運算與 AI 推理結合的趨勢。隨著 AI 模型變得更加高效，在邊緣節點進行 AI 推理將成為可能，這將大幅降低延遲並提高使用者體驗。
+
+這種趨勢將推動更多邊緣運算服務商投資 AI 基礎設施，並可能導致新的商業模式出現。開發者將能夠在全球分散的邊緣節點上部署 AI 應用，為使用者提供更快速、更可靠的 AI 服務。
+
+### 產業生態系統演進趨勢
+
+**AI 技術民主化加速**
+
+從 **OpenAI** 的開放權重模型 [[2]](#ref-2) 到各大雲端平台提供的 AI 服務，我們看到 AI 技術正在快速民主化。這種趨勢將使更多中小企業和個人開發者能夠接觸到先進的 AI 技術，推動創新應用的出現。
+
+我們可以預期，在未來 12-18 個月內，將出現大量基於這些開放 AI 技術的創新應用，從垂直領域的專業工具到消費者應用，AI 技術將滲透到更多行業和場景中。
+
+**跨平台 AI 整合成為常態**
+
+**Microsoft** 在多個產品線中整合 **OpenAI** 技術 [[5]](#ref-5)[[6]](#ref-6)[[11]](#ref-11)，以及 **Google Cloud** 在不同領域的 AI 應用 [[13]](#ref-13)[[14]](#ref-14)[[15]](#ref-15)，都顯示了跨平台 AI 整合的趨勢。
+
+未來，我們可能會看到更多的 AI 技術在不同平台和應用之間無縫整合，形成一個更加互聯的 AI 生態系統。這將為使用者提供更一致、更智慧的體驗，同時也將推動 AI 技術標準化的發展。
+
+---
 
 <a id="參考資料"></a>
 
 ## 參考資料
 
-| 編號                    | 文章標題                                                                                                                                                                                                                      | 亮點摘要                                                               | 發布日期   | 來源                                                                                                                                     |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="ref-1">[1]</a>   | [Thoughts on America's AI Action Plan](https://www.google.com/search?q=Thoughts+on+America%27s+AI+Action+Plan)                                                                                                                | Anthropic 對美國 AI 行動計劃提出政策建議，強調建立 AI 全球標準的重要性 | 2025-07-23 | [Anthropic](https://www.anthropic.com/news/thoughts-on-america-s-ai-action-plan)                                                         |
-| <a id="ref-2">[2]</a>   | [Anthropic partners with the University of Chicago's Becker Friedman Institute on AI economic research](https://www.google.com/search?q=Anthropic+partners+University+Chicago+Becker+Friedman+Institute+AI+economic+research) | 與芝加哥大學建立 AI 經濟研究合作，探討 AI 對經濟影響的深度分析         | 2025-07-23 | [Anthropic](https://www.anthropic.com/news/anthropic-partners-with-the-university-of-chicago-s-becker-friedman-institute-on-ai-economic) |
-| <a id="ref-3">[3]</a>   | [Anthropic to sign the EU Code of Practice](https://www.google.com/search?q=Anthropic+sign+EU+Code+Practice)                                                                                                                  | Anthropic 承諾簽署歐盟實踐準則，展現國際合規承諾                       | 2025-07-21 | [Anthropic](https://www.anthropic.com/news/eu-code-practice)                                                                             |
-| <a id="ref-4">[4]</a>   | [Anthropic Signs CMS Health Tech Ecosystem Pledge to Advance Healthcare Interoperability](https://www.google.com/search?q=Anthropic+CMS+Health+Tech+Ecosystem+Pledge+Healthcare+Interoperability)                             | 簽署 CMS 健康科技生態系統承諾，推進醫療互操作性發展                    | 2025-07-30 | [Anthropic](https://www.anthropic.com/news/anthropic-signs-cms-health-tech-ecosystem-pledge-to-advance-healthcare-interoperability)      |
-| <a id="ref-5">[5]</a>   | [Say hello to hf: a faster, friendlier Hugging Face CLI](https://www.google.com/search?q=hf+faster+friendlier+Hugging+Face+CLI)                                                                                               | 推出全新 hf CLI 工具，提供更快速友善的命令列體驗                       | 2025-07-25 | [Hugging Face](https://huggingface.co/blog/hf-cli)                                                                                       |
-| <a id="ref-6">[6]</a>   | [Introducing Trackio: A Lightweight Experiment Tracking Library from Hugging Face](https://www.google.com/search?q=Trackio+Lightweight+Experiment+Tracking+Library+Hugging+Face)                                              | 發布輕量級實驗追蹤庫，簡化機器學習實驗管理流程                         | 2025-07-29 | [Hugging Face](https://huggingface.co/blog/trackio)                                                                                      |
-| <a id="ref-7">[7]</a>   | [TimeScope: How Long Can Your Video Large Multimodal Model Go?](https://www.google.com/search?q=TimeScope+Video+Large+Multimodal+Model)                                                                                       | 推出影片多模態模型基準測試，評估模型處理長影片的能力                   | 2025-07-23 | [Hugging Face](https://huggingface.co/blog/timescope-video-lmm-benchmark)                                                                |
-| <a id="ref-8">[8]</a>   | [Fast LoRA inference for Flux with Diffusers and PEFT](https://www.google.com/search?q=Fast+LoRA+inference+Flux+Diffusers+PEFT)                                                                                               | 實現 Flux 模型的快速 LoRA 推理，大幅提升模型部署效率                   | 2025-07-23 | [Hugging Face](https://huggingface.co/blog/lora-fast)                                                                                    |
-| <a id="ref-9">[9]</a>   | [Introducing Wide Research](https://www.google.com/search?q=Manus+Introducing+Wide+Research)                                                                                                                                  | 推出 Wide Research 功能，將複雜研究任務分解為多個子任務同時執行        | 2025-08-01 | [Manus](https://manus.im/updates)                                                                                                        |
-| <a id="ref-10">[10]</a> | [Introducing New Themes for Manus Slides](https://www.google.com/search?q=Manus+New+Themes+Slides)                                                                                                                            | 更新 Slides 主題設計，讓簡報製作更加精緻專業                           | 2025-07-30 | [Manus](https://manus.im/updates)                                                                                                        |
-| <a id="ref-11">[11]</a> | [Vulnerability disclosure on SSL for SaaS v1 (Managed CNAME)](https://www.google.com/search?q=Cloudflare+Vulnerability+disclosure+SSL+SaaS+Managed+CNAME)                                                                     | 主動披露 SSL for SaaS 漏洞並提供防護措施，展現主動安全防護能力         | 2025-08-01 | [Cloudflare](https://blog.cloudflare.com)                                                                                                |
-| <a id="ref-12">[12]</a> | [Cloudflare protects against critical SharePoint vulnerability, CVE-2025-53770](https://www.google.com/search?q=Cloudflare+SharePoint+vulnerability+CVE-2025-53770)                                                           | 針對 SharePoint 關鍵漏洞提供即時保護，確保客戶服務安全                 | 2025-07-22 | [Cloudflare](https://blog.cloudflare.com)                                                                                                |
-| <a id="ref-13">[13]</a> | [Building Jetflow: a framework for flexible, performant data pipelines at Cloudflare](https://www.google.com/search?q=Cloudflare+Jetflow+framework+data+pipelines)                                                            | 發布 Jetflow 數據管道框架，解決大規模數據攝取挑戰                      | 2025-07-23 | [Cloudflare](https://blog.cloudflare.com)                                                                                                |
-| <a id="ref-14">[14]</a> | [How Anthropic teams use Claude Code](https://www.google.com/search?q=Anthropic+teams+Claude+Code)                                                                                                                            | 分享 Anthropic 團隊使用 Claude Code 的實際案例和最佳實踐               | 2025-07-24 | [Anthropic](https://www.anthropic.com/news/how-anthropic-teams-use-claude-code)                                                          |
-| <a id="ref-15">[15]</a> | [Serverless Statusphere: a walk through building serverless ATProto applications on Cloudflare's Developer Platform](https://www.google.com/search?q=Cloudflare+Serverless+ATProto+applications+Developer+Platform)           | 提供構建無伺服器 ATProto 應用的完整指南，展現去中心化應用開發新範式    | 2025-07-24 | [Cloudflare](https://blog.cloudflare.com)                                                                                                |
+### AI 科技領域
+
+| 編號                    | 文章標題                                                                                                                                         | 一句話結論                                                           | 發布日期   | 來源                                                                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------- |
+| <a id="ref-1"></a>[1]   | [Introducing GPT-5](https://www.google.com/search?q=Introducing+GPT-5)                                                                           | OpenAI 發布達到博士水平的 GPT-5 旗艦模型                             | 2025-08-07 | [OpenAI 官方新聞](https://openai.com/news/)                          |
+| <a id="ref-2"></a>[2]   | [Introducing gpt-oss](https://www.google.com/search?q=Introducing+gpt-oss)                                                                       | OpenAI 發布開放權重模型 gpt-oss-120b 和 gpt-oss-20b                  | 2025-08-05 | [OpenAI 官方新聞](https://openai.com/news/)                          |
+| <a id="ref-3"></a>[3]   | [Claude Opus 4.1](https://www.google.com/search?q=Claude+Opus+4.1)                                                                               | Anthropic 發布專為程式設計優化的 Claude Opus 4.1，SWE-bench 達 74.5% | 2025-08-05 | [Anthropic 官方新聞](https://www.anthropic.com/news/claude-opus-4-1) |
+| <a id="ref-9"></a>[9]   | [GPT-5 for developers](https://www.google.com/search?q=GPT-5+for+developers)                                                                     | OpenAI 推出針對開發者的 GPT-5 專門版本                               | 2025-08-07 | [OpenAI 官方新聞](https://openai.com/news/)                          |
+| <a id="ref-10"></a>[10] | [Providing ChatGPT to the Entire U.S. Federal Workforce](https://www.google.com/search?q=Providing+ChatGPT+to+the+Entire+U.S.+Federal+Workforce) | OpenAI 為美國聯邦政府提供 ChatGPT 服務                               | 2025-08-06 | [OpenAI 官方新聞](https://openai.com/news/)                          |
+
+### 軟體工程領域
+
+| 編號                    | 文章標題                                                                                                                                                                                                    | 一句話結論                                                  | 發布日期   | 來源                                                           |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------- | -------------------------------------------------------------- |
+| <a id="ref-4"></a>[4]   | [GitHub Copilot GPT-5 Integration](https://www.google.com/search?q=GitHub+Copilot+GPT-5+Integration)                                                                                                        | GitHub Copilot 成為首個整合 GPT-5 的開發工具                | 2025-08-07 | [GitHub 官方部落格](https://github.blog/)                      |
+| <a id="ref-5"></a>[5]   | [Microsoft incorporates OpenAI's GPT-5 into consumer, developer and enterprise offerings](https://www.google.com/search?q=Microsoft+incorporates+OpenAI+GPT-5+into+consumer+developer+enterprise+offerings) | Microsoft 全面將 GPT-5 整合到消費者、開發者和企業產品中     | \*未知時間 | [Microsoft 官方新聞](https://news.microsoft.com/source)        |
+| <a id="ref-6"></a>[6]   | [OpenAI's open‑source model: gpt‑oss on Azure AI](https://www.google.com/search?q=OpenAI+open+source+model+gpt+oss+on+Azure+AI)                                                                             | Microsoft 將 OpenAI 的開源模型 gpt-oss 引入 Azure AI 平台   | \*未知時間 | [Microsoft 官方新聞](https://news.microsoft.com/source)        |
+| <a id="ref-11"></a>[11] | [Bing Image Creator adds GPT-4o alongside DALL-E3 for even more free ways to create](https://www.google.com/search?q=Bing+Image+Creator+adds+GPT-4o+alongside+DALL-E3)                                      | Microsoft Bing 圖像創建器添加 GPT-4o 和 DALL-E3 功能        | \*未知時間 | [Microsoft 官方新聞](https://news.microsoft.com/source)        |
+| <a id="ref-13"></a>[13] | [Meet your new AI coding teammate: Gemini CLI GitHub Actions](https://www.google.com/search?q=Meet+your+new+AI+coding+teammate+Gemini+CLI+GitHub+Actions)                                                   | Google Cloud 推出新的 AI 編碼夥伴 Gemini CLI GitHub Actions | \*未知時間 | [Google Cloud 官方部落格](https://blog.google/products/cloud/) |
+
+### 網路/伺服器等基礎領域
+
+| 編號                    | 文章標題                                                                                                                                                                                                      | 一句話結論                                                    | 發布日期   | 來源                                                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------- | ---------------------------------------------------- |
+| <a id="ref-7"></a>[7]   | [Perplexity is using stealth, undeclared crawlers to evade website no-crawl directives](https://www.google.com/search?q=Perplexity+is+using+stealth+undeclared+crawlers+to+evade+website+no-crawl+directives) | Cloudflare 指控 Perplexity 使用隱形爬蟲繞過網站保護機制       | 2025-08-04 | [Cloudflare 官方部落格](https://blog.cloudflare.com) |
+| <a id="ref-8"></a>[8]   | [Partnering with OpenAI to bring their new open models onto Cloudflare Workers AI](https://www.google.com/search?q=Partnering+with+OpenAI+to+bring+their+new+open+models+onto+Cloudflare+Workers+AI)          | Cloudflare 與 OpenAI 合作，將新的開放模型引入 Workers AI 平台 | 2025-08-05 | [Cloudflare 官方部落格](https://blog.cloudflare.com) |
+| <a id="ref-12"></a>[12] | [Redesigning Workers KV for increased availability and faster performance](https://www.google.com/search?q=Redesigning+Workers+KV+for+increased+availability+and+faster+performance)                          | Cloudflare 重新設計 Workers KV 以提高可用性和性能             | 2025-08-08 | [Cloudflare 官方部落格](https://blog.cloudflare.com) |
+
+### 雲端服務與基礎設施領域
+
+| 編號                    | 文章標題                                                                                                                                                                   | 一句話結論                                                  | 發布日期   | 來源                                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------- | -------------------------------------------------------------- |
+| <a id="ref-14"></a>[14] | [Can AI save nurses millions of hours of paperwork?](https://www.google.com/search?q=Can+AI+save+nurses+millions+of+hours+of+paperwork)                                    | Google Cloud 探索 AI 為護士節省數百萬小時文書工作的解決方案 | \*未知時間 | [Google Cloud 官方部落格](https://blog.google/products/cloud/) |
+| <a id="ref-15"></a>[15] | [AI from Google Cloud steps up to the plate at the MLB All-Star Game](https://www.google.com/search?q=AI+from+Google+Cloud+steps+up+to+the+plate+at+the+MLB+All-Star+Game) | Google Cloud 的 AI 技術在 MLB 全明星賽中展示應用            | \*未知時間 | [Google Cloud 官方部落格](https://blog.google/products/cloud/) |
 
 ---
 
 <a id="報告說明"></a>
-**報告說明：**
 
-- 本報告嚴格遵循 2025-07-20 至 2025-08-04 的時間範圍
-- 所有來源均為官方網站，確保資訊權威性
-- 所有文章均有明確發布日期標記
-- 內容針對程式設計師群體，著重技術發展和實務應用分析
+## 報告說明
+
+本報告整理了 2025 年 7 月 25 日至 2025 年 8 月 9 日（近 15 天）期間的重要科技新聞，主要針對程式設計師群體撰寫。所有資料來源均為權威官方網站，包括 **OpenAI**、**Anthropic**、**Cloudflare**、**Microsoft** 和 **Google Cloud** 等公司的官方發布。
+
+**資料來源說明：**
+
+- 標記「\*未知時間」的項目表示該新聞確定在近期發布，但無法確定精確發布時間
+- 所有引用編號均可點擊跳轉至對應的參考資料
+- 快速搜尋連結可協助讀者進一步查證資訊
+
+**報告作者：** Manus AI  
+**報告日期：** 2025-08-09  
+**資料範圍：** 2025-07-25 至 2025-08-09
+
+---
