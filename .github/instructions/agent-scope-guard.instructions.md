@@ -1,5 +1,4 @@
 ---
-title: Agent 變更範圍控管規範（Strict Scope Guard）
 applyTo: "**/*"
 description: "禁止代理修改與提示詞無關的內容；不確定時先請求確認。"
 ---
