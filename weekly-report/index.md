@@ -3,198 +3,157 @@ title: 科技服務資訊週記
 description: AI 自動彙整的科技服務資訊週記，使用 Manus Plus ，目前抓週六或週日更新。
 ---
 
-# 2025-11-15 科技服務資訊週記
+# 2025-11-22 科技服務資訊週記
 
-Meta：作者：Manus AI 　報告日期：2025-11-15
+Meta：作者：Manus AI 　報告日期：2025-11-22
 
 ## <a id="outline"></a>大綱
 
 - [總結](#summary)
 - [亮點](#highlights)
   - [AI 科技](#highlights-ai)
+  - [資訊安全](#highlights-security)
+  - [雲端基礎設施](#highlights-cloud)
   - [軟體工程](#highlights-software)
-  - [軟硬體資訊安全](#highlights-security)
-  - [硬體或軟硬整合](#highlights-hardware)
-  - [網路/伺服器等基礎](#highlights-infrastructure)
-  - [金融科技](#highlights-fintech)
-  - [醫療科技](#highlights-medical)
+  - [開發工具](#highlights-devtools)
+  - [量子運算](#highlights-quantum)
+  - [硬體與晶片](#highlights-hardware)
+  - [地緣政治](#highlights-geopolitics)
   - [運輸物流](#highlights-transport)
-  - [房地產與室內外裝潢](#highlights-realestate)
-  - [現場表演藝術](#highlights-performance)
   - [影視音樂](#highlights-media)
-  - [其他領域科技應用突破](#highlights-other)
+  - [能源科技](#highlights-energy)
 - [趨勢分析](#trends)
-  - [AI 科技：從「模型能力」到「生態整合」的價值轉移](#trends-ai-ecosystem)
-  - [軟體工程：AI 驅動的「對話式開發」與「開發者體驗」的再定義](#trends-conversational-dev)
-  - [網路/伺服器等基礎：雲端邊界模糊化與基礎設施的「去中心化」](#trends-decentralized-infra)
-  - [跨領域整合：AI 作為通用目的技術的全面滲透](#trends-cross-domain)
-  - [基礎設施與硬體：為 AI 時代重構的運算與安全典範](#trends-infra-security)
-  - [支付與交通：物理世界的數位化與自動化](#trends-payment-transport)
+  - [AI 平台化與基礎設施軍備競賽](#trends-ai-platform)
+  - [供應鏈與基礎軟體成為主要攻擊向量](#trends-supply-chain)
+  - [開源標準引領基礎設施現代化](#trends-open-source)
+  - [前瞻技術的實用化曙光](#trends-future-tech)
 - [參考資料](#references)
-- [報告說明](#about)
-
----
 
 ## <a id="summary"></a>總結
 
-本週技術報告涵蓋自 2025 年 11 月 1 日至 11 月 15 日的全球科技動態，聚焦於對程式設計師社群具有高度影響的領域。AI 領域的發展依然是焦點，**Apple** 與 **Google** 的巨額合作案預示著大型語言模型將更深地整合到主流消費者生態系中 [[2]](#ref-2)，而 **Google** 也將其 AI 工具免費導入 **Google Classroom** [[29]](#ref-29)，顯示 AI 正全面滲透從高階應用到基礎教育的各個層面。在基礎設施層面，**Cloudflare** 推出的 **Workers VPC Services** [[15]](#ref-15) 為開發者提供了無縫的跨雲與本地混合部署能力，預示著 Serverless 架構將進一步突破傳統網路邊界。資安方面，**Microsoft** 的例行更新中揭露的零日漏洞 [[10]](#ref-10) 再次提醒開發者，供應鏈與底層核心的安全性是不可忽視的環節。整體而言，AI 的影響力正從模型本身擴散至硬體設計 [[3]](#ref-3)、房地產投資策略 [[28]](#ref-28)、乃至影視內容的創作模式 [[20]](#ref-20)，開發者不僅需要掌握新的工具，更需理解其背後的架構演進與潛在的資安風險。
-
----
+本週（2025年11月7日至11月22日）全球科技領域迎來多項重大進展，對程式設計師社群產生深遠影響。在 **AI 科技** 方面，Google 發布了 Gemini 3，與 OpenAI 的競爭白熱化，同時在台灣設立了美國總部外最大的 AI 基礎設施研發中心，凸顯台灣在全球 AI 供應鏈中的關鍵地位 [[13]](#ref-13) [[9]](#ref-9)。**資訊安全** 領域警鐘頻傳，從 Google 確認的供應鏈攻擊導致 200 多家企業資料外洩，到 Chrome 和 7-Zip 的零日漏洞被積極利用，顯示出供應鏈安全和軟體漏洞修補的急迫性 [[1]](#ref-1) [[3]](#ref-3) [[2]](#ref-2)。在 **雲端基礎設施與開發工具** 方面，Cloudflare 的全球性當機事件再次凸顯了網路基礎設施的脆弱性 [[7]](#ref-7)，而 Docker Engine v29 的架構更新、Microsoft Azure 推出分散式 PostgreSQL 服務 HorizonDB，以及 VSCode 和 Google Antigravity 兩大 AI 驅動的 IDE 更新，則為開發者帶來了更現代化、高效能的工具選項 [[10]](#ref-10) [[12]](#ref-12) [[20]](#ref-20) [[21]](#ref-21)。此外，**金融科技** 和 **量子運算** 領域也取得突破，JPMorgan 與 DBS 合作探索代幣化存款的互通性，IBM 則在量子處理器和容錯運算路徑上邁出重要一步，預示著未來技術的巨大潛力 [[8]](#ref-8) [[11]](#ref-11)。整體而言，本週的技術動態展現了 AI 驅動的快速創新、日益複雜的資安挑戰，以及對更強大、更具韌性的基礎設施的持續追求。與此同時，中美科技戰持續升溫，中國據報已禁止政府資助的資料中心使用外國 AI 晶片，力求技術自主 [[14]](#ref-14)；而微軟的例行安全更新則修補了一個已被積極利用的零日漏洞，再次提醒開發者潛在的系統風險無所不在 [[15]](#ref-15)。在**軟體工程**領域，GitHub Copilot 的持續進化，正透過強化學習與自訂模型訓練，提供更精準的程式碼建議，提升開發效率 [[16]](#ref-16)。**運輸物流**方面，Waymo 將其全自動駕駛服務擴展至五個新城市，象徵著自駕技術商業化進程的加速 [[17]](#ref-17)。**影視音樂**產業也迎來變革，華納音樂與 Stability AI 的合作，預示著生成式 AI 將在音樂創作中扮演更重要的角色 [[18]](#ref-18)。最後，在**能源科技**領域，Tokamak Energy 在核融合磁鐵技術上的突破，為潔淨能源的未來帶來了新的希望 [[19]](#ref-19)。
 
 ## <a id="highlights"></a>亮點
 
 ### <a id="highlights-ai"></a>AI 科技
 
-**Apple 斥資十億美元整合 Google Gemini，Siri 迎來史上最大升級**
+**Google 發布 Gemini 3 與 Antigravity 平台，AI 競爭進入新階段** [[13]](#ref-13)
 
-根據 **Bloomberg** 報導，**Apple** 計劃每年支付約十億美元，以採用 **Google** 開發的 1.2 兆參數大型語言模型 **Gemini**，對旗下語音助理 **Siri** 進行根本性改造 [[2]](#ref-2)。這項合作案對開發者社群釋放出強烈訊號：即使是擁有頂尖研發團隊的科技巨頭，在面對基礎模型的龐大投入時，也傾向選擇策略結盟而非凡事自研。對 iOS 開發者而言，這意味著未來的 **SiriKit** 與相關 API 可能會具備更強大的自然語言理解與生成能力，能夠處理更複雜的上下文互動，為 App 帶來更智慧化的語音操作體驗。例如，未來的 App 或許能透過 Siri 理解「幫我預訂下週五晚上去信義區那家上次給了五星好評的義大利餐廳」這類模糊指令，並直接完成訂位，而無需開發者預先定義所有對話流程。
+Google 於 11 月 18 日發布其最新 AI 模型 Gemini 3，強調能更好地理解複雜問題的上下文與意圖，減少使用者重複提示的需求。此舉被視為直接挑戰 OpenAI 的 GPT-5，顯示 AI 巨頭間的競爭已從單純的模型能力，擴展到開發者體驗與應用生態系的全面對抗。
 
-**AI 驅動 IC 設計變革，自研晶片與記憶體整合定義下個十年**
+### <a id="highlights-security"></a>資訊安全
 
-根據市調機構 **TrendForce** 的分析，AI 正從根本上重塑 IC 設計產業，三大戰場已然浮現：先進製程、記憶體整合與雲端服務商（CSP）的自研晶片 [[3]](#ref-3)。對軟體工程師而言，這不僅是硬體層面的變革。首先，**Google**、**AWS**、**Microsoft** 等巨頭全面投入自研 **ASIC** 晶片，意味著雲端服務的性價比與功能將更深度地與其底層硬體綁定，開發者在選擇雲端平台時，除了考量 API、SDK 的易用性外，還需評估其專用硬體在特定工作負載（如模型訓練或推論）上的效能優勢。其次，**HBM** 的頻寬瓶頸推動了「邏輯—記憶體共同設計」的趨勢，這代表未來的高效能運算將更依賴軟硬體協同設計，熟悉底層硬體架構的軟體人才將更具競爭力。
+**供應鏈與基礎軟體漏洞頻傳，零日攻擊成常態** [[1]](#ref-1) [[3]](#ref-3) [[2]](#ref-2) [[15]](#ref-15)
+
+本週資安事件頻發，從 Gainsight 供應鏈攻擊波及 200 多家企業，到 Chrome、7-Zip 及 Windows 核心中發現已被積極利用的零日漏洞，顯示攻擊者正將目標鎖定在影響廣泛的第三方服務與基礎軟體。開發者與維運人員除了需應對供應鏈風險，更需建立快速應變的修補流程，以應對層出不窮的零日威脅。
+
+### <a id="highlights-cloud"></a>雲端基礎設施
+
+**Microsoft 推出 Azure HorizonDB，挑戰分散式 PostgreSQL 市場** [[12]](#ref-12)
+
+Microsoft 推出 100% 相容開源 PostgreSQL 的全分散式資料庫服務 Azure HorizonDB，直接對標 AWS Aurora、Google AlloyDB 等競爭對手。HorizonDB 透過新的儲存層實現高效能與高可用性，並整合了向量索引等 AI 功能。這顯示雲端資料庫市場的競爭正圍繞著開源標準（特別是 PostgreSQL）與 AI 整合能力展開。
 
 ### <a id="highlights-software"></a>軟體工程
 
-**AI 驅動「氛圍編碼」，軟體開發迎來對話式新典範**
+**GitHub Copilot 透過強化學習進化，提升程式碼建議品質** [[16]](#ref-16)
+
+GitHub Copilot 的「下一次編輯建議」功能透過自訂模型訓練與強化學習獲得顯著提升。最新的 11 月版本不僅建議更精準，也更少干擾開發者。相較於前一版本，新模型的建議接受率提升了 26.5%，同時隱藏率降低了 25.6%，顯示 AI 輔助開發工具正朝向更理解開發者意圖、更無縫整合的方向發展。
+
+### <a id="highlights-devtools"></a>開發工具
+
+**Google 發布全新 AI IDE Antigravity，挑戰傳統開發模式** [[21]](#ref-21)
+
+與 Gemini 3 同步亮相的，是 Google 全新打造的下一代 AI 整合開發環境（IDE）－ Antigravity。它不僅是一個編輯器，更是一個以「代理優先」（Agent-First）為核心的開發平台，深度整合了 AI 能力，支援跨介面代理（編輯器、終端機、瀏覽器同步）、自然語言程式碼命令、以及基於任務的代理活動監控。Antigravity 的目標是讓開發者透過更高階的抽象（例如 "vibe coding"）與 AI 協作，而非僅僅是程式碼補全，這預示著 AI 將從「輔助工具」轉變為開發流程中的「核心夥伴」。
+
+**VSCode v1.106 強化 AI 代理整合，提升開發體驗** [[20]](#ref-20)
+
+VSCode 在其 10 月更新（1.106 版）中，同樣聚焦於 AI 代理的深度整合。新推出的「Agent HQ」提供了一個統一的視圖來管理所有本地和遠端的 AI 會話，並引入「Plan Agent」幫助開發者在動手前拆解複雜任務。此外，版本更新還包括將 chat modes 重新命名為更直觀的「Custom Agents」，並強化了其自訂能力。這些更新顯示，主流 IDE 正在積極擁抱 AI 代理，試圖在現有開發工作流程中，無縫融入更強大的 AI 協作能力。
 
 
+**Docker Engine v29 進行重大架構重構，預設擁抱 containerd** [[10]](#ref-10)
 
-**Microsoft** 的報導指出，一種名為「氛圍編碼」（Vibe Coding）的新趨勢正在興起，開發者甚至非技術人員可以透過與 AI 的自然語言對話來建構、測試和除錯應用程式 [[8]](#ref-8)。這代表軟體開發正從傳統的「指令式」演變為「對話式」。對開發團隊而言，這不僅僅是生產力工具的改變，更是開發流程的重塑。未來的開發環境可能更像一個協作的對話空間，而不是單純的程式碼編輯器。同時，**GitHub** 也推出了 **Copilot CLI** 的教學指南 [[7]](#ref-7)，將 AI 輔助能力從 IDE 擴展到終端機，讓開發者在執行系統管理、測試腳本等任務時也能獲得 AI 的即時幫助。這兩個趨勢共同指向一個未來：AI 將成為無所不在的開發夥伴，深刻改變軟體如何被創造與維護。*編按：笑死這幾百年前的事情。*
+Docker Engine v29 將 containerd image store 設為新安裝的預設選項，並遷移至 Go modules。這項基礎性更新簡化了 Docker 的內部架構，使其與 Kubernetes 等業界標準更緊密地結合，為懶人載入（lazy pulling）、對等網路分發（peer-to-peer distribution）等未來功能鋪路，對開發者的容器化工作流程將產生深遠影響。
 
-### <a id="highlights-security"></a>軟硬體資訊安全
+### <a id="highlights-quantum"></a>量子運算
 
-**微軟十一月更新修補 66 個漏洞，含一個已遭利用的 Windows 核心零日漏洞**
+**IBM 發布 Nighthawk 量子處理器，向量子優勢與容錯運算邁進** [[11]](#ref-11)
 
-**Microsoft** 在 11 月的例行更新（Patch Tuesday）中，修補了 66 個安全漏洞，其中包括一個已被駭客實際利用於攻擊的 **Windows Kernel** 權限提升漏洞（**CVE-2025-62215**）[[10]](#ref-10) [[11]](#ref-11)。這個漏洞允許攻擊者在取得本地端存取權限後，將自身權限提升至 **SYSTEM** 等級，完全控制受害系統。對開發者與維運人員來說，這再次凸顯了即時更新作業系統的重要性。更深層的啟示是，即使應用程式本身寫得再安全，若底層的作業系統核心存在漏洞，整個系統的安全性依然岌岌可危。這提醒開發者在設計應用程式時，應遵循「最小權限原則」，即使程式被攻陷，也能限制損害範圍，避免攻擊者輕易取得整個系統的控制權。
+IBM 於 11 月 12 日發布其最新的 120 量子位元處理器 Nighthawk，並展示了實現容錯運算所需的關鍵元件 Loon 處理器。IBM 的目標是在 2026 年底實現「量子優勢」，並在 2029 年打造出大規模容錯量子電腦。這代表量子運算正從理論研究，加速走向解決真實世界問題的實用階段。
 
-### <a id="highlights-hardware"></a>硬體或軟硬整合
+### <a id="highlights-hardware"></a>硬體與晶片
 
-**量子運算與 AI 晶片競賽加速，開發者需關注底層架構演進**
+**Google 在台設立最大 AI 硬體研發中心，強化台灣供應鏈樞紐地位** [[9]](#ref-9)
 
-硬體領域本週的兩則新聞，揭示了運算架構正朝向兩個極端發展。**IBM** 發表全新量子處理器，並宣布將在其 300mm 晶圓廠加速量子晶圓的開發與製造，目標是將晶片複雜度提升 10 倍 [[19]](#ref-19)。雖然量子運算距離大規模商用仍有距離，但對於密碼學、藥物設計、金融建模等特定領域的開發者而言，提前了解量子演算法與相關開發工具（如 **Qiskit**）將是未來的競爭優勢。另一方面，**Reuters** 報導指出，**Nvidia** 已將其 GPU 發布週期從每二至三年縮短為每年一次 [[18]](#ref-18)，這加速了舊晶片的淘汰速度，也意味著開發者需要更頻繁地評估硬體升級對應用程式效能的影響。這兩個趨勢共同告訴我們，未來的軟體開發將更加依賴對底層硬體架構的深入理解。
+Google 於 11 月 20 日在台北士林啟用美國總部以外最大的 AI 基礎設施硬體研發中心。此舉不僅看重台灣完整的軟硬體與供應鏈生態系，能大幅縮短開發週期，也將使其成為 Google 全球 AI 服務（如搜尋、YouTube、Gemini）的創新骨幹，進一步鞏固台灣在全球 AI 硬體發展中的核心地位。
 
-### <a id="highlights-infrastructure"></a>網路/伺服器等基礎
+### <a id="highlights-geopolitics"></a>地緣政治
 
-**Cloudflare Workers VPC 打破雲端邊界，實現無縫混合雲部署**
+**中國據報禁止政府資料中心使用外國 AI 晶片，加速技術脫鉤** [[14]](#ref-14)
 
-**Cloudflare** 正式推出 **Workers VPC Services**，允許開發者的 **Workers** 程式碼從全球任何節點，透過安全的 **Cloudflare Tunnel**，直接存取部署在 **AWS**、**GCP**、**Azure** 或企業本地私有網路中的服務，如資料庫、API 或容器 [[15]](#ref-15)。這項功能對程式設計師而言，是 **Serverless** 與混合雲架構的一大突破。過去，若想讓 **Edge** 端的 **Serverless** 函數存取內網資源，通常需要設定複雜的 **VPC Peering**、**VPN Gateway** 或將內網服務暴露在公網上，不僅設定繁瑣，也帶來安全風險。如今，開發者只需在內網部署一個輕量的 **Tunnel**，即可透過 **Service Binding** 的方式，讓 **Worker** 如同呼叫內部服務般存取私有資源，大幅簡化了混合雲應用的開發與部署複雜度。
-
-### <a id="highlights-fintech"></a>金融科技
-
-**穩定幣進入主流支付，Cash App 與國際貿易雙線並進**
-
-金融科技領域本週出現兩個重要訊號，顯示穩定幣正從加密貨幣的小眾應用，邁向主流支付工具。首先，由 **Jack Dorsey** 領導的 **Block** 旗下 **Cash App** 宣布即將支援穩定幣的發送與接收功能 [[23]](#ref-23)，這意味著數千萬美國用戶將能直接在日常使用的支付 App 中操作穩定幣，大幅降低了加密貨幣的使用門檻。其次，台灣外貿協會將於 12 月 15 日舉辦論壇，邀請 **Circle**（**USDC** 發行商）與 **VISA** 等業者，探討穩定幣在國際貿易中的實際應用 [[24]](#ref-24)。對開發者而言，這預示著支付 API 的生態系即將迎來重大變革。未來的應用程式可能需要同時支援傳統法幣、信用卡與穩定幣等多元支付方式，而熟悉區塊鏈技術與智能合約的開發者，將在這波金融科技創新中扮演關鍵角色。
-
-### <a id="highlights-medical"></a>醫療科技
-
-**AI 情感分析應用於複雜醫療診斷，準確率顯著提升**
-
-根據 **加州大學舊金山分校（UCSF）** 的最新研究，將 AI 情感分析技術應用於電子健康記錄（EHR）中的臨床筆記，能夠顯著提高對複雜醫療狀況（如早期敗血症和孕產婦發病率）的預測準確性 [[26]](#ref-26)。研究發現，臨床醫生在筆記中使用的情感性語言（如「擔憂」、「焦慮」）是預測患者病情惡化的有力指標。對醫療科技領域的開發者來說，這開啟了新的可能性。未來的臨床決策支持系統（CDSS）不僅能分析結構化的生理數據，還能理解非結構化文本中的情感細微差別，從而提供更即時、更精準的風險預警。這也意味著，自然語言處理（NLP）與情感分析模型的 API 將在醫療 AI 應用中扮演更重要的角色。
+根據報導，中國已要求政府資助的資料中心專案全面採用國產 AI 晶片，並追溯至部分已開工的建案。此舉是中美科技戰的再次升級，旨在擺脫對 NVIDIA、AMD 等美國企業的依賴，加速「自主可控」的技術路線。這將對全球半導體供應鏈造成衝擊，並迫使在中國營運的企業重新評估其技術棧與供應商策略。
 
 ### <a id="highlights-transport"></a>運輸物流
 
-**特斯拉 Cybercab 無人駕駛計程車亮相，預示城市交通新未來**
+**Waymo 自動駕駛服務擴展至五大新城，商業化進程加速** [[17]](#ref-17)
 
-**特斯拉** 在第八屆中國國際進口博覽會上，亞太區首次展出了其專為 Robotaxi 車隊設計的 **Cybercab** 無人駕駛電動車 [[27]](#ref-27)。這款車輛取消了方向盤和踏板，專為完全自動駕駛而生，預計將於 2026 年第二季開始量產。對開發者而言，**Cybercab** 的亮相不僅僅是一款新車的發布，它代表著一個全新的應用平台即將誕生。未來的 Robotaxi 服務將需要龐大的軟體生態系支持，包括高精地圖服務、車隊管理調度系統、乘客娛樂系統、以及與城市交通基礎設施（如智慧紅綠燈）的 V2X 通訊。這將為地圖繪製、演算法、雲端運算和車載應用開發等領域的工程師帶來大量機會。
-
-### <a id="highlights-realestate"></a>房地產與室內外裝潢
-
-**AI 顛覆房地產投資策略，資料中心成新寵**
-
-根據 **CRE Daily** 的報導，AI 正在深刻重塑房地產行業的就業市場與投資方向 [[28]](#ref-28)。**Starwood Capital** 的 CEO **Barry Sternlicht** 警告，許多過去需要 15 人團隊完成的分析工作，現在可以被每月僅需 36 美元的 AI 工具取代，這將引發行業內的裁員潮。同時，為了滿足 AI 運算的龐大需求，**Starwood** 已承諾投入 200 億美元建設資料中心，這些設施大多已與 **Amazon**、**Google** 等科技巨頭簽訂長期租約。對程式設計師而言，這意味著與房地產科技（PropTech）相關的軟體開發機會，正從傳統的物業管理或交易平台，轉向更底層的基礎設施——資料中心的設計、營運與自動化管理軟體。
-
-### <a id="highlights-performance"></a>現場表演藝術
-
-**台灣博物館社群前進杜拜，展示 AI 與傳統展演的融合**
-
-台灣的博物館社群將參加 2025 年在杜拜舉行的國際博物館協會（ICOM）大會，並在會上展示「AI 導覽 × 傳統展演」的文化科技應用成果 [[22]](#ref-22)。這次展示將聚焦於如何利用 AI 技術為觀眾提供個人化的導覽體驗，並將其與傳統的表演藝術相結合，創造出新的互動形式。對開發者而言，這是一個有趣的跨領域應用案例。它顯示了 AI 技術不僅能應用於商業或科學領域，也能為文化藝術帶來新的可能性。未來的博物館或展演場館可能會需要更多客製化的軟體解決方案，例如能夠根據觀眾的興趣和停留時間動態生成導覽內容的 App，或是能夠與現場表演即時互動的 AR/VR 應用。
+Waymo 宣布在邁阿密、達拉斯等五個美國主要城市推出全自動駕駛服務，象徵其商業化營運的快速擴張。Waymo 強調其 AI 駕駛系統的安全性已遠超人類駕駛，這次大規模擴展顯示其技術與營運模式已趨於成熟，自動駕駛計程車（Robotaxi）將在更多城市成為現實，對傳統運輸業帶來顛覆性影響。
 
 ### <a id="highlights-media"></a>影視音樂
 
-**AI 影片生成席捲好萊塢，Sora 下載量超越 ChatGPT**
+**華納音樂結盟 Stability AI，探索生成式 AI 創作工具** [[18]](#ref-18)
 
-**Fortune** 雜誌的深度報導指出，2025 年已成為 AI 影片生成的關鍵分水嶺，以 **OpenAI Sora** 為首的工具正徹底改變內容創作的版圖 [[20]](#ref-20)。報導稱，**Sora** 的下載速度甚至超越了當年的 **ChatGPT**，顯示大眾對 AI 創作工具的高度熱情。對開發者而言，這不僅是娛樂產業的變革，更預示著 **Generative Video API** 將成為下一個重要的開發者平台。未來，應用程式將能整合即時影片生成能力，例如，電商 App 可讓使用者上傳照片後，自動生成一段模特兒穿上該商品的走秀影片；社群 App 可讓用戶以文字描述生成個人化的動態頭像或短片。這將催生全新的互動體驗與商業模式，熟悉多媒體處理與 AI 模型 API 串接的開發者將迎來大量機會。
+華納音樂集團與 Stability AI 宣布合作，共同開發負責任的 AI 音樂創作工具。此合作旨在為藝術家提供基於合乎倫理訓練模型的專業級工具，在保護創作者權益的同時，探索新的創意表達形式。這代表主流音樂產業正從觀望轉為積極擁抱生成式 AI，試圖在技術浪潮中找到創作者與商業利益的平衡點。
 
-### <a id="highlights-other"></a>其他領域科技應用突破
+### <a id="highlights-energy"></a>能源科技
 
-**教育科技：Google 將免費 AI 工具導入課堂，輔助教師規劃課程**
+**核融合技術獲重大突破，潔淨能源前景可期** [[19]](#ref-19)
 
-**Google** 宣布將其 AI 工具免費提供給 **Google Classroom** 的使用者，旨在扮演教師的「強大助手」，協助他們進行課程規劃和處理行政任務，從而讓教師能更專注於激勵和支持學生 [[29]](#ref-29)。這些工具植根於教學原則，並與學習專家合作開發，確保其能促進真正的學習，而不僅僅是提供快速答案。例如，在 **Gemini** 中，使用者可以選擇「引導式學習」路徑，幫助他們自己找到答案。對教育科技領域的開發者來說，這意味著平台級的 AI 工具正在普及化，未來的開發重點將從打造基礎 AI 功能，轉向如何基於這些平台提供的 API，開發出更具創新性的教學應用和個人化學習體驗。
-
----
+英國公司 Tokamak Energy 宣布其高溫超導（HTS）磁鐵系統成功複製了核融合發電廠所需的強大磁場，達到 11.8 特斯拉。此技術突破不僅是實現核融合能源的關鍵一步，其 HTS 技術的高電流密度特性，也為資料中心、電動飛行器、磁浮列車等領域帶來革命性潛力，預示著一個由潔淨能源驅動的新時代。
 
 ## <a id="trends"></a>趨勢分析
 
-### <a id="trends-ai-ecosystem"></a>AI 科技：從「模型能力」到「生態整合」的價值轉移
+### <a id="trends-ai-platform"></a>AI 平台化與基礎設施軍備競賽
 
-本週期的資訊顯示，AI 產業的競爭正從單純追求模型參數與跑分，轉向更深度的生態系整合與商業落地。**Apple** 與 **Google** 的合作 [[2]](#ref-2) 是一個指標性事件，它說明了即使是擁有龐大資源的巨頭，也必須透過結盟來分攤基礎模型的巨額成本，並加速產品的市場滲透。這預示著未來 AI 的競爭，將不再只是少數幾家煉丹工廠的軍備競賽，而是「模型即服務」（**MaaS**）的生態系戰爭。對於廣大開發者而言，這意味著接觸頂尖模型的門檻將降低，創新的重點將從「如何打造一個大模型」轉向「如何利用現有模型打造殺手級應用」。未來，我們可能會看到更多類似 **Smarter Siri** 的產品，將強大的 AI 能力無縫整合到現有的軟硬體平台中，而開發者的機會就在於搶先一步，利用這些平台開放的 API，創造出全新的使用者體驗。
+AI 的競爭已超越單純的模型性能指標，進入「平台化」與「生態系」的戰爭。Google 的 Gemini 3 模型搭配全新的 Antigravity AI IDE [[13]](#ref-13) [[21]](#ref-21)，以及微軟的 Azure Copilot Agents [[5]](#ref-5) 和深度整合進 VSCode 的 AI 代理 [[20]](#ref-20)，都旨在降低 AI 開發門檻，將 AI 能力深度整合到開發者和企業的工作流程中。這場競賽的基礎是龐大的基礎設施投資，從 NVIDIA 的晶片霸主地位 [[4]](#ref-4)，到 Google 在台灣設立的 AI 硬體中心 [[9]](#ref-9)，再到鴻海與 OpenAI 的結盟 [[6]](#ref-6)，都顯示出掌握從晶片、硬體到軟體平台的垂直整合能力，將是未來 AI 時代的決勝關鍵。而中國禁止政府專案使用外國 AI 晶片的政策 [[14]](#ref-14)，更將加速全球 AI 供應鏈分裂為兩大陣營，形成技術自主的「紅色供應鏈」與美國主導的技術生態系之間的長期對抗。
 
-### <a id="trends-conversational-dev"></a>軟體工程：AI 驅動的「對話式開發」與「開發者體驗」的再定義
+### <a id="trends-supply-chain"></a>供應鏈與基礎軟體成為主要攻擊向量
 
-本週期的資訊揭示了 AI 對軟體工程實踐的深遠影響。以 **Microsoft** 提出的「氛圍編碼」 [[8]](#ref-8) 和 **GitHub Copilot CLI** [[7]](#ref-7) 為例，AI 正從程式碼層面的輔助，擴展到整個開發流程的重塑。開發者如今可以透過自然語言與 AI 協作，完成從編碼、測試到部署的各項任務。這預示著「對話式開發」將成為新的常態，IDE 和終端機將演變為更具互動性的智慧夥伴。對開發團隊而言，這意味著需要重新思考開發流程和工具鏈，將 AI 工具深度整合到 **CI/CD**、程式碼審查和專案管理中。未來，衡量開發者效率的標準，可能不再僅僅是程式碼的產出量，更重要的是他們駕馭 AI 工具、提出正確問題並驗證 AI 生成結果的能力。那些能夠與 AI 高效協作的開發者，將在未來的軟體工程領域中脫穎而出。
+本週的重大資安事件，從 Gainsight 供應鏈攻擊 [[1]](#ref-1) 到 7-Zip 和 Chrome 的零日漏洞 [[2]](#ref-2) [[3]](#ref-3)，共同指向一個清晰的趨勢：攻擊者的目標正從單一企業轉向衝擊面更廣的軟體供應鏈與基礎工具。開發者常用的開源函式庫、瀏覽器、壓縮工具等，一旦出現漏洞，影響範圍將呈指數級擴散。這使得「零信任」架構不再是選項，而是必需品。同時，如微軟 Patch Tuesday 所揭示的 [[15]](#ref-15)，即使是例行性的安全更新也可能包含已被利用的零日漏洞，這要求企業與開發者必須建立更敏捷、自動化的修補機制，將漏洞暴露的空窗期降至最低。
 
-### <a id="trends-decentralized-infra"></a>網路/伺服器等基礎：雲端邊界模糊化與基礎設施的「去中心化」
+### <a id="trends-open-source"></a>開源標準引領基礎設施現代化
 
-**Cloudflare Workers VPC** [[15]](#ref-15) 的推出，可視為繼 **Serverless** 之後，雲端基礎設施的又一次典範轉移。它將傳統雲端以 **Region** 和 **VPC** 為核心的中心化模型，進一步推向了以「全球網路」為基礎的去中心化模型。開發者不再需要關心程式碼在哪個資料中心運行，也不再需要為了連接不同雲端或本地資源而配置複雜的網路拓撲。這就像是為整個網際網路套上了一層作業系統，開發者可以在任何地方寫下邏輯，並安全地存取位於任何地方的資料。這個趨勢的下一步，可能是 **WebAssembly**（**Wasm**）與這類全球分散式網路的深度結合，創造出一個真正意義上的「世界電腦」。開發者可以將編譯成 **Wasm** 的模組部署到 **Edge**，實現極致的低延遲與高可用性，而這將對即時通訊、線上遊戲、**IoT** 資料處理等領域帶來革命性的影響。
+雲端服務和開發工具正在圍繞開源標準進行現代化重構。Microsoft 放棄部分專有優勢，推出與開源 PostgreSQL 100% 相容的 Azure HorizonDB [[12]](#ref-12)，反映出 PostgreSQL 已成為雲端關聯式資料庫的事實標準。同樣地，Docker Engine v29 擁抱 containerd [[10]](#ref-10)，使其架構與 Kubernetes 生態系更趨一致。此趨勢對開發者是利多，意味著更佳的互通性、更低的轉換成本，以及建立在共通標準之上的豐富創新生態。
 
-### <a id="trends-cross-domain"></a>跨領域整合：AI 作為通用目的技術的全面滲透
+### <a id="trends-future-tech"></a>前瞻技術的實用化曙光
 
-本週期的資訊清晰地展示了 AI 作為一種「通用目的技術」（General-Purpose Technology）的特性，其影響力正全面滲透至各個看似無關的垂直領域。從**醫療科技**利用情感分析來輔助診斷 [[26]](#ref-26)，到**房地產**行業因 AI 分析師的出現而重塑投資策略 [[28]](#ref-28)；從**影視音樂**的內容創作被生成式 AI 顛覆 [[20]](#ref-20)，到**現場表演藝術**尋求與 AI 導覽的結合 [[22]](#ref-22)；再到**教育科技**將 AI 作為輔助教師的核心工具 [[29]](#ref-29)。
-
-這預示著一個重要的趨勢：**未來的創新將更多地來自於「AI+領域知識」的跨界結合**。對開發者而言，這意味著單純掌握程式設計或 AI 模型本身已不足夠，具備將 AI 技術應用於特定行業問題的「轉譯」能力將變得至關重要。我們可以想像，未來的開發團隊將不再是清一色的軟體工程師，而是由 AI 專家、領域專家（如醫生、金融分析師、城市規劃師）和產品設計師組成的跨職能團隊。他們共同的目標是打造能夠解決真實世界問題的「智慧解決方案」，而不是單純的軟體。這將催生對「全棧 AI 開發者」的需求，他們不僅理解模型和演算法，更懂得如何將其與商業邏輯和使用者體驗無縫融合。
-
-### <a id="trends-infra-security"></a>基礎設施與硬體：為 AI 時代重構的運算與安全典範
-
-隨著 AI 應用的普及，底層的基礎設施與硬體架構也正在經歷一場深刻的重構。在硬體層面，**Nvidia** 加速的發布週期 [[18]](#ref-18) 與 **IBM** 在量子運算上的推進 [[19]](#ref-19) 顯示出運算正在朝著「專用化」與「前沿化」兩個方向發展。這意味著未來的軟體效能將高度依賴於對底層硬體的優化，軟硬體協同設計將成為常態。
-
-在資訊安全領域，從 **Windows** 核心的零日漏洞 [[10]](#ref-10) 到針對 **Fortinet** [[12]](#ref-12) 和 **Nutanix** [[13]](#ref-13) 等企業基礎設施的攻擊，都指向一個趨勢：**攻擊面正在擴大，傳統的邊界防禦模式已然失效**。未來的安全典範將建立在「零信任」的基礎之上，並深度依賴 AI 進行自動化的威脅偵測與即時回應。對開發者而言，安全將不再是維運團隊的事，而是從寫下第一行程式碼開始就必須考慮的內建屬性（Security by Design）。
-
-### <a id="trends-payment-transport"></a>支付與交通：物理世界的數位化與自動化
-
-**金融科技**與**運輸物流**領域的發展，則代表了數位化與自動化浪潮如何重塑我們與物理世界的互動方式。**穩定幣**在 **Cash App** [[23]](#ref-23) 和國際貿易 [[24]](#ref-24) 中的應用，預示著一個全球性的、無摩擦的價值網路正在形成。未來的支付將如同收發電子郵件一樣簡單，開發者可以基於這個網路，打造出全新的商業模式，例如微支付、自動化合約結算等。
-
-而**特斯拉 Cybercab** [[27]](#ref-27) 的亮相，則預告了城市交通即服務（Mobility-as-a-Service）時代的到來。這不僅僅是交通工具的革新，更是一個龐大的軟體平台的崛起。未來的城市將由數據和演算法驅動，開發者將在這個平台上創造各種應用，從智慧路線規劃、車隊管理到車載娛樂體驗，徹底改變我們的出行方式。這兩個領域的共同點是，它們都將物理世界的資產（貨幣、車輛）轉化為可被程式碼操作的數位物件，為開發者提供了前所未有的創新空間。
-
----
+長期被視為未來科技的量子運算與區塊鏈金融，正展現實用化的曙光。IBM 的量子電腦發展藍圖，明確向量子優勢與容錯運算邁進，預示其在密碼學、材料科學等領域的顛覆性潛力即將到來 [[11]](#ref-11)。而在金融領域，JPMorgan 與 DBS 的合作案 [[8]](#ref-8) 顯示，大型金融機構正認真地將區塊鏈技術用於解決跨境支付等核心業務痛點，而非停留在概念驗證或加密貨幣炒作，一個更高效、全天候的全球金融基礎設施正在成形。同時，**AI 輔助開發** 正變得更加智慧，GitHub Copilot 的演進 [[16]](#ref-16) 顯示 AI 不僅能生成程式碼，更能理解開發者的編輯意圖，成為真正的「配對程式設計師」。在**實體世界應用**方面，Waymo 的大規模擴張 [[17]](#ref-17) 證實了自動駕駛技術的商業可行性。而在**內容創作**領域，華納音樂與 Stability AI 的合作 [[18]](#ref-18) 則為生成式 AI 在專業創作流程中的倫理與應用，樹立了新的標竿。最後，**能源領域**的核融合技術突破 [[19]](#ref-19)，更為所有耗能巨大的科技創新（尤其是 AI）提供了永續發展的終極解答。
 
 ## <a id="references"></a>參考資料
 
-| 編號 | 標題 | 亮點 | 日期 | 來源 |
+| 來源編號 | 文章標題 | 一句話繁體中文結論或亮點 | 文章發布日期 | 來源資料 |
 | :--- | :--- | :--- | :--- | :--- |
-| <a id="ref-1"></a>1 | [OpenAI's new LLM exposes the secrets of how AI really works](https://www.google.com/search?q=OpenAI's+new+LLM+exposes+the+secrets+of+how+AI+really+works) | OpenAI 發表的新型稀疏權重轉換器模型，揭示了 AI 運作的秘密。 | 2025-11-13 | [MIT Technology Review](https://www.technologyreview.com/2025/11/13/1127914/openais-new-llm-exposes-the-secrets-of-how-ai-really-works/) |
-| <a id="ref-2"></a>2 | [Apple Nears $1 Billion-a Year Deal to Use Google AI for Siri](https://www.google.com/search?q=Apple+Nears+$1+Billion-a+Year+Deal+to+Use+Google+AI+for+Siri) | Apple 接近與 Google 達成每年十億美元的協議，將使用 1.2 兆參數的 Gemini 模型來驅動新版 Siri。 | 2025-11-05 | [Bloomberg](https://www.bloomberg.com/news/articles/2025-11-05/apple-plans-to-use-1-2-trillion-parameter-google-gemini-model-to-power-new-siri) |
-| <a id="ref-3"></a>3 | [AI 重寫 IC 設計版圖：先進製程、記憶體整合與自研晶片成三大戰場](https://www.google.com/search?q=AI+重寫+IC+設計版圖：先進製程、記憶體整合與自研晶片成三大戰場) | TrendForce 分析 AI 正重新定義晶片架構，推動雲端運算、邊緣推論與自研晶片成為市場三大關鍵力量。 | 2025-11-14 | [TechNews 科技新報](https://technews.tw/2025/11/14/ai-ic-three-area/) |
-| <a id="ref-4"></a>4 | [Anthropic says its latest model scores a 94% political 'evenhandedness'](https://www.google.com/search?q=Anthropic+says+its+latest+model+scores+a+94%+political+'evenhandedness') | Anthropic 宣稱其最新模型在政治「公正性」評估中獲得 94% 的高分。 | 2025-11-14 | [Fortune](https://fortune.com/2025/11/14/anthropic-claude-sonnet-woke-ai-trump-neutrality-openai-meta-xai/) |
-| <a id="ref-5"></a>5 | [Chinese AI startup Moonshot outperforms GPT-5 and Claude](https://www.google.com/search?q=Chinese+AI+startup+Moonshot+outperforms+GPT-5+and+Claude) | 中國 AI 新創公司月之暗面 (Moonshot AI) 的 Kimi K2 思維模型在關鍵基準測試中超越了 GPT-5 和 Claude Sonnet 4.5。 | 2025-11-14 | [Artificial Intelligence News](https://www.artificialintelligence-news.com/news/moonshot-ai-gpt-5-claude-comparison-china-breakthrough/) |
-| <a id="ref-6"></a>6 | [Top 10 Downloaded Open-Source Models on HuggingFace](https://www.google.com/search?q=Top+10+Downloaded+Open-Source+Models+on+HuggingFace) | 回顧 2025 年最具影響力的開源 AI 模型，探索 HuggingFace 上十大下載量最高的模型。 | 2025-11-14 | [Analytics Vidhya](https://www.analyticsvidhya.com/blog/2025/11/top-open-source-models-on-huggingface/) |
-| <a id="ref-7"></a>7 | [GitHub Copilot CLI 101: How to use GitHub Copilot from the command line](https://www.google.com/search?q=GitHub+Copilot+CLI+101:+How+to+use+GitHub+Copilot+from+the+command+line) | GitHub 官方指南，教你如何在終端機中使用 Copilot CLI，提升命令列操作效率。 | 2025-11-06 | [GitHub Blog](https://github.blog/ai-and-ml/github-copilot-cli-101-how-to-use-github-copilot-from-the-command-line/) |
-| <a id="ref-8"></a>8 | ['Vibe coding' and other ways AI is changing who can build apps and how](https://www.google.com/search?q='Vibe+coding'+and+other+ways+AI+is+changing+who+can+build+apps+and+how) | AI 驅動的「氛圍編碼」讓任何人都能透過與 AI 對話來建構應用程式，實現軟體創作的民主化。 | 2025-11-13 | [Microsoft News](https://news.microsoft.com/source/features/ai/vibe-coding-and-other-ways-ai-is-changing-who-can-build-apps-and-how/) |
-| <a id="ref-9"></a>9 | [Microsoft Dev Box 功能即將登陸 Windows 365](https://www.google.com/search?q=Microsoft+Dev+Box+功能即將登陸+Windows+365) | 自 2025 年 11 月 1 日起，Microsoft Dev Box 服務將停止接受新客戶，功能將整合至 Windows 365。 | 2025-11-05 | [Microsoft Learn](https://learn.microsoft.com/zh-tw/azure/dev-box/dev-box-windows-365-announcement) |
-| <a id="ref-10"></a>10 | [Patch Tuesday - November 2025](https://www.google.com/search?q=Patch+Tuesday+-+November+2025) | 微軟 11 月更新修補了 66 個新漏洞，包括一個已被利用的 Windows 核心零日漏洞。 | 2025-11-12 | [Rapid7](https://www.rapid7.com/blog/post/em-patch-tuesday-november-2025/) |
-| <a id="ref-11"></a>11 | [Microsoft Patch Tuesday addresses 63 defects, including zero-day](https://www.google.com/search?q=Microsoft+Patch+Tuesday+addresses+63+defects,+including+zero-day) | 零日漏洞 CVE-2025-62215 影響 Windows 核心，CVSS 評分為 7.0。 | 2025-11-12 | [CyberScoop](https://cyberscoop.com/microsoft-patch-tuesday-november-2025/) |
-| <a id="ref-12"></a>12 | [Threat Advisory : Fortinet FortiWeb active exploit (Nov 2025)](https://www.google.com/search?q=Threat+Advisory+:+Fortinet+FortiWeb+active+exploit+(Nov+2025)) | Fortinet FortiWeb 的一個漏洞正被積極利用，以創建管理員帳戶並獲得對系統的持續存取。 | 2025-11-14 | [Integrity360](https://insights.integrity360.com/threat-advisories/threat-advisory-fortinet-fortiweb-active-exploit-nov-2025) |
-| <a id="ref-13"></a>13 | [勒索軟體駭客Akira將目標擴張到Nutanix虛擬化平臺](https://www.google.com/search?q=勒索軟體駭客Akira將目標擴張到Nutanix虛擬化平臺) | 勒索軟體 Akira 的攻擊目標擴展至 Nutanix 虛擬化平台，對企業基礎設施構成新威脅。 | 2025-11-14 | [iThome](https://www.ithome.com.tw/news/172260) |
-| <a id="ref-14"></a>14 | [Weekly Cyber Breach Analysis & CISO Takeaways &#124; Nov 3-10](https://www.google.com/search?q=Weekly+Cyber+Breach+Analysis+&+CISO+Takeaways+&#124;+Nov+3-10) | 2025 年 11 月 3 日至 10 日期間，針對高等教育、汽車、加密貨幣、媒體和端點等領域的重大網路攻擊激增。 | 2025-11-10 | [FireCompass](https://firecompass.com/weekly-cybersecurity-intelligence-report-cyber-threats-breaches-3-nov-10-nov/) |
-| <a id="ref-15"></a>15 | [How Workers VPC Services connects to your regional private networks from anywhere in the world](https://www.google.com/search?q=How+Workers+VPC+Services+connects+to+your+regional+private+networks+from+anywhere+in+the+world) | Cloudflare 推出 Workers VPC Services，讓開發者能從全球任何地方的 Workers 安全地連接到私有網路資源。 | 2025-11-05 | [The Cloudflare Blog](https://blog.cloudflare.com/workers-vpc-open-beta/) |
-| <a id="ref-16"></a>16 | [研調：AI伺服器明年出貨看增2成散熱聚焦液冷技術](https://www.google.com/search?q=研調：AI伺服器明年出貨看增2成散熱聚焦液冷技術) | TrendForce 預估 2025 年全球 AI 伺服器出貨量將年增超過 24%，液冷技術成為散熱焦點。 | 2025-11-14 | [聯合新聞網](https://money.udn.com/money/story/11162/9140173) |
-| <a id="ref-17"></a>17 | [【新興領域/2025.11焦點】美中AI大戰從地面打到外太空](https://www.google.com/search?q=【新興領域/2025.11焦點】美中AI大戰從地面打到外太空) | Google 發表「逐光者計畫」(Project Suncatcher)，計畫在太空中部署搭載 TPU 的大型分散式資料中心。 | 2025-11-13 | [FINDIT](https://findit.org.tw/tw/Res/2513) |
-| <a id="ref-18"></a>18 | [Artificial Intelligencer: The case for selling Nvidia](https://www.google.com/search?q=Artificial+Intelligencer:+The+case+for+selling+Nvidia) | Nvidia 將其硬體發布週期從每二至三年縮短為每年一次，加速了舊晶片的淘汰速度。 | 2025-11-13 | [Reuters](https://www.reuters.com/technology/artificial-intelligence/artificial-intelligencer-case-selling-nvidia-2025-11-13/) |
-| <a id="ref-19"></a>19 | [IBM 發表全新量子處理器、軟體與演算法](https://www.google.com/search?q=IBM+發表全新量子處理器、軟體與演算法) | IBM 發表全新量子處理器，並將在其 300mm 晶圓廠加速開發與製造量子晶圓，提升晶片複雜度 10 倍。 | 2025-11-12 | [聯合新聞網](https://money.udn.com/money/story/123828/9136093) |
-| <a id="ref-20"></a>20 | [AI video has come for Hollywood. Is it ready?](https://www.google.com/search?q=AI+video+has+come+for+Hollywood.+Is+it+ready?) | 2025 年成為 AI 影片生成的關鍵年，以 OpenAI Sora 為首的工具正挑戰好萊塢的內容創作模式。 | 2025-11-14 | [Fortune](https://fortune.com/2025/11/14/is-hollywood-entertainment-industry-movies-ready-for-ai/) |
-| <a id="ref-21"></a>21 | [Sony and Pixomondo Unveil Virtual Soundstage at Saudi Arabia](https://www.google.com/search?q=Sony+and+Pixomondo+Unveil+Virtual+Soundstage+at+Saudi+Arabia) | Sony 與 Pixomondo 在沙烏地阿拉伯首都利雅德推出最先進的虛擬製作攝影棚。 | 2025-11-05 | [Variety](https://variety.com/2025/film/global/sony-pixomondo-virtual-soundstage-saudi-arabia-jax-studios-1236570363/) |
-| <a id="ref-22"></a>22 | [見證臺灣文化力！博物館社群前進2025國際博物館協會杜拜大會](https://www.google.com/search?q=見證臺灣文化力！博物館社群前進2025國際博物館協會杜拜大會) | 台灣博物館社群將在杜拜國際博物館協會大會上，展示「AI 導覽 × 傳統展演」的文化科技應用。 | 2025-11-12 | [文化部](https://www.moc.gov.tw/News_Content.aspx?n=105&s=246410) |
-| <a id="ref-23"></a>23 | [Block to let users send and receive stablecoins in Cash App](https://www.google.com/search?q=Block+to+let+users+send+and+receive+stablecoins+in+Cash+App) | 由 Jack Dorsey 領導的 Block 旗下 Cash App 即將支援用戶發送和接收穩定幣。 | 2025-11-13 | [Fortune](https://fortune.com/2025/11/13/cash-app-stablecoins-block-bitcoin-jack-dorsey/) |
-| <a id="ref-24"></a>24 | [穩定幣重塑全球支付！貿協12/15 邀Circle、VISA 剖析貿易新工具](https://www.google.com/search?q=穩定幣重塑全球支付！貿協12/15+邀Circle、VISA+剖析貿易新工具) | 外貿協會將舉辦論壇，邀請 Circle、VISA 等業者剖析穩定幣在國際貿易中的應用與實務問題。 | 2025-11-14 | [TechNews 科技新報](https://finance.technews.tw/2025/11/14/taitra/) |
-| <a id="ref-25"></a>25 | [U.S. FDA and CMS Actions on Generative AI-Enabled Mental Health Devices Yield Insights Across AI](https://www.google.com/search?q=U.S.+FDA+and+CMS+Actions+on+Generative+AI-Enabled+Mental+Health+Devices+Yield+Insights+Across+AI) | 美國 FDA 召開數位健康諮詢委員會，討論生成式 AI 在心理健康設備中的應用與監管問題。 | 2025-11-12 | [Sidley Austin LLP](https://www.sidley.com/en/insights/newsupdates/2025/11/us-fda-and-cms-actions-on-generative-ai-enabled-mental-health-devices-yield-insights-across-ai) |
-| <a id="ref-26"></a>26 | [How Can AI Sentiment Analysis Apply to Complex Medical Diagnoses](https://www.google.com/search?q=How+Can+AI+Sentiment+Analysis+Apply+to+Complex+Medical+Diagnoses) | 加州大學舊金山分校研究顯示，結合 AI 情感分析能顯著提高複雜醫療診斷的預測準確性。 | 2025-11-12 | [UCSF](https://www.ucsf.edu/news/2025/11/431066/how-can-ai-sentiment-analysis-apply-complex-medical-diagnoses) |
-| <a id="ref-27"></a>27 | [第八屆進博會搶先看！特斯拉攜Cybercab賽博無人駕駛電動車亞太首秀](https://www.google.com/search?q=第八屆進博會搶先看！特斯拉攜Cybercab賽博無人駕駛電動車亞太首秀) | 特斯拉 Cybercab 無人駕駛車亮相，無方向盤設計，預計 2026 年 Q2 量產，將用於 Robotaxi 車隊。 | 2025-11-04 | [富途牛牛](https://news.futunn.com/hk/post/64346387/a-first-look-at-the-8th-ciie-tesla-to-debut) |
-| <a id="ref-28"></a>28 | [AI Disruption Reshapes Real Estate Jobs and Investment Strategy](https://www.google.com/search?q=AI+Disruption+Reshapes+Real+Estate+Jobs+and+Investment+Strategy) | AI 顛覆正迫使房地產巨頭裁員並將數十億資金轉投資料中心。 | 2025-11-13 | [CRE Daily](https://www.credaily.com/briefs/ai-disruption-reshapes-real-estate-jobs-and-investment-strategy/) |
-| <a id="ref-29"></a>29 | [AI and learning: A new chapter for students and educators](https://www.google.com/search?q=AI+and+learning:+A+new+chapter+for+students+and+educators) | Google 將免費的 AI 工具導入 Google Classroom，以輔助教師進行課程規劃與管理。 | 2025-11-06 | [Google Blog](https://blog.google/outreach-initiatives/education/ai-and-learning/) |
+| <a id="ref-1">1</a> | [Google says hackers stole data from 200 companies following Gainsight breach](https://www.google.com/search?q=Google%20says%20hackers%20stole%20data%20from%20200%20companies%20following%20Gainsight%20breach) | Google 確認駭客透過 Gainsight 供應鏈攻擊竊取超過 200 家公司的 Salesforce 資料。 | 2025年11月21日 | [TechCrunch](https://techcrunch.com/2025/11/21/google-says-hackers-stole-data-from-200-companies-following-gainsight-breach/) |
+| <a id="ref-2">2</a> | [英國針對7-Zip用戶警告，駭客積極利用符號連結漏洞從事活動](https://www.google.com/search?q=%E8%8B%B1%E5%9C%8B%E9%87%9D%E5%B0%8D7-Zip%E7%94%A8%E6%88%B6%E8%AD%A6%E5%91%8A%EF%BC%8C%E9%A7%AD%E5%AE%A2%E7%A9%8D%E6%A5%B5%E5%88%A9%E7%94%A8%E7%AC%A6%E8%99%9F%E9%80%A3%E7%B5%90%E6%BC%8F%E6%B4%9E%E5%BE%9E%E4%BA%8B%E6%B4%BB%E5%8B%95) | 英國 NHS 警告 7-Zip 的一個舊漏洞 CVE-2025-11001 已遭駭客積極利用。 | 2025年11月20日 | [iThome](https://www.ithome.com.tw/news/172366) |
+| <a id="ref-3">3</a> | [Chrome用戶快更新！全新零日漏洞曝光 Google急喊：已被利用攻擊](https://www.google.com/search?q=Chrome%E7%94%A8%E6%88%B6%E5%BF%AB%E6%9B%B4%E6%96%B0%EF%BC%81%E5%85%A8%E6%96%B0%E9%9B%B6%E6%97%A5%E6%BC%8F%E6%B4%9E%E6%9B%9D%E5%85%89%20Google%E6%80%A5%E5%96%8A%EF%BC%9A%E5%B7%B2%E8%A2%AB%E5%88%A9%E7%94%A8%E6%94%BB%E6%93%8A) | Google 證實 Chrome 存在 2025 年第 7 個零日漏洞 CVE-2025-13223，且已遭利用。 | 2025年11月20日 | [自由時報 3C科技](https://3c.ltn.com.tw/news/63983) |
+| <a id="ref-4">4</a> | [Why Is Nvidia the King of AI Chips, and Can It Last?](https://www.google.com/search?q=Why%20Is%20Nvidia%20the%20King%20of%20AI%20Chips%2C%20and%20Can%20It%20Last%3F) | NVIDIA 在 AI 晶片市場的霸主地位穩固，其淨收入預計將超過 Intel 和 AMD 的銷售總和。 | 2025年11月5日 | [Bloomberg](https://www.bloomberg.com/news/articles/2025-11-05/nvidia-s-hopper-blackwell-ai-chips-are-market-leaders-can-intel-amd-compete) |
+| <a id="ref-5">5</a> | [Announcing Azure Copilot agents and AI infrastructure innovations](https://www.google.com/search?q=Announcing%20Azure%20Copilot%20agents%20and%20AI%20infrastructure%20innovations) | Microsoft 在 Ignite 2025 大會上發布 Azure Copilot agents，旨在自動化雲端管理生命週期。 | 2025年11月18日 | [Microsoft Azure Blog](https://azure.microsoft.com/en-us/blog/announcing-azure-copilot-agents-and-ai-infrastructure-innovations/) |
+| <a id="ref-6">6</a> | [鴻海與 OpenAI 宣佈共同在美國打造下一代 AI 基礎設施硬體](https://www.google.com/search?q=%E9%B4%BB%E6%B5%B7%E8%88%87%20OpenAI%20%E5%AE%A3%E4%BD%88%E5%85%B1%E5%90%8C%E5%9C%A8%E7%BE%8E%E5%9C%8B%E6%89%93%E9%80%A0%E4%B8%8B%E4%B8%80%E4%BB%A3%20AI%20%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E7%A1%AC%E9%AB%94) | 鴻海與 OpenAI 宣布合作，將在美國設計與製造下世代 AI 資料中心硬體。 | 2025年11月21日 | [TechOrange 科技報橘](https://techorange.com/2025/11/21/foxconn-openai-hon-hai-technology-group/) |
+| <a id="ref-7">7</a> | [Cloudflare大當機！ChatGPT、Canva都受影響，官方怎麼說？修復程度到哪了？](https://www.google.com/search?q=Cloudflare%E5%A4%A7%E7%95%B6%E6%A9%9F%EF%BC%81ChatGPT%E3%80%81Canva%E9%83%BD%E5%8F%97%E5%BD%B1%E9%9F%BF%EF%BC%8C%E5%AE%98%E6%96%B9%E6%80%8E%E9%BA%BC%E8%AA%AA%EF%BC%9F%E4%BF%AE%E5%BE%A9%E7%A8%8B%E5%BA%A6%E5%88%B0%E5%93%AA%E4%BA%86%EF%BC%9F) | Cloudflare 於 11 月 18 日發生全球性網路故障，導致大量網站與應用程式服務中斷。 | 2025年11月18日 | [數位時代 BusinessNext](https://www.bnext.com.tw/article/85148/cloudflare-global-outage-causes-multiple-service-interruptions) |
+| <a id="ref-8">8</a> | [JPMorgan and DBS Explore Tokenized Deposit Interoperability in Quest for Multi-Bank Framework](https://www.google.com/search?q=JPMorgan%20and%20DBS%20Explore%20Tokenized%20Deposit%20Interoperability%20in%20Quest%20for%20Multi-Bank%20Framework) | JPMorgan 和 DBS 宣布合作，計劃為代幣化存款建立一個新的跨銀行轉帳框架。 | 2025年11月11日 | [Yahoo Finance (CCN)](https://finance.yahoo.com/news/jpmorgan-dbs-explore-tokenized-deposit-140215778.html) |
+| <a id="ref-9">9</a> | [Google 在台灣揭幕全新辦公室，打造總部外最大 AI 基礎建設硬體研發中心](https://www.google.com/search?q=Google%20%E5%9C%A8%E5%8F%B0%E7%81%A3%E6%8F%AD%E5%B9%95%E5%85%A8%E6%96%B0%E8%BE%A6%E5%85%AC%E5%AE%A4%EF%BC%8C%E6%89%93%E9%80%A0%E7%B8%BD%E9%83%A8%E5%A4%96%E6%9C%80%E5%A4%A7%20AI%20%E5%9F%BA%E7%A4%8E%E5%BB%BA%E8%A8%AD%E7%A1%AC%E9%AB%94%E7%A0%94%E7%99%BC%E4%B8%AD%E5%BF%83) | Google 在台北士林啟用其在美國總部以外最大的 AI 基礎設施硬體研發中心。 | 2025年11月20日 | [Google 台灣官方部落格](https://blog.google/intl/zh-tw/company-news/inside-google/google-ai/) |
+| <a id="ref-10">10</a> | [Docker Engine v29: Foundational Updates for the Future](https://www.google.com/search?q=Docker%20Engine%20v29%3A%20Foundational%20Updates%20for%20the%20Future) | Docker Engine v29 進行重大架構更新，預設使用 containerd image store 並遷移至 Go modules。 | 2025年11月11日 | [Docker 官方部落格](https://www.docker.com/blog/docker-engine-version-29/) |
+| <a id="ref-11">11</a> | [IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance](https://www.google.com/search?q=IBM%20Delivers%20New%20Quantum%20Processors%2C%20Software%2C%20and%20Algorithm%20Breakthroughs%20on%20Path%20to%20Advantage%20and%20Fault%20Tolerance) | IBM 發布 120 量子位元的 Nighthawk 處理器，向量子優勢與容錯運算邁出重要一步。 | 2025年11月12日 | [IBM Newsroom](https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance) |
+| <a id="ref-12">12</a> | [Microsoft spins up Azure HorizonDB to take on distributed Postgres rivals](https://www.google.com/search?q=Microsoft%20spins%20up%20Azure%20HorizonDB%20to%20take%20on%20distributed%20Postgres%20rivals) | Microsoft 推出與開源 PostgreSQL 100% 相容的全分散式資料庫服務 Azure HorizonDB。 | 2025年11月19日 | [The Register](https://www.theregister.com/2025/11/19/microsoft_azure_horizondb/) |
+| <a id="ref-13">13</a> | [Google announces Gemini 3 as battle with OpenAI intensifies](https://www.google.com/search?q=Google%20announces%20Gemini%203%20as%20battle%20with%20OpenAI%20intensifies) | Google 發布其最新的 AI 模型 Gemini 3，並推出 Antigravity 開發平台，加劇與 OpenAI 的競爭。 | 2025年11月18日 | [CNBC](https://www.cnbc.com/2025/11/18/google-announces-gemini-3-as-battle-with-openai-intensifies.html) |
+| <a id="ref-14">14</a> | [China bans foreign AI chips from state-funded data centers, report claims](https://www.google.com/search?q=China%20bans%20foreign%20AI%20chips%20from%20state-funded%20data%20centers%2C%20report%20claims) | 根據報導，中國已要求政府資助的資料中心專案全面採用國產 AI 晶片。 | 2025年11月5日 | [Tom's Hardware](https://www.tomshardware.com/tech-industry/semiconductors/china-bans-foreign-ai-chips-from-state-funded-data-centers) |
+| <a id="ref-15">15</a> | [Microsoft November 2025 Patch Tuesday fixes 1 zero-day, 63 flaws](https://www.google.com/search?q=Microsoft%20November%202025%20Patch%20Tuesday%20fixes%201%20zero-day%2C%2063%20flaws) | 微軟在 11 月的例行安全更新中，修補了 63 個安全漏洞，包括 1 個已遭積極利用的零日漏洞。 | 2025年11月11日 | [BleepingComputer](https://www.bleepingcomputer.com/news/microsoft/microsoft-november-2025-patch-tuesday-fixes-1-zero-day-63-flaws/) |
+| <a id="ref-16">16</a> | [Evolving GitHub Copilot's next edit suggestions through custom model training](https://www.google.com/search?q=Evolving%20GitHub%20Copilot's%20next%20edit%20suggestions%20through%20custom%20model%20training) | GitHub Copilot 透過自訂模型訓練與強化學習，提升了程式碼編輯建議的品質與速度。 | 2025年11月20日 | [GitHub Blog](https://github.blog/ai-and-ml/github-copilot/evolving-github-copilots-next-edit-suggestions-through-custom-model-training/) |
+| <a id="ref-17">17</a> | [Safe, Routine, Ready: Autonomous driving in five new cities](https://www.google.com/search?q=Safe%2C%20Routine%2C%20Ready%3A%20Autonomous%20driving%20in%20five%20new%20cities) | Waymo 宣布在邁阿密、達拉斯等五個新城市推出全自動駕駛服務，加速商業化進程。 | 2025年11月（約17日） | [Waymo Blog](https://waymo.com/blog/2025/11/safe-routine-ready-autonomous-driving-in-new-cities) |
+| <a id="ref-18">18</a> | [Warner Music Group and Stability AI Join Forces To Build The Next Generation Of Responsible AI Tools For Music Creation](https://www.google.com/search?q=Warner%20Music%20Group%20and%20Stability%20AI%20Join%20Forces%20To%20Build%20The%20Next%20Generation%20Of%20Responsible%20AI%20Tools%20For%20Music%20Creation) | 華納音樂集團與 Stability AI 合作，共同開發負責任的 AI 音樂創作工具。 | 2025年11月19日 | [Stability AI News](https://stability.ai/news/warner-music-group-and-stability-ai-join-forces-to-build-next-gen-tools) |
+| <a id="ref-19">19</a> | [Tokamak Energy announces fusion power plant magnet technology breakthrough](https://www.google.com/search?q=Tokamak%20Energy%20announces%20fusion%20power%20plant%20magnet%20technology%20breakthrough) | Tokamak Energy 在核融合發電廠磁鐵技術上取得重大突破，為潔淨能源帶來新希望。 | 2025年11月19日 | [Tokamak Energy News](https://tokamakenergy.com/2025/11/19/tokamak-energy-announces-fusion-power-plant-magnet-technology-breakthrough/) |
+| <a id="ref-20">20</a> | [October 2025 (version 1.106)](https://www.google.com/search?q=October%202025%20(version%201.106)) | VSCode 1.106 版帶來重大更新，包括 Agent HQ、Plan Agent 等，強化 AI 代理整合。 | 2025年11月12日 | [Visual Studio Code](https://code.visualstudio.com/updates/v1_106) |
+| <a id="ref-21">21</a> | [Introducing Google Antigravity](https://www.google.com/search?q=Introducing%20Google%20Antigravity) | Google 正式發布 Antigravity，一款以「代理優先」為核心的下一代 AI IDE。 | 2025年11月18日 | [Google Antigravity Blog](https://antigravity.google/blog) |
 
 ---
 
-## <a id="about"></a>報告說明
-
-本報告由 Manus AI 自動生成，旨在為程式設計師與科技從業人員提供近期（2025-11-01 至 2025-11-15）全球科技領域的重點資訊與趨勢分析。報告內容主要來自於對公開權威新聞來源的自動化蒐集、篩選與整理。所有內容與觀點均基於參考資料，並力求客觀中立。由於自動化處理的限制，報告內容可能無法涵蓋所有重要資訊，僅供參考。
-
-**免責聲明**：報告中的觀點與分析，是基於所收集的公開資訊進行的歸納與推論，不構成任何投資或決策建議。由於時效性與資訊來源的限制，報告內容可能無法涵蓋所有相關發展，敬請見諒。
+**免責聲明**：本報告中的觀點與分析，是基於所收集的公開資訊進行的歸納與推論，不構成任何投資或決策建議。由於時效性與資訊來源的限制，報告內容可能無法涵蓋所有相關發展，敬請見諒。
