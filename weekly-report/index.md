@@ -3,177 +3,138 @@ title: 科技服務資訊週記
 description: AI 自動彙整的科技服務資訊週記，使用 Manus Plus ，目前抓週六或週日更新。
 ---
 
-# 2025-12-06 科技服務資訊週記
+# 2025-12-13 科技服務資訊週記
 
-Meta: 作者：Manus AI 　報告日期：2025-12-06
-
-## <a id="outline"></a>大綱
-
-- [總結](#summary)
-- [亮點](#highlights)
-  - [AI 科技](#highlights-ai)
-  - [軟體工程與開發工具](#highlights-swe)
-  - [軟硬體資訊安全](#highlights-security)
-  - [網路與雲端基礎設施](#highlights-cloud)
-  - [硬體或軟硬整合](#highlights-hardware)
-  - [運輸物流](#highlights-logistics)
-  - [金融科技](#highlights-fintech)
-  - [醫療科技](#highlights-medtech)
-  - [影視娛樂](#highlights-entertainment)
-- [趨勢分析](#trends)
-  - [AI 科技：從模型能力競賽轉向生態系整合](#trends-ai)
-  - [軟體工程：AI 深度整合開發流程，供應鏈安全成基礎設施](#trends-swe)
-  - [硬體與半導體：AI 驅動成長，地緣政治與產業合作重塑格局](#trends-hardware)
-  - [跨領域科技應用：從物流到藝術，技術落地加速](#trends-cross-domain)
-- [參考資料](#references)
-- [報告說明](#report-info)
+**Meta:** 作者：Manus AI 　報告日期：2025-12-13
 
 ---
 
-## <a id="summary"></a>總結
+## <a id="大綱"></a>大綱
 
-本週技術報告全面檢視了自 2025 年 11 月 21 日至 12 月 6 日的科技動態，在原有基礎上，擴展至**軟體工程**、**硬體整合**、**運輸物流**等多個領域。軟體工程領域迎來重大更新，**Visual Studio 2026** 正式發布，並深度整合 **GitHub Copilot** [[15]](#ref-15)，透過 **Cloud Agent** 等新功能，將 AI 輔助開發推向新高度。同時，**Kubernetes v1.35** 的預覽 [[16]](#ref-16) 也預示著雲端原生技術的持續演進。
-
-硬體領域出現震撼級產業動態，權威分析師指出 **Intel** 可能在 2027 年重啟與 **Apple** 的合作，為其代工 ARM 架構的 M 系列晶片 [[17]](#ref-17)，此舉可能重塑全球晶圓代工的競爭格局。這與 **IDC** 關於地緣政治風險加劇的預警 [[8]](#ref-8) 相互呼應，凸顯了全球科技供應鏈的深刻變革。
-
-資安方面，本週成為軟體供應鏈安全風險的集中爆發期。除了已納入報告的 **React2Shell** 漏洞（CVE-2025-55182）[[4]](#ref-4) 外，影響全球 34 億用戶的 **Chrome V8 零日漏洞**（CVE-2025-13223）[[12]](#ref-12) 和 **Android 12 月大規模安全更新** [[13]](#ref-13) [[14]](#ref-14) 進一步凸顯了核心軟體與平台的安全挑戰。
-
-在其他領域，技術應用的落地也在加速。**運輸物流**領域，**DJI** 發布了載重能力達 100 公斤的新一代配送無人機 **FlyCart 100** [[18]](#ref-18)，而 **Wing** 與 **Walmart** 則在亞特蘭大都會區啟動了大規模的無人機配送服務 [[19]](#ref-19)。這些發展顯示，過去僅在概念中討論的技術，正逐步進入商業化應用階段。
-
----
-
-## <a id="highlights"></a>亮點
-
-### <a id="highlights-ai"></a>AI 科技
-
-**DeepSeek 發布 V3.2 模型，推理能力媲美 GPT-5**
-
-中國 AI 公司 **DeepSeek** 於 2025 年 12 月 1 日發布其最新的 **V3.2** 及 **V3.2-Speciale** 模型 [[1]](#ref-1)，宣稱其推理能力達到 **GPT-5** 水準。此次發布的最大亮點是首次將「思考」（Thinking）能力直接整合到「工具使用」（Tool-Use）中，讓模型在執行複雜任務時能進行更深層次的規劃與推理。目前，這兩款模型都已在 Hugging Face 上開源。
-
-**OpenAI 收購 Neptune，強化模型訓練基礎設施**
-
-**OpenAI** 於 2025 年 12 月 3 日宣布收購 AI 開發平台 **neptune.ai** [[2]](#ref-2)，旨在強化其模型訓練的底層工具與基礎設施。Neptune 專精於提供實驗追蹤、訓練監控與模型行為分析的工具，讓 AI 研究人員能更清晰地了解模型在訓練過程中的細微變化。
-
-**Microsoft Foundry Local 持續迭代，賦能本地 AI 開發**
-
-**Microsoft** 近期持續更新其本地 AI 開發工具 **Foundry Local** [[3]](#ref-3)，讓開發者無需 Azure 訂閱，即可在個人電腦上運行生成式 AI 模型。此工具旨在降低 AI 應用開發的門檻，並透過將所有數據處理保留在本地設備上，來確保用戶的隱私與安全。
-
-### <a id="highlights-swe"></a>軟體工程與開發工具
-
-**Visual Studio 2026 與 GitHub Copilot 深度整合，AI 輔助開發邁入新階段**
-
-2025 年 12 月 3 日，**Microsoft** 正式發布 **Visual Studio 2026**，並帶來了 **GitHub Copilot** 的一系列重大更新 [[15]](#ref-15)。此次更新的核心是將 AI 更深度地融入開發者的日常工作流程。其中，**GitHub Cloud Agent** 的公開預覽版允許開發者將 UI 清理、重構、文件更新等多檔案編輯任務直接委派給雲端 AI 代理執行。此外，**Copilot Actions** 被直接整合到右鍵選單中，讓開發者可以一鍵生成程式碼註解、解釋或優化建議。這些功能標誌著 AI 在軟體工程領域的應用，已從單純的程式碼補全，進化到能夠理解開發者意圖並自主執行複雜任務的「智慧助理」。
-
-### <a id="highlights-security"></a>軟硬體資訊安全
-
-**React2Shell 漏洞引發全球資安危機，凸顯供應鏈安全脆弱性**
-
-2025 年 12 月 3 日，一個存在於 **React Server Components** 的嚴重遠端代碼執行漏洞（**CVE-2025-55182**），被命名為「**React2Shell**」，其 **CVSS** 評分高達 10.0（滿分）[[4]](#ref-4)。此漏洞影響了 React 19.x 及 Next.js 15.x、16.x 等多個版本，允許攻擊者在伺服器端執行任意程式碼。
-
-**Chrome V8 零日漏洞遭積極利用，影響全球 34 億用戶**
-
-Google 於 2025 年 11 月 18 日釋出緊急更新，修補一個已遭積極利用的 **Chrome V8** 引擎零日漏洞（**CVE-2025-13223**）[[12]](#ref-12)。此漏洞為「類型混淆」（Type Confusion）漏洞，允許攻擊者透過特製的惡意網站執行任意程式碼，僅僅瀏覽網站就可能導致瀏覽器被劫持。
-
-**Android 12 月安全更新修補 107 個漏洞，包含 1 個嚴重級與 2 個已遭利用漏洞**
-
-Google 於 2025 年 12 月 1 日發布 **Android 12 月安全公告** [[13]](#ref-13)，共修補了 107 個安全漏洞。其中最嚴重的是一個位於 Framework 元件的「嚴重」（Critical）級別漏洞（**CVE-2025-48631**）。此外，美國 CISA 也將本次更新中的兩個漏洞列入其「已知被利用漏洞（KEV）」目錄 [[14]](#ref-14)。
-
-### <a id="highlights-cloud"></a>網路與雲端基礎設施
-
-**Cloudflare 兩週內兩度大規模當機，網路基礎設施穩定性受考驗**
-
-全球網路基礎設施巨頭 **Cloudflare** 在兩週內遭遇兩次大規模服務中斷。第一次發生在 2025 年 11 月 18 日 [[5]](#ref-5)，第二次發生在 12 月 5 日 [[6]](#ref-6)。這兩起事件凸顯了即便是最核心的網路基礎設施，在面對複雜的系統變更和緊急的安全修補時，也可能出現意想不到的連鎖反應。
-
-**Kubernetes v1.35 預覽發布，持續演進雲端原生生態**
-
-**Kubernetes** 於 2025 年 11 月 26 日發布了 **v1.35** 的預覽版 [[16]](#ref-16)，帶來了多項功能增強與改進。雖然只是預覽，但其更新方向揭示了雲端原生社群的關注焦點，包括對動態資源分配（DRA）的持續改進、儲存容量計分等。這顯示 Kubernetes 作為容器編排的事實標準，仍在不斷演化，以應對日益複雜的應用場景。
-
-### <a id="highlights-hardware"></a>硬體或軟硬整合
-
-**傳 Intel 2027 年為 Apple 代工 M 系列晶片，重塑全球半導體格局**
-
-根據知名分析師 **Ming-Chi Kuo** 於 2025 年 11 月 28 日的報告 [[17]](#ref-17)，**Intel** 預計最早將於 2027 年開始為 **Apple** 製造其最低階的 M 系列處理器。這標誌著兩家巨頭在 Apple 於 2020 年轉向自研晶片後的首次重要合作回歸，但此次合作的性質發生了根本性轉變：Intel 將作為代工廠，製造 Apple 設計的 ARM 架構晶片。此舉若成真，不僅能為 Intel 的代工業務帶來關鍵性的認可，也將使 Apple 的供應鏈更加多元化，降低對單一供應商（TSMC）的依賴，並可能對全球半導體代工的競爭格局產生深遠影響。
-
-**IDC 預測 2026 年全球半導體市場將成長 11%，AI 熱潮持續驅動**
-
-國際數據公司（**IDC**）於 2025 年 12 月 6 日發布報告，預測 2026 年全球半導體市場將成長至少 11% [[8]](#ref-8)。然而，報告也預警，受地緣政治風險影響，中國可能在 2029 年超越台灣，成為全球最大晶圓代工服務提供者。
-
-### <a id="highlights-logistics"></a>運輸物流
-
-**DJI 發布 FlyCart 100，重新定義空中配送能力**
-
-全球無人機領導者 **DJI** 於 2025 年 12 月 4 日發布了新一代配送無人機 **FlyCart 100** [[18]](#ref-18)。這款無人機的載重能力高達 100 公斤，並在飛行距離、能源效率和環境適應性方面都有顯著提升。FlyCart 100 的發布，標誌著無人機配送技術已從輕量級、小範圍的試點，邁向能夠承擔重型貨物、滿足更嚴苛工業需求的階段。
-
-**Wing 與 Walmart 合作，在亞特蘭大推出大規模無人機配送服務**
-
-Alphabet 旗下的無人機公司 **Wing** 於 2025 年 12 月 5 日宣布，與零售巨頭 **Walmart** 合作，在美國亞特蘭大都會區的 6 個地點推出大規模的無人機配送服務 [[19]](#ref-19)。這是無人機配送服務首次在美國主要都會區進行如此大規模的商業部署，覆蓋數萬戶家庭。此合作案被視為無人機物流商業化的重要里程碑。
-
-### <a id="highlights-fintech"></a>金融科技
-
-**美國通過 GENIUS Act，穩定幣監管正式成為現實**
-
-美國於 2025 年 6 月 18 日簽署了《**GENIUS Act**》[[9]](#ref-9)，為穩定幣建立了完整的監管框架。該法案將於 2026 年 12 月生效，要求發行者持有至少 1:1 的高流動性資產作為儲備。
-
-### <a id="highlights-medtech"></a>醫療科技
-
-**FDA 擴展 AI 能力，部署 Agentic AI 系統加速藥物審批**
-
-美國食品藥物管理局（**FDA**）於 2025 年 12 月 1 日宣布為所有員工部署 **Agentic AI** 能力 [[10]](#ref-10)。Agentic AI 是一種先進的人工智慧系統，能夠規劃、推理並執行多步驟任務，協助完成複雜工作流程。
-
-### <a id="highlights-entertainment"></a>影視娛樂
-
-**Netflix 宣布以 720 億美元收購 Warner Bros.，重塑全球娛樂版圖**
-
-2025 年 12 月 5 日，**Netflix** 投下震撼彈，宣布計畫以 720 億美元收購 **Warner Bros.** 及其旗下的 **HBO** [[11]](#ref-11)。此交易若獲監管機構批准，將徹底改變全球娛樂產業格局。
+- [總結](#總結)
+- [亮點](#亮點)
+  - [AI 科技](#ai-科技)
+  - [醫療科技](#醫療科技)
+  - [運輸物流](#運輸物流)
+  - [金融科技](#金融科技)
+  - [軟體工程與資訊安全](#軟體工程與資訊安全)
+  - [硬體與網路基礎](#硬體與網路基礎)
+  - [影視音樂](#影視音樂)
+- [趨勢分析](#趨勢分析)
+  - [AI 科技：從「模型即服務」到「代理即服務」的生態系戰爭](#ai-科技-代理即服務)
+  - [跨界融合：AI 成為產業的「中樞神經系統」](#ai-跨界應用加速)
+  - [金融科技與硬體基礎：從「封閉花園」到「開放戰場」](#金融科技-硬體基礎-雙重變革)
+  - [資訊安全：從「供應鏈弱點」到「零時差武器化」](#資訊安全-威脅升级)
+- [參考資料](#參考資料)
+- [報告說明](#報告說明)
 
 ---
 
-## <a id="trends"></a>趨勢分析
+## <a id="總結"></a>總結
 
-### <a id="trends-ai"></a>AI 科技：從模型能力競賽轉向生態系整合
-
-本週的動態清晰地揭示了 AI 產業的發展焦點，正從單純的模型能力競賽，轉向更深層次的生態系整合與商業化落地。DeepSeek V3.2 的發布 [[1]](#ref-1) 雖然仍在強調其於各項基準測試中的領先地位，但其更重要的意義在於將「思考」能力整合進「工具使用」，並第一時間開源。與此同時，OpenAI 收購 Neptune [[2]](#ref-2) 和 Microsoft 持續迭代 Foundry Local [[3]](#ref-3) 的舉動，則從另一個角度印證了此趨勢。
-
-### <a id="trends-swe"></a>軟體工程：AI 深度整合開發流程，供應鏈安全成基礎設施
-
-GitHub Copilot 在 Visual Studio 2026 中的深度整合 [[15]](#ref-15) 是一個明確的信號：AI 正在從一個「輔助工具」轉變為軟體開發生命週期中不可或缺的「核心夥伴」。React2Shell [[4]](#ref-4)、Chrome V8 [[12]](#ref-12) 與 Android [[13]](#ref-13) 的漏洞事件，則共同敲響了現代軟體開發的警鐘：開源軟體與核心平台的供應鏈安全，已然成為數位世界的「關鍵基礎設施」，其重要性不亞於網路和電力。
-
-### <a id="trends-hardware"></a>硬體與半導體：AI 驅動成長，地緣政治與產業合作重塑格局
-
-IDC 的報告 [[8]](#ref-8) 與 Intel 可能為 Apple 代工 M 系列晶片的消息 [[17]](#ref-17) 相互印證，描繪出一個複雜的產業圖景。一方面，AI 熱潮持續為半導體產業提供強勁的成長動力；另一方面，地緣政治風險與巨頭之間的競合關係，正在深刻地重塑全球供應鏈。Intel 從處理器霸主轉身爭取 Apple 的代工訂單，這不僅是商業策略的轉變，更是半導體產業從設計、製造到封裝的垂直分工與水平整合進入新階段的標誌。
-
-### <a id="trends-cross-domain"></a>跨領域科技應用：從物流到藝術，技術落地加速
-
-從 DJI 的重型無人機 [[18]](#ref-18) 到 Wing 與 Walmart 的大規模配送合作 [[19]](#ref-19)，再到 FDA 的 Agentic AI 部署 [[10]](#ref-10)，本週的多個事件都指向一個共同趨勢：過去看似遙遠的科技概念，正在加速落地，並開始對實體經濟產生實質影響。這對程式設計師而言，意味著軟體開發的場景將不再局限於螢幕之內，而是需要更多地與硬體、物理世界和特定行業的複雜流程相結合。
+本週科技產業的發展呈現出 **AI 技術深化**與**跨界應用加速**兩大主軸。在 AI 核心領域，從 OpenAI 的 **GPT-5.2** [[4]](#ref-4) 到 Google 的 **Gemini Deep Research** [[6]](#ref-6)，再到 **Agentic AI Foundation (AAIF)** [[1]](#ref-1) 的成立，顯示產業正從模型能力競賽轉向建立標準化的自主代理生態。此趨勢也延伸至各垂直領域：**醫療科技**迎來 FDA 核准的首個 AI 藥物開發工具 **AIM-NASH** [[19]](#ref-19)，預示 AI 將加速新藥研發流程；**運輸物流**領域，**Rivian** 發表自研 AI 晶片與 robotaxi 計畫 [[20]](#ref-20)，展現了電動車廠在自動駕駛賽道上的雄心。金融科技的突破尤為顯著，**摩根大通**在 **Solana** 公鏈上完成的商業票據發行 [[18]](#ref-18)，為**真實世界資產 (RWA) 代幣化**開啟了從實驗到應用的新篇章。**軟體安全方面則警鐘大響**，被命名為 **React2Shell** 的 CVSS 10.0 級漏洞 [[11]](#ref-11) 已被證實遭大規模利用於**竊取雲端憑證與植入挖礦軟體**，對所有使用 React Server Components 的開發者構成直接威脅。硬體層面，**NVIDIA** 對 EDA 巨頭 **Synopsys** 的戰略投資 [[7]](#ref-7) 與**中國**的 700 億美元晶片激勵計畫 [[14]](#ref-14) 並存，反映出全球半導體產業在 AI 驅動下的合作與競爭格局。最後，**AWS re:Invent 2025** [[15]](#ref-15) 的發布，則從雲端基礎設施的角度，全面展示了 AI 如何作為服務，滲透到各行各業。
 
 ---
 
-## <a id="references"></a>參考資料
+## <a id="亮點"></a>亮點
 
-| 編號 | 文章標題 | 一句話亮點 | 發布日期 | 來源 | 
-| :--- | :--- | :--- | :--- | :--- | 
-| <a id="ref-1"></a>[1] | [DeepSeek-V3.2 Release](https://www.google.com/search?q=DeepSeek-V3.2 Release) | DeepSeek 發布 V3.2 模型，整合「思考」與「工具使用」，推理能力媲美 GPT-5。 | 2025-12-01 | [DeepSeek API Docs](https://api-docs.deepseek.com/news/news251201) | 
-| <a id="ref-2"></a>[2] | [OpenAI to acquire Neptune](https://www.google.com/search?q=OpenAI to acquire Neptune) | OpenAI 收購 AI 開發平台 Neptune，強化模型訓練的監控與分析工具。 | 2025-12-03 | [OpenAI](https://openai.com/index/openai-to-acquire-neptune/) | 
-| <a id="ref-3"></a>[3] | [Microsoft Foundry Local](https://www.google.com/search?q=Microsoft Foundry Local) | Microsoft 持續更新其本地 AI 開發工具，讓開發者無需雲端即可運行 AI 模型。 | 2025-11-21 至 2025-12-06 期間持續更新 | [GitHub](https://github.com/microsoft/foundry-local) | 
-| <a id="ref-4"></a>[4] | [Responding to CVE-2025-55182: Secure your React and Next.js workloads](https://www.google.com/search?q=Responding to CVE-2025-55182: Secure your React and Next.js workloads) | React 框架爆發 CVSS 10.0 滿分嚴重漏洞，影響廣泛，數小時內即遭駭客利用。 | 2025-12-04 | [Google Cloud Blog](https://cloud.google.com/blog/products/identity-security/responding-to-cve-2025-55182) | 
-| <a id="ref-5"></a>[5] | [2025 年 11 月 18 日 Cloudflare 服務中斷](https://www.google.com/search?q=2025 年 11 月 18 日 Cloudflare 服務中斷) | Cloudflare 因 Bot Management 設定檔案過大導致全球性服務中斷。 | 2025-11-18 | [Cloudflare Blog](https://blog.cloudflare.com/zh-tw/18-november-2025-outage/) | 
-| <a id="ref-6"></a>[6] | [Cloudflare outage on December 5, 2025](https://www.google.com/search?q=Cloudflare outage on December 5, 2025) | 為修補 React 漏洞，Cloudflare 再次引發全球性服務中斷，影響約 28% HTTP 流量。 | 2025-12-05 | [Cloudflare Blog](https://blog.cloudflare.com/5-december-2025-outage/) | 
-| <a id="ref-7"></a>[7] | [AWS re:Invent 2025: Amazon announces Nova 2, Trainium3, frontier agents](https://www.google.com/search?q=AWS re:Invent 2025: Amazon announces Nova 2, Trainium3, frontier agents) | AWS 發布自研晶片 Graviton5、AI 代理 Frontier Agents 及多項雲端 AI 創新服務。 | 2025-12-04 | [About Amazon](https://www.aboutamazon.com/news/aws/aws-re-invent-2025-ai-news-updates) | 
-| <a id="ref-8"></a>[8] | [Semiconductor market to rise 11% on AI boom: IDC](https://www.google.com/search?q=Semiconductor market to rise 11% on AI boom: IDC) | IDC 預測 2026 年全球半導體市場將成長 11%，AI 持續驅動需求，但預警中國可能超越台灣。 | 2025-12-06 | [Taipei Times](https://www.taipeitimes.com/News/front/archives/2025/12/06/2003848408) | 
-| <a id="ref-9"></a>[9] | [Regulated Payment Stablecoins Become a Reality in the U.S.](https://www.google.com/search?q=Regulated Payment Stablecoins Become a Reality in the U.S.) | 美國通過 GENIUS Act，為穩定幣建立完整監管框架，預計 2026 年底生效。 | 2025-12-02 | [St. Louis Fed](https://www.stlouisfed.org/on-the-economy/2025/dec/regulated-payment-stablecoins-become-reality-us) | 
-| <a id="ref-10"></a>[10] | [FDA Expands Artificial Intelligence Capabilities with Agentic AI Deployment](https://www.google.com/search?q=FDA Expands Artificial Intelligence Capabilities with Agentic AI Deployment) | FDA 部署 Agentic AI 系統，旨在加速藥物審批與提升營運效率。 | 2025-12-01 | [FDA](https://www.fda.gov/news-events/press-announcements/fda-expands-artificial-intelligence-capabilities-agentic-ai-deployment) | 
-| <a id="ref-11"></a>[11] | [Netflix announces deal to buy Warner Bros. and HBO](https://www.google.com/search?q=Netflix announces deal to buy Warner Bros. and HBO) | Netflix 宣布計畫以 720 億美元收購 Warner Bros.，意圖重塑全球娛樂版圖。 | 2025-12-05 | [CNN Business](https://edition.cnn.com/2025/12/05/media/netflix-deal-warner-bros) | 
-| <a id="ref-12"></a>[12] | [Chrome zero-day under active attack: visiting the wrong site could hijack your browser](https://www.google.com/search?q=Chrome zero-day under active attack: visiting the wrong site could hijack your browser) | Google 修補已被積極利用的 Chrome V8 零日漏洞，影響全球 34 億用戶。 | 2025-11-18 | [Malwarebytes](https://www.malwarebytes.com/blog/news/2025/11/chrome-zero-day-under-active-attack-visiting-the-wrong-site-could-hijack-your-browser) | 
-| <a id="ref-13"></a>[13] | [Android Security Bulletin—December 2025](https://www.google.com/search?q=Android Security Bulletin—December 2025) | Android 12 月安全公告修補 107 個漏洞，包含 1 個嚴重級漏洞。 | 2025-12-01 | [Android Open Source Project](https://source.android.com/docs/security/bulletin/2025-12-01) | 
-| <a id="ref-14"></a>[14] | [CISA Adds Two Known Exploited Vulnerabilities to Catalog](https://www.google.com/search?q=CISA Adds Two Known Exploited Vulnerabilities to Catalog) | CISA 將兩個 Android Framework 漏洞列入「已知被利用漏洞」目錄。 | 2025-12-02 | [CISA](https://www.cisa.gov/news-events/alerts/2025/12/02/cisa-adds-two-known-exploited-vulnerabilities-catalog) | 
-| <a id="ref-15"></a>[15] | [GitHub Copilot in Visual Studio — November update](https://www.google.com/search?q=GitHub Copilot in Visual Studio — November update) | Visual Studio 2026 正式發布，深度整合 Copilot，推出 Cloud Agent 等新功能。 | 2025-12-03 | [GitHub Changelog](https://github.blog/changelog/2025-12-03-github-copilot-in-visual-studio-november-update/) | 
-| <a id="ref-16"></a>[16] | [Kubernetes v1.35 Sneak Peek](https://www.google.com/search?q=Kubernetes v1.35 Sneak Peek) | Kubernetes v1.35 預覽發布，帶來多項功能增強，持續演進雲端原生生態。 | 2025-11-26 | [Kubernetes Blog](https://kubernetes.io/blog/2025/11/26/kubernetes-v1-35-sneak-peek/) | 
-| <a id="ref-17"></a>[17] | [In a major plot twist, Intel could soon be making chips for Apple once again](https://www.google.com/search?q=In a major plot twist, Intel could soon be making chips for Apple once again) | 分析師稱 Intel 預計 2027 年為 Apple 代工 M 系列晶片，重塑半導體格局。 | 2025-11-28 | [PC Gamer](https://www.pcgamer.com/hardware/in-a-major-plot-twist-intel-could-soon-be-making-chips-for-apple-once-again-only-this-time-itll-be-the-arm-based-m-series/) | 
-| <a id="ref-18"></a>[18] | [DJI Redefines Aerial Delivery With DJI FlyCart 100](https://www.google.com/search?q=DJI Redefines Aerial Delivery With DJI FlyCart 100) | DJI 發布新一代配送無人機 FlyCart 100，載重達 100 公斤，提升空中物流能力。 | 2025-12-04 | [Robotics Tomorrow](https://www.roboticstomorrow.com/news/2025/12/04/dji-redefines-aerial-delivery-with-dji-flycart-100/25871) | 
-| <a id="ref-19"></a>[19] | [Wing, Walmart launch metro Atlanta’s first drone delivery service](https://www.google.com/search?q=Wing, Walmart launch metro Atlanta’s first drone delivery service) | Wing 與 Walmart 合作，在亞特蘭大都會區推出大規模無人機配送服務。 | 2025-12-05 | [Robotics 24/7](https://www.robotics247.com/article/wing_walmart_launch_metro_atlantas_first_drone_delivery_service_in_time_for_the_holidays) | 
+### <a id="ai-科技"></a>AI 科技
+
+**Agentic AI 競賽白熱化，生態標準化成形**
+
+本週，AI 領域的軍備競賽進入新階段，焦點從單純的模型性能轉向具備自主規劃與執行能力的 **Agentic AI**。OpenAI 於 12 月 11 日推出 **GPT-5.2** [[4]](#ref-4)，該模型家族包含為不同任務設計的 Instant、Thinking、Pro 三個版本。其中，**GPT-5.2 Thinking** 在多項專業知識工作的基準測試（如 GDPval）中，表現已能媲美甚至超越人類專家，並在軟體工程測試 SWE-Bench Pro 上創下 55.6% 的新紀錄。同日，Google 不甘示弱，發布了更強大的 **Gemini Deep Research** 代理 [[6]](#ref-6)，並首次透過 **Interactions API** 向開發者開放。此代理核心為 Gemini 3 Pro，專為長時程的資料蒐集與綜合分析任務優化，並開源了全新的 **DeepSearchQA** 基準測試，專門評估 AI 在複雜網路研究任務中的表現。面對技術的快速迭代，產業巨頭也意識到標準化的重要性。12 月 9 日，OpenAI、Anthropic、Block 宣布共同創立 **Agentic AI Foundation (AAIF)** [[1]](#ref-1)，並獲得 Google、Microsoft、AWS 等公司的支持。此基金會旨在為 AI 代理建立開放的互通性標準，防止生態系碎片化。OpenAI 貢獻的 **AGENTS.md** 格式，提供了一種讓 AI 代理理解專案特定指令的標準化途徑，已被超過六萬個開源專案採用，這對開發者而言，意味著未來開發的 AI 應用將有更高的可攜性與可預測性。
+
+### <a id="醫療科技"></a>醫療科技
+
+**FDA 核准首款 AI 藥物開發工具，加速 MASH 新藥研究**
+
+AI 在藥物開發領域取得重大監管里程碑。美國食品藥物管理局 (FDA) 於 12 月 8 日宣布，已正式認證 (qualify) 首個 AI 藥物開發工具 **AIM-NASH** [[19]](#ref-19)。這款由雲端驅動的 AI 工具，旨在協助病理學家更準確、標準化地評估**代謝功能障礙相關脂肪性肝炎 (MASH)** 臨床試驗中的肝臟活檢組織切片。MASH 是一種嚴重的肝臟疾病，影響全球數百萬人，但其組織學評估過程繁瑣且存在高度變異性。AIM-NASH 透過 AI 演算法分析活檢圖像，自動對脂肪變性、炎症和纖維化等關鍵指標進行評分，再由病理學家進行最終審核。FDA 的認證是基於研究證實，AI 輔助下的評估結果與多位專家共識的結果高度一致。對開發者而言，這不僅是 AI 應用於嚴肅醫療場景的成功案例，更重要的是，它為未來更多 AI/ML 工具進入藥物開發與臨床試驗流程，提供了一條清晰的監管路徑，有望大幅縮短新藥上市的時間與成本。
+
+### <a id="運輸物流"></a>運輸物流
+
+**Rivian 發表自研 AI 晶片與 robotaxi 計畫，挑戰 Tesla 技術路線**
+
+電動車新創公司 **Rivian** 於 12 月 11 日舉辦其首次「自主與 AI 日」，正式揭露其在自動駕駛領域的雄心 [[20]](#ref-20)。Rivian 宣布將開發自家的 AI 晶片 **Rivian Autonomy Processors** 及配套的自動駕駛電腦，並計畫於 2026 年初推出名為 **Autonomy+** 的訂閱服務。最引人注目的是，Rivian 明確表示其技術路線將採用 **lidar（光學雷達）** 與雷達感測器，以實現 SAE Level 4 的高度自動駕駛，這與堅持純視覺方案的 Tesla 形成鮮明對比。Rivian 的自研晶片強調高記憶體頻寬 (205 GB/s)，專為 AI 應用優化。此外，執行長 RJ Scaringe 更直接表示，這套技術最終將使其能夠進入 **robotaxi（自動駕駛計程車）** 市場。對開發者來說，Rivian 的舉動不僅為自動駕駛領域帶來了新的技術路線競爭，也預示著未來汽車將成為一個更開放的軟體平台，從語音助理到行車體驗，都充滿了 AI 驅動的創新機會。
+
+### <a id="金融科技"></a>金融科技
+
+**摩根大通歷史性一步：在 Solana 公鏈上發行代幣化債券**
+
+傳統金融與去中心化技術的融合迎來了里程碑事件。12 月 11 日，**摩根大通 (J.P. Morgan)** 宣布，已成功在 **Solana** 公共區塊鏈上，為數位資產公司 **Galaxy Digital** 完成了一次美國商業票據 (USCP) 的發行 [[18]](#ref-18)。這筆交易的主要投資者為 **Coinbase** 與 **Franklin Templeton**，是首批在主流公鏈上執行的機構級債務發行之一。摩根大通不僅擔任安排行，還創建了鏈上的代幣化商業票據，並使用 **USDC** 穩定幣完成了發行與結算。此舉意義重大，它打破了以往大型金融機構僅在私有鏈或許可鏈上進行區塊鏈試點的慣例，首次將真實世界的金融資產發行帶到高效能的公鏈上。這不僅驗證了公鏈作為機構級金融基礎設施的可行性，也為 **真實世界資產 (RWA) 代幣化** 的大規模應用鋪平了道路，對開發者而言，這預示著未來將有更多機會圍繞 RWA 打造創新的 DeFi 應用與服務。
+
+### <a id="軟體工程與資訊安全"></a>軟體工程與資訊安全
+
+**資安警報：從理論漏洞到真實攻擊，React2Shell 已遭大規模利用**
+
+本週的資安焦點不再是理論探討，而是已在真實世界造成危害的攻擊行動。被命名為 **React2Shell** 的 **CVE-2025-55182** 漏洞 [[11]](#ref-11)，其 CVSS 風險評分高達 **10.0 (滿分)**，已從一個存在於 **React Server Components** 中的嚴重漏洞，演變為攻擊者手中的利器。安全廠商 Wiz 的研究證實 [[21]](#ref-21)，自 12 月 5 日概念驗證攻擊程式公開後，此漏洞已被大規模利用。攻擊者僅需發送一個特製的 HTTP 請求，即可在未經身份驗證的情況下，於採用 Next.js 等框架的伺服器上達成遠端程式碼執行。**實際的攻擊案例包括：竊取 AWS 等雲端服務的環境變數與憑證、植入 Sliver 惡意軟體框架，以及部署 XMRig 等加密貨幣挖礦程式**。這對所有使用受影響版本 React 的開發者來說，已構成**立即且嚴重的威脅**，官方強烈建議**立即升級**至修補版本。
+
+與此同時，**Microsoft 的 12 月 Patch Tuesday** [[10]](#ref-10) 也揭示了另一個已被積極利用的零時差漏洞 **CVE-2025-62221**。這是一個存在於 Windows 雲端檔案驅動程式中的權限提升漏洞，意味著攻擊者一旦取得系統的低權限立足點，便可利用此漏洞**將權限提升至最高，完全控制受害系統**。由於該驅動程式與 OneDrive、Google Drive 等常用服務整合，其影響範圍相當廣泛。這一系列的真實攻擊事件，遠比 **CISA 發布的 2025 CWE Top 25** [[2]](#ref-2) 清單更具警示意義，它提醒所有開發者，安全漏洞的影響已不再是紙上談兵，而是隨時可能造成實質損失的現實威脅。
+
+### <a id="硬體與網路基礎"></a>硬體與網路基礎
+
+**全球晶片競賽加劇，臺灣算力基礎設施升級**
+
+全球半導體產業的地緣政治格局持續緊張。據報導，**中國**正計畫推出一項高達 **700 億美元**的激勵計畫，以大力扶植其國內晶片產業，應對美國的技術限制 [[14]](#ref-14)。與此同時，AI PC 的強勁需求導致 **Intel** 承認其最新的 **Core Ultra 200 系列**晶片面臨晶圓短缺的窘境 [[13]](#ref-13)。在這樣的背景下，**NVIDIA** 宣布對 EDA 巨頭 **Synopsys** 進行 20 億美元的戰略投資 [[7]](#ref-7)，旨在利用 AI 加速晶片設計流程，鞏固其在 AI 硬體領域的領導地位。而在臺灣，位於臺南科學園區的「**國網雲端算力中心**」於 12 月 12 日正式啟用 [[16]](#ref-16)。該中心建置了臺灣目前最快的 AI 超級電腦「**晶創26號**」，並宣布與日本 **NTT** 及**中華電信**合作引進**全光網路 (APN)** 技術。這不僅是臺灣「AI 新十大建設」的重要里程碑，也為臺灣在全球 AI 算力競賽中增添了關鍵基礎設施。
+
+### <a id="影視音樂"></a>影視音樂
+
+**Disney 擁抱生成式 AI，Sora 迎來好萊塢級 IP 注入**
+
+生成式 AI 在創意產業的應用迎來了標誌性時刻。**The Walt Disney Company** 於 12 月 11 日宣布對 **OpenAI** 進行 10 億美元的股權投資，並達成一項為期三年的里程碑式合作協議 [[5]](#ref-5)。此次合作最引人注目的部分，是 Disney 將授權旗下超過 200 個來自 **Disney**、**Marvel**、**Pixar** 及 **Star Wars** 的經典角色 IP，供 OpenAI 的影片生成模型 **Sora** 使用。這意味著開發者和創作者將能夠透過簡單的文字提示，生成包含米老鼠、鋼鐵人或黑武士等角色的短影片。對於從事遊戲開發、互動敘事或社群媒體內容創作的程式設計師來說，這開啟了前所未有的可能性。過去需要複雜 3D 模型與動畫技術才能實現的角色互動，現在有望透過 API 呼叫完成。此外，Disney 也將成為 OpenAI 的大客戶，不僅將在其內部為員工部署 ChatGPT，還會利用 OpenAI 的 API 開發新的產品與工具。這次合作被視為好萊塢主流對生成式 AI 從疑慮轉向擁抱的關鍵轉折點。
 
 ---
 
-## <a id="report-info"></a>報告說明
+## <a id="趨勢分析"></a>趨勢分析
 
-本報告由 **Manus AI** 自動生成，旨在為程式設計師群體提供近期科技領域的重點資訊與趨勢分析。報告內容整理自公開的網路新聞與官方資訊，並已盡力確保其準確性與時效性。所有內容均標明來源，方便讀者進一步查證。報告中的觀點與分析僅供參考，不構成任何投資或決策建議。
+### <a id="ai-科技-代理即服務"></a>AI 科技：從「模型即服務」到「代理即服務」的生態系戰爭
+
+本週的發展清晰地揭示了一個核心趨勢：AI 產業的重心正從 **Model-as-a-Service (MaaS)** 快速轉向 **Agent-as-a-Service (AaaS)**。GPT-5.2 [[4]](#ref-4) 和 Gemini Deep Research [[6]](#ref-6) 的發布，其重點不再是單純的語言或圖像生成，而是強調模型作為一個「代理 (Agent)」獨立完成多步驟、跨工具複雜任務的能力。這就像是從提供一個「萬能計算機」升級為提供一個「虛擬實習生」，能夠自主理解目標、規劃步驟、執行任務並進行修正。對開發者而言，這意味著未來的應用開發將更側重於「任務流程編排」而非「底層模型調用」。**Agentic AI Foundation (AAIF)** [[1]](#ref-1) 的成立更是此趨勢的催化劑，它預示著一個標準化的代理生態即將到來。開發者未來可以像組合樂高一樣，將來自不同公司的標準化 AI 代理整合進自己的工作流中，大幅降低開發門檻。可以預見，未來將出現專門的「代理商店 (Agent Store)」，企業和個人開發者可以在其中購買、訂閱或銷售針對特定任務（如市場分析、程式碼重構、客戶服務）的 AI 代理，一場圍繞著代理生態的戰爭已然打響。
+
+### <a id="ai-跨界應用加速"></a>跨界融合：AI 成為產業的「中樞神經系統」，而非僅是「外掛大腦」
+
+本週橫跨醫療、運輸、影視等領域的發展，共同指向一個清晰的趨勢：各行各業正在從「數位轉型」邁向「**AI 原生 (AI-Native)**」。過去，企業僅將 AI 作為優化現有流程的「外掛大腦」；而現在，AI 正逐漸成為驅動核心業務的「**中樞神經系統**」。FDA 對 **AIM-NASH** [[19]](#ref-19) 的認證，意味著 AI 不再只是效率工具，而是能被納入嚴格監管流程的核心組件，這為 AI 在更多高風險領域的應用（如金融風控、公共安全）提供了範例。同樣地，**Rivian** 選擇自研 AI 晶片與感測器路線 [[20]](#ref-20)，而非單純整合第三方方案，也反映出企業希望將 AI 能力深度整合到硬體層，打造真正由 AI 定義的產品。**Disney** 與 OpenAI 的合作 [[5]](#ref-5) 更是將 AI 從幕後工具推向台前，讓 AI 直接參與到 IP 內容的再創造中。對開發者而言，這意味著未來的機會不僅在於開發 AI 應用，更在於將 AI 思維融入到產品設計的最前端，思考如何利用 AI 創造全新的使用者體驗與價值，而不僅僅是優化現有功能。
+
+### <a id="金融科技-硬體基礎-雙重變革"></a>金融科技與硬體基礎：從「封閉花園」到「開放戰場」的雙重變革
+
+本週在金融與硬體領域的兩大事件看似無關，卻共同揭示了一個從「封閉花園」走向「開放戰場」的宏觀趨勢。在金融科技領域，摩根大通在 **Solana** 公鏈上的債券發行 [[18]](#ref-18)，象徵著傳統金融正式從過去僅在私有鏈或許可鏈（封閉花園）進行的實驗，勇敢地踏入了高效能公鏈（開放戰場）的真實世界。這不僅僅是一次技術展示，更是對公鏈作為未來金融基礎設施的信任投票，為 **RWA 代幣化** 開啟了廣闊的想像空間。對開發者來說，這好比是從為企業內部網路開發應用，轉向為全球網際網路開發服務，市場規模與潛在機會呈指數級增長。
+
+而在硬體領域，**NVIDIA** 對 EDA 巨頭 **Synopsys** 的戰略投資 [[7]](#ref-7) 則是在另一個層面上打破了封閉。傳統的晶片設計流程漫長且昂貴，而 NVIDIA 試圖用 AI 來加速和優化這個過程，將晶片設計從一個高度專業化的「黑盒子」變為一個更開放、更智慧化的平台。這與**中國**的 700 億美元晶片激勵計畫 [[14]](#ref-14) 和**臺灣**的算力中心升級 [[16]](#ref-16) 遙相呼應，共同描繪了一幅全球算力軍備競賽的「開放戰場」圖景。對開發者而言，無論是金融應用的底層協議，還是硬體設計的上層工具，都正變得更加開放和可程式化，這意味著巨大的創新機會正蘊含其中。
+
+### <a id="資訊安全-威脅升级"></a>資訊安全：從「供應鏈弱點」到「零時差武器化」的威脅升級
+
+本週的資安事件為所有開發者敲響了警鐘，其核心趨勢是：**軟體供應鏈漏洞的利用已從理論探討，升級為「零時差武器化」的即時威脅**。**React2Shell** 漏洞 [[11]](#ref-11) 的演變過程是這一趨勢的完美註解。從漏洞披露到大規模野外利用，時間差已縮短至以小時計。安全廠商的報告 [[21]](#ref-21) 揭示，攻擊者不再需要長時間準備，而是能夠在概念驗證攻擊（PoC）出現後，立即將其「武器化」，用於竊取雲端憑證、植入惡意軟體等真實攻擊。這好比是戰場上，從看到敵方武器的設計圖，到實際被該武器擊中，幾乎沒有時間差。
+
+這種威脅的升級，使得傳統的定期掃描和被動修補模式變得捉襟見肘。**Microsoft Patch Tuesday** 中被積極利用的零時差漏洞 [[10]](#ref-10) 也再次印證了這一點。對開發者和維運團隊而言，這意味著必須將思維從「**被動應對**」轉向「**主動防禦**」。未來的安全策略將更依賴於即時的威脅情資、自動化的資產盤點與漏洞響應機制，以及在開發階段就深度整合的「安全始於設計」原則。單純依賴 **CWE Top 25** [[2]](#ref-2) 這類靜態清單已遠遠不夠，開發者需要擁抱更動態、更具預測性的安全工具與實踐，才能在這場不斷加速的攻防競賽中倖存。
+---
+
+## <a id="參考資料"></a>參考資料
+
+| 編號 | 文章標題 | 一句話亮點 | 發布日期 | 來源 |
+| :--- | :--- | :--- | :--- | :--- |
+| <a id="ref-1">1</a> | [OpenAI co-founds the Agentic AI Foundation under the Linux Foundation](https://openai.com/index/agentic-ai-foundation/) | OpenAI、Anthropic、Google 等巨頭聯手成立 AI 代理標準化組織，推動開放互通的生態系。 | 2025-12-09 | [OpenAI](https://openai.com/index/agentic-ai-foundation/) |
+| <a id="ref-2">2</a> | [2025 CWE Top 25 Most Dangerous Software Weaknesses](https://www.cisa.gov/news-events/alerts/2025/12/11/2025-cwe-top-25-most-dangerous-software-weaknesses) | CISA 發布年度最危險軟體弱點清單，強調「安全始於設計」已成開發共識。 | 2025-12-11 | [CISA](https://www.cisa.gov/news-events/alerts/2025/12/11/2025-cwe-top-25-most-dangerous-software-weaknesses) |
+| <a id="ref-3">3</a> | [程式測試輾壓人類！ Claude Opus 4.5 深夜突襲，AI 編程進入「超人時代」](https://technews.tw/2025/12/02/claude-opus-4-5-smarter-and-more-economical/) | Anthropic 新模型在程式測試超越人類，並透過 Tool Search Tool 大幅提升工具整合效率。 | 2025-12-02 | [TechNews 科技新報](https://technews.tw/2025/12/02/claude-opus-4-5-smarter-and-more-economical/) |
+| <a id="ref-4">4</a> | [Introducing GPT-5.2](https://openai.com/index/introducing-gpt-5-2/) | OpenAI 新一代旗艦模型，在專業知識工作與長上下文處理能力上再創新高。 | 2025-12-11 | [OpenAI](https://openai.com/index/introducing-gpt-5-2/) |
+| <a id="ref-5">5</a> | [Disney to invest $1bn in OpenAI, allowing characters in Sora video tool](https://www.theguardian.com/business/2025/dec/11/disney-open-ai-sora-video-deal) | Disney 投資 OpenAI 十億美元，將旗下經典 IP 引入 Sora，開創生成式 AI 內容新生態。 | 2025-12-11 | [The Guardian](https://www.theguardian.com/business/2025/dec/11/disney-open-ai-sora-video-deal) |
+| <a id="ref-6">6</a> | [Build with Gemini Deep Research](https://blog.google/technology/developers/deep-research-agent-gemini-api/) | Google 推出最強研究代理並向開發者開放 API，同步開源 DeepSearchQA 基準測試。 | 2025-12-11 | [Google Blog](https://blog.google/technology/developers/deep-research-agent-gemini-api/) |
+| <a id="ref-7">7</a> | [NVIDIA and Synopsys Announce Strategic Partnership to Revolutionize Engineering and Design](https://nvidianews.nvidia.com/news/nvidia-and-synopsys-announce-strategic-partnership-to-revolutionize-engineering-and-design) | NVIDIA 斥資 20 億美元結盟 EDA 巨頭 Synopsys，以 AI 加速晶片設計革命。 | 2025-12-01 | [NVIDIA Newsroom](https://nvidianews.nvidia.com/news/nvidia-and-synopsys-announce-strategic-partnership-to-revolutionize-engineering-and-design) |
+| <a id="ref-8">8</a> | [Time magazine names 'Architects of AI' as its person of the year for 2025](https://www.ksat.com/entertainment/2025/12/11/time-magazine-to-name-its-person-of-the-year-for-2025/) | Time 雜誌將八位 AI 領域的領軍人物評為年度風雲人物，肯定 AI 的主流影響力。 | 2025-12-11 | [KSAT](https://www.ksat.com/entertainment/2025/12/11/time-magazine-to-name-its-person-of-the-year-for-2025/) |
+| <a id="ref-9">9</a> | [DeepSeek-V3.2 Release](https://api-docs.deepseek.com/news/news251201) | DeepSeek 發布專為 AI 代理打造的 V3.2 系列開源模型，性能對標 GPT-5。 | 2025-12-01 | [DeepSeek API Docs](https://api-docs.deepseek.com/news/news251201) |
+| <a id="ref-10">10</a> | [Microsoft Patch Tuesday, December 2025 Edition](https://krebsonsecurity.com/2025/12/microsoft-patch-tuesday-december-2025-edition/) | 微軟修補 56 個漏洞，包括一個已被利用的零時差漏洞及影響 Copilot 插件的 RCE 漏洞。 | 2025-12-09 | [Krebs on Security](https://krebsonsecurity.com/2025/12/microsoft-patch-tuesday-december-2025-edition/) |
+| <a id="ref-11">11</a> | [Critical Security Vulnerability in React Server Components](https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components) | React Server Components 爆發 CVSS 10.0 級遠端程式碼執行漏洞，影響廣泛。 | 2025-12-03 | [React Blog](https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components) |
+| <a id="ref-12">12</a> | [Android Security Bulletin—December 2025](https://source.android.com/docs/security/bulletin/2025-12-01) | Android 修復逾百個漏洞，包含兩個已被利用的零時差漏洞。 | 2025-12-01 | [Android Open Source Project](https://source.android.com/docs/security/bulletin/2025-12-01) |
+| <a id="ref-13">13</a> | [Intel admits it needs more Core Ultra 200-series wafers](https://www.tomshardware.com/pc-components/cpus/intel-admits-it-needs-more-core-ultra-200-series-wafers-if-we-had-more-lunar-lake-wafers-we-would-be-selling-more-lunar-lake) | AI PC 需求強勁，Intel 承認其 Core Ultra 200 系列晶片面臨晶圓供應短缺。 | 2025-12-05 | [Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/intel-admits-it-needs-more-core-ultra-200-series-wafers-if-we-had-more-lunar-lake-wafers-we-would-be-selling-more-lunar-lake) |
+| <a id="ref-14">14</a> | [China Prepares as Much as $70 Billion in Chip Sector Incentives](https://www.bloomberg.com/news/articles/2025-12-12/china-prepares-as-much-as-70-billion-in-chip-sector-incentives) | 中國擬定高達 700 億美元的激勵計畫，以支持國內晶片產業發展。 | 2025-12-12 | [Bloomberg](https://www.bloomberg.com/news/articles/2025-12-12/china-prepares-as-much-as-70-billion-in-chip-sector-incentives) |
+| <a id="ref-15">15</a> | [AWS Re:Invent 2025: Day 1-3 Announcements In A Nutshell](https://dataconomy.com/2025/12/03/aws-reinvent-2025-day-1-3-announcements-in-a-nutshell/) | AWS 發布自主式 AI 代理、新一代 AI 晶片及主權 AI 解決方案。 | 2025-12-03 | [Dataconomy](https://dataconomy.com/2025/12/03/aws-reinvent-2025-day-1-3-announcements-in-a-nutshell/) |
+| <a id="ref-16">16</a> | [總統出席國網雲端算力中心啟用](https://www.president.gov.tw/News/39700) | 臺灣啟用搭載「晶創26號」超級電腦的國家級算力中心，並引進全光網路技術。 | 2025-12-12 | [中華民國總統府](https://www.president.gov.tw/News/39700) |
+| <a id="ref-17">17</a> | [£2.1bn lawsuit against Microsoft over cloud licensing heads to court in UK](https://www.datacenterdynamics.com/en/news/21bn-lawsuit-against-microsoft-over-cloud-licensing-heads-to-court-in-uk/) | 微軟因雲端授權條款在英國面臨 28 億美元的集體訴訟，被指控濫用市場主導地位。 | 2025-12-12 | [Data Center Dynamics](https://www.datacenterdynamics.com/en/news/21bn-lawsuit-against-microsoft-over-cloud-licensing-heads-to-court-in-uk/) |
+| <a id="ref-18">18</a> | [J.P. Morgan arranges landmark U.S. Commercial Paper issuance on Solana Public Blockchain](https://www.jpmorgan.com/about-us/corporate-news/2025/jpmorgan-commercial-paper-issuance-solana-blockchain) | 摩根大通首次在 Solana 公鏈上為 Galaxy Digital 完成商業票據發行，開啟 RWA 新篇章。 | 2025-12-11 | [J.P. Morgan](https://www.jpmorgan.com/about-us/corporate-news/2025/jpmorgan-commercial-paper-issuance-solana-blockchain) |
+| <a id="ref-19">19</a> | [FDA Qualifies First AI Drug Development Tool, Will Be Used in 'MASH' Clinical Trials](https://www.fda.gov/drugs/drug-safety-and-availability/fda-qualifies-first-ai-drug-development-tool-will-be-used-mash-clinical-trials) | FDA 認證首個 AI 藥物開發工具 AIM-NASH，用於加速 MASH 臨床試驗。 | 2025-12-08 | [FDA](https://www.fda.gov/drugs/drug-safety-and-availability/fda-qualifies-first-ai-drug-development-tool-will-be-used-mash-clinical-trials) |
+| <a id="ref-20">20</a> | [Rivian announces new AI tech, chip and robotaxi ambitions](https://www.cnbc.com/2025/12/11/rivian-autonomy-ai-day.html) | Rivian 發表自研 AI 晶片與 robotaxi 計畫，採用 lidar 技術路線挑戰 Tesla。 | 2025-12-11 | [CNBC](https://www.cnbc.com/2025/12/11/rivian-autonomy-ai-day.html) |
+| <a id="ref-21">21</a> | [React2Shell (CVE-2025-55182): Critical React Vulnerability](https://www.wiz.io/blog/critical-vulnerability-in-react-cve-2025-55182) | 安全廠商證實 React2Shell 漏洞已被用於竊取雲端憑證與植入挖礦軟體。 | 2025-12-03 | [Wiz Blog](https://www.wiz.io/blog/critical-vulnerability-in-react-cve-2025-55182) |
+
+---
+
+## <a id="報告說明"></a>報告說明
+
+本報告由 Manus AI 自動生成，旨在為程式設計師群體提供近期科技領域的重點資訊摘要與趨勢分析。報告中的觀點與分析，是基於所收集的公開資訊進行的歸納與推論，不構成任何投資或決策建議。由於時效性與資訊來源的限制，報告內容可能無法涵蓋所有相關發展，敬請見諒。所有資訊來源均已在「參考資料」一節中列出，建議讀者點擊連結以獲取更完整的原文的詳細內容。
