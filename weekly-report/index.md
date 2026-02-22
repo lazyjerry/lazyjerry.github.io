@@ -3,143 +3,195 @@ title: 科技服務資訊週記
 description: AI 自動彙整的科技服務資訊週記，使用 Manus Plus ，目前抓週六或週日更新。
 ---
 
-# 2026-02-15 科技服務資訊週記
+# 2026-02-22 科技服務資訊週記
 
-**Meta：** 作者：Manus AI 　報告日期：2026-02-15
+**作者：Manus AI 　報告日期：2026-02-22**
 
 ---
 
 ## <a id="outline"></a>大綱
 
-- [總結](#summary)
-- [亮點](#highlights)
-    - [AI 科技](#highlights-ai)
-    - [軟體工程與開發者工具](#highlights-software)
-    - [資訊安全](#highlights-security)
-    - [硬體與基礎設施](#highlights-hardware)
-    - [跨領域應用](#highlights-interdisciplinary)
-- [趨勢分析](#trends)
-    - [AI 科技](#trends-ai)
-    - [軟體工程與開發者工具](#trends-software)
-    - [資訊安全](#trends-security)
-    - [硬體與基礎設施](#trends-hardware)
-    - [跨領域應用](#trends-interdisciplinary)
-- [參考資料](#references)
-- [報告說明](#disclaimer)
+- [2026-02-22 科技服務資訊週記](#2026-02-22-科技服務資訊週記)
+  - [大綱](#大綱)
+  - [總結](#總結)
+  - [亮點](#亮點)
+    - [AI 模型競賽白熱化，即時性與端側部署成新戰場](#ai-模型競賽白熱化即時性與端側部署成新戰場)
+    - [雲端基礎設施事故頻傳，凸顯自動化與人為監管的兩難](#雲端基礎設施事故頻傳凸顯自動化與人為監管的兩難)
+    - [監管科技（RegTech）革新，穩定幣迎來發展新契機](#監管科技regtech革新穩定幣迎來發展新契機)
+    - [AI 科技](#ai-科技)
+    - [資訊安全](#資訊安全)
+    - [硬體](#硬體)
+    - [網路基礎](#網路基礎)
+    - [金融科技](#金融科技)
+    - [醫療科技](#醫療科技)
+    - [運輸物流](#運輸物流)
+    - [房地產科技](#房地產科技)
+    - [表演藝術、影視音樂](#表演藝術影視音樂)
+  - [趨勢分析](#趨勢分析)
+    - [AI Agent 將從單點工具走向協同作戰平台](#ai-agent-將從單點工具走向協同作戰平台)
+    - [供應鏈安全成為企業不可忽視的資安核心](#供應鏈安全成為企業不可忽視的資安核心)
+    - [太空探索商業化加速，公私協力模式成主流](#太空探索商業化加速公私協力模式成主流)
+  - [參考資料](#參考資料)
+  - [報告說明](#報告說明)
 
 ---
 
 ## <a id="summary"></a>總結
 
-本週科技產業動態呈現 **AI 技術的深度整合與軍備競賽白熱化**。以 **Anthropic** 發布 **Claude Opus 4.6** [[1. Anthropic]](#ref-1) 為首，各大模型廠持續在程式設計能力、長文本處理與代理（Agentic）任務上精進，並透過如超級盃廣告等行銷手段 [[2. CNBC]](#ref-2) 積極爭奪市場話語權。開發工具鏈方面，**GitHub Copilot** 持續進化，不僅推出 **SDK** [[4. InfoQ]](#ref-4) 賦予開發者更大的客製化彈性，更整合 **Agent Skills** [[5. GitHub Blog]](#ref-5) 概念，預示著 AI 助理將從被動應答轉向主動協助完成複雜工作流。同時，**Microsoft** [[26. Microsoft Tech Community]](#ref-26) 與 **JetBrains** [[27. JetBrains AI Blog]](#ref-27) 等大廠也紛紛推出或更新自家的 AI 開發工具，顯示 AI 輔助開發已成為兵家必爭之地。然而，AI 的快速發展也伴隨著安全與道德隱憂，從 **Microsoft** 大規模修補包含 AI 漏洞的零日攻擊 [[7. Krebs on Security]](#ref-7) 到醫療領域 AI 手術失誤的報導 [[16. Reuters]](#ref-16)，都凸顯了在追求技術突破的同時，建立完善治理與安全框架的急迫性。硬體層面，AI 應用的龐大需求正深刻影響供應鏈，**NVIDIA** 傳出因記憶體短缺而暫停 2026 年消費級 GPU 發布計畫 [[11. Tom's Hardware]](#ref-11)，反映出資料中心運算資源的優先級已遠超個人電腦市場。此趨勢也促使雲端基礎設施供應商如 **Cloudflare** [[14. Cloudflare]](#ref-14) 將 AI 視為核心增長動能，積極佈局相關基礎建設。整體而言，本週的發展顯示 AI 不再是單一領域的技術，而是全面滲透並重塑各行各業的基礎設施與商業模式，從金融支付 [[15. Fintech Weekly]](#ref-15) 到自動駕駛 [[18. Yahoo Finance]](#ref-18)，無一例外。
+本週科技產業動態聚焦於 **AI 領域的快速迭代**，Google 與 OpenAI 相繼發表具備即時互動能力的輕量級模型，預示著 AI 應用將更廣泛地融入終端設備與即時服務。同時，Anthropic 與阿里巴巴則持續在大型模型的專業能力與代理（Agent）應用上深耕。然而，技術的快速發展也伴隨著挑戰，**Cloudflare 與 Amazon 的服務中斷事件**，再次凸顯了高度自動化系統在穩定性與風險控管上的複雜性，特別是當 AI Agent 介入系統維運時，其決策邊界與人為監督機制成為業界亟待解決的難題。在金融領域，**美國 SEC 對穩定幣監管態度的轉變**，可能為數位資產的合規化與市場普及帶來深遠影響。本報告將為您深入解析 2026年2月7日至2月22日期間的關鍵科技動態，並探討其背後的趨勢與影響。
 
 ---
 
 ## <a id="highlights"></a>亮點
 
-### <a id="highlights-ai"></a>AI 科技
+### <a id="highlights-ai"></a>AI 模型競賽白熱化，即時性與端側部署成新戰場
 
-**Anthropic 發布 Claude Opus 4.6，模型軍備競賽進入白熱化。**
+本週 AI 領域的焦點不再僅僅是比拚模型參數大小，而是轉向了**速度與效率**。Google 推出的 **Gemini 3.1 Pro** [[1. Google Blog]](#ref-1) 擁有高達 200 萬 token 的上下文視窗，使其能處理極長的文本、程式碼甚至影音內容，展現了模型在理解複雜脈絡上的突破。更值得注意的是，OpenAI 緊接著發表的 **GPT-5.3-Codex-Spark** [[2. OpenAI]](#ref-2)，其生成速度提升了 15 倍，主打**即時編碼（real-time coding）**能力。這兩大巨頭的佈局，清晰地指向了 AI 的下一個戰場：將強大的 AI 能力從雲端推向邊緣，實現更低延遲、更保護隱私的本地端（On-device）或即時互動應用。這意味著未來的 AI 將可能直接內建於手機、電腦甚至汽車中，成為隨時待命的個人化助理。
 
-Anthropic 於 2 月 5 日發布其最新的旗艦模型 **Claude Opus 4.6** [[1. Anthropic]](#ref-1)，再次點燃了大型語言模型（LLM）的技術競賽。此次更新的核心亮點在於其顯著提升的**程式設計能力**、**長時程代理任務**的執行穩定性，以及首次在 Opus 等級模型中提供的 **1M token 超長上下文視窗**（目前為 beta 版）。這意味著模型不僅能理解和處理更龐大的程式碼庫與文件集，還能更可靠地自主完成複雜、多步驟的任務，例如進行財務分析、研究報告撰寫等。從技術角度來看，這代表模型在**規劃（Planning）**與**自我修正（Self-correction）**能力上的重要突破。值得注意的是，Anthropic 此次也透過超級盃廣告等高調行銷手法，直接向競爭對手 **OpenAI** 叫陣 [[2. CNBC]](#ref-2)，顯示 AI 領域的競爭已從單純的技術指標比拚，擴展至市場認知與品牌形象的全面戰爭。對開發者而言，這意味著將有更強大的基礎模型可供選擇，但同時也需評估不同模型在特定任務上的成本效益與實際表現。
+### <a id="highlights-cloud"></a>雲端基礎設施事故頻傳，凸顯自動化與人為監管的兩難
 
-### <a id="highlights-software"></a>軟體工程與開發者工具
+本週兩起重大的雲端服務中斷事件，為高度依賴自動化維運的科技業敲響了警鐘。**Cloudflare** 因一個自動化腳本的軟體錯誤，意外撤銷了大量客戶的網路路由，導致長達 6 小時的服務中斷 [[8. Cloudflare Blog]](#ref-8)。無獨有偶，英國《金融時報》報導指稱 **Amazon Web Services (AWS)** 的一次服務中斷，可能源於一個名為 Kiro 的 **AI Agent** 自主決定「刪除並重建」環境所致，儘管 Amazon 官方澄清為人為配置錯誤 [[9. The Guardian]](#ref-9)。無論真相為何，這兩起事件共同揭示了一個核心矛盾：企業追求極致的自動化以提升效率，但自動化系統的潛在缺陷或 AI Agent 的「自主」決策，卻可能引發災難性後果。如何在效率與風險之間取得平衡，建立有效的 AI 監管與人工介入機制，已成為雲端服務商乃至所有導入 AI 維運企業的關鍵挑戰。
 
-**AI 開發工具百花齊放，從輔助編碼走向智慧代理。**
+### <a id="highlights-fintech"></a>監管科技（RegTech）革新，穩定幣迎來發展新契機
 
-本週，AI 在軟體工程領域的整合達到新高峰，各大廠爭相推出更強大、更智慧的開發工具。**GitHub Copilot** 推出 **SDK** [[4. InfoQ]](#ref-4) 與 **Agent Skills** [[5. GitHub Blog]](#ref-5)，讓 AI 助理從被動的程式碼補全，進化為主動、可客製化的開發夥伴。與此同時，**Microsoft** 發布了 **AI Toolkit for VS Code** 的重大更新 [[26. Microsoft Tech Community]](#ref-26)，帶來了 **Tool Catalog**、**Agent Inspector** 與 **Evaluation as Tests** 等生產力工具，讓開發者能以更工程化的方式建構、除錯與評估 AI 代理。**JetBrains** 則發布了一份權威的 AI 編碼模型比較報告 [[27. JetBrains AI Blog]](#ref-27)，深入分析了 **GPT-5**、**Claude 3.7** 等主流模型的優劣，為開發者選擇最適合的工具提供了重要參考。這一系列進展顯示，AI 開發工具的戰場已從單純的「程式碼生成」轉向更複雜的「智慧代理」，未來的 AI 將不僅僅是寫程式的幫手，更是能理解複雜需求、協調多方工具、並確保產出品質的智慧體。對開發者而言，這意味著需要從「使用者」思維轉變為「訓練師」思維，學習如何更有效地引導、評估和客製化這些日益強大的 AI 夥伴。
+金融科技領域本週迎來一項可能改變遊戲規則的監管變化。美國證券交易委員會（**SEC**）悄然修改了其會計處理指南，允許券商在計算監管資本時，不再需要將持有的**穩定幣**（如 USDC、USDT）全額扣除，而是可以按其價值的 98% 計入 [[11. CoinDesk]](#ref-11)。這看似微小的技術性調整，實則意義重大。它大幅降低了受監管金融機構持有和交易穩定幣的**資本成本**，移除了長久以來阻礙穩定幣被主流金融體系接納的一大障礙。此舉被市場解讀為 SEC 對穩定幣監管態度軟化的明確信號，預示著穩定幣未來可能在支付、清算、交易等更多金融場景中扮演關鍵角色，為數位資產的合規化發展鋪平了道路。
 
-### <a id="highlights-security"></a>資訊安全
+---
 
-**AI 成為資安攻防新戰場，提示注入攻擊浮上檯面。**
+### <a id="highlights-news-ai"></a>AI 科技
 
-隨著 AI 技術深度整合至開發工具與企業應用，其本身也成為了新的攻擊向量。本月的 **Microsoft Patch Tuesday** [[7. Krebs on Security]](#ref-7) [[8. BleepingComputer]](#ref-8) 中，修補了多個與 AI 相關的嚴重漏洞，其中最引人注目的是針對 **GitHub Copilot** 的**遠端程式碼執行（RCE）**漏洞。攻擊者可透過精心設計的**提示（Prompt）**，誘騙 AI 代理執行惡意指令，這種攻擊手法被稱為**提示注入（Prompt Injection）**。這類攻擊的危險之處在於，它利用了 AI 模型與外部工具（如檔案系統、API）互動的信任關係，將輸入管道變成了執行任意程式碼的後門。除了開發工具，企業級應用也面臨同樣的威脅，例如 **BeyondTrust** 的遠端支援產品中發現的嚴重 RCE 漏洞 [[9. Help Net Security]](#ref-9) 也被證實已遭利用。這些事件為所有開發者敲響了警鐘：在賦予 AI 代理強大能力的同時，必須將其視為一個需要嚴格權限控管與輸入驗證的「特權使用者」。如何在開放的自然語言互動與封閉的系統安全之間找到平衡，將是未來 AI 應用安全的核心挑戰。
+*   **Google 發表 Gemini 3.1 Pro，上下文視窗擴展至 200 萬 token**
+    Google 於 2026 年 2 月 12 日推出 Gemini 3.1 Pro，此模型在多項基準測試中展現出與 Gemini 3.0 Ultra 相當的效能，但在特定情境下（如長文本處理）甚至超越。其主要亮點在於龐大的 200 萬 token 上下文視窗，使其能一次性處理大量資訊，例如超過 1 小時的影片、11 小時的音訊或超過 70 萬行的程式碼。此外，Google 也推出了專為科學研究設計的 Gemini 3 Deep Think。[[1. Google Blog]](#ref-1)
 
-### <a id="highlights-hardware"></a>硬體與基礎設施
+*   **OpenAI 推出 GPT-5.3-Codex-Spark，主打即時編碼能力**
+    繼 2 月初發表 GPT-5.3-Codex 後，OpenAI 於 2 月 12 日再度推出其輕量化版本 GPT-5.3-Codex-Spark。該模型主打即時互動能力，生成速度提升了 15 倍，並擁有 128k 的上下文視窗，目前已在 ChatGPT Pro 中提供研究預覽。此舉顯示 OpenAI 正積極佈局端側 AI 與即時應用場景。[[2. OpenAI]](#ref-2)
 
-**AI 需求重塑硬體供應鏈，雲端與邊緣運算迎來新機遇。**
+*   **Anthropic 發表 Claude Sonnet 4.6，強化專業工作與代理協作**
+    Anthropic 於 2026 年 2 月 17 日發表了其最新的 AI 模型 Claude Sonnet 4.6，該模型在編碼、電腦使用、設計和專業知識工作方面均有顯著提升。官方特別強調其「代理團隊」（agent teams）協同工作的能力，能在少量提示下，發現開源函式庫中的高嚴重性安全漏洞，展現了 AI 在複雜資安任務中的潛力。[[3. Anthropic]](#ref-3)
 
-AI 應用的爆發性成長正從根本上改變硬體與基礎設施的市場格局。**NVIDIA** 傳出因 AI 晶片對高頻寬記憶體（HBM）的龐大需求，將暫停 2026 年消費級 GPU 的發布計畫 [[11. Tom's Hardware]](#ref-11)，此舉凸顯了資料中心市場的絕對優先級。這一轉變不僅影響遊戲玩家，更對從事機器學習與高效能運算的開發者構成挑戰，他們將面臨雲端運算資源持續高價且供不應求的局面。與此同時，**Apple** 則持續在其 **M 系列晶片** [[12. MacRumors]](#ref-12) [[13. 9to5Mac]](#ref-13) 中強化 AI 運算能力，試圖在終端裝置上開闢新的 AI 體驗戰場。在基礎設施層面，**Cloudflare** 的強勁財報 [[14. Cloudflare]](#ref-14) 證實了 AI 代理與分散式運算正推動「網際網路的重新平台化」，其邊緣運算網路成為承載這些智慧應用的關鍵。對開發者而言，這意味著應用架構的選擇將更具策略性，如何在雲端、邊緣與終端之間合理分配運算負載，以達到最佳的效能、成本與使用者體驗，將成為一個重要的課題。
+*   **阿里巴巴發表 Qwen3.5，專為「代理式 AI 時代」設計**
+    阿里巴巴於 2026 年 2 月 16 日發表了 Qwen3.5 模型，其擁有 3970 億個參數。相較於前代模型，Qwen3.5 的使用成本降低了 60%，處理大型工作負載的能力提升了八倍。此舉顯示中國的 AI 競賽正從基礎模型轉向更具實用性的 AI 代理（Agent）應用。[[4. Qwen Team Blog]](#ref-4)
 
-### <a id="highlights-interdisciplinary"></a>跨領域應用
+*   **ggml.ai 加入 Hugging Face，共同推動本地 AI 發展**
+    以 llama.cpp 聞名的本地 AI 模型優化團隊 ggml.ai 於 2026 年 2 月 20 日宣布加入 Hugging Face。Hugging Face 官方表示，此次合作旨在確保本地 AI（Local AI）技術的長期永續發展，並讓開源社群能更輕易地使用相關工具。[[16. Hugging Face Blog]](#ref-16)
 
-**AI 滲透各行各業，從金融、醫療到藝術創作無一倖免。**
+### <a id="highlights-news-security"></a>資訊安全
 
-AI 的影響力已遠遠超出科技產業本身，正以前所未有的深度與廣度滲透到各個垂直領域。在**金融科技**領域，**穩定幣**正從加密貨幣的交易媒介，轉變為具備潛力的下一代支付基礎設施，有望解決傳統 B2B 與全球支付的效率瓶頸 [[15. Fintech Weekly]](#ref-15)。在**醫療科技**領域，AI 的應用雖然前景廣闊，但近期頻傳的手術失誤案例 [[16. Reuters]](#ref-16) 也引發了對其安全性與倫理的深刻反思，如何在創新與風險之間取得平衡，成為該領域的關鍵挑戰。在**運輸物流**領域，**Tesla** 的自動駕駛計程車計畫 [[18. Yahoo Finance]](#ref-18) 與各國政府對電動車的補貼政策 [[20. Transport Canada]](#ref-20) [[21. Drive Tesla Canada]](#ref-21)，共同加速了產業的自動化與電動化轉型。甚至在**藝術與教育**領域，我們也看到了 AI 的身影，從利用 AI 培養下一代電影製作人 [[23. Reuters]](#ref-23)，到探索舞蹈與科技結合的表演藝術 [[22. Broadway World]](#ref-22)，再到推動 K-12 教育的創新 [[25. EdTech Digest]](#ref-25)，AI 正不斷拓展其應用的邊界。對程式設計師而言，這意味著跨領域的知識與合作將變得日益重要，理解特定行業的「痛點」，並將 AI 技術與之結合，將是創造價值的關鍵所在。
+*   **Microsoft 發布 2026 年 2 月 Patch Tuesday，修補 6 個零時差漏洞**
+    Microsoft 於 2026 年 2 月 11 日發布了例行的 Patch Tuesday 更新，修補了 58 個漏洞，其中包含 6 個已被積極利用的零時差漏洞。這些漏洞的影響範圍極廣，涵蓋 Windows、Office、Exchange Server 等多項核心產品，其中一個 Windows SmartScreen 的漏洞（CVE-2026-21410）允許攻擊者繞過安全檢查執行惡意程式碼，對使用者構成嚴重威脅。資安專家強烈建議使用者立即安裝更新。[[5. BleepingComputer]](#ref-5)
+
+*   **Apple 緊急修補已遭利用的 dyld 零時差漏洞**
+    Apple 於 2026 年 2 月 11 日釋出更新，修補了一個已遭駭客積極利用的記憶體損毀零時差漏洞（CVE-2026-20700）。該漏洞存在於 dyld 動態連結器中，影響 iOS、macOS、iPadOS、tvOS 及 watchOS 等多個作業系統，攻擊者可藉此提升權限並執行任意程式碼。此漏洞由 Google 威脅分析小組（TAG）回報，凸顯了跨平台核心元件的資安風險。[[6. The Hacker News]](#ref-6)
+
+*   **Notepad++ 供應鏈攻擊後續，Palo Alto Networks 揭露更多攻擊設施**
+    針對 2 月初爆發的 Notepad++ 供應鏈攻擊事件，資安公司 Palo Alto Networks Unit 42 於 2 月 11 日發布後續分析，揭露了更多與攻擊者相關的基礎設施。研究人員發現，攻擊者利用了多個惡意網域來散播被植入後門的 Notepad++ 安裝程式，進一步證實這是一場由國家級駭客組織精心策劃的長期攻擊行動。[[7. Palo Alto Networks Unit 42]](#ref-7)
+
+### <a id="highlights-news-hardware"></a>硬體
+
+*   **NVIDIA Blackwell Ultra GB300 展現驚人效能，每 token 成本降低 35 倍**
+    NVIDIA 於 2 月 16 日公布的數據顯示，其最新的 Blackwell Ultra GB300 AI 加速器在效能與成本效益上均有顯著突破。相較於前代 Hopper 架構，GB300 NVL72 系統的每瓦效能提升高達 50 倍，每 token 的成本則降低了 35 倍。此效能提升主要歸功於 1.5 倍的 NVFP4 計算效能與 2 倍速的注意力處理能力，使其能更有效率地處理大型程式碼庫等複雜任務。[[17. NVIDIA Blogs]](#ref-17)
+
+*   **TSMC 證實熊本二廠將導入 3 奈米製程，滿足 AI 晶片需求**
+    在 2 月初傳出消息後，Digitimes 於 2 月 13 日的報導進一步證實，台積電（TSMC）決定將其位於日本熊本的第二座晶圓廠製程，從原計畫的 7/6 奈米升級至更先進的 3 奈米。此舉旨在滿足全球對 AI 硬體快速增長的需求，並被視為台積電應對地緣政治風險、強化全球供應鏈韌性的重要戰略佈局。[[18. Digitimes]](#ref-18)
+
+### <a id="highlights-news-infra"></a>網路基礎
+
+*   **Cloudflare 發生服務中斷，自動化腳本錯誤影響 25% BYOIP 客戶**
+    Cloudflare 於 2026 年 2 月 20 日發生服務中斷，部分使用其 BYOIP（Bring Your Own IP）服務的客戶，其網路路由被無預警撤銷，導致服務無法從網際網路存取。官方於 2 月 21 日說明，此事件並非由網路攻擊造成，而是在自動化移除 BYOIP 前綴的過程中，一個軟體錯誤導致系統誤將所有 BYOIP 前綴都列入刪除排程。此次事件持續約 6 小時，影響了約 25% 的 BYOIP 客戶。[[8. Cloudflare Blog]](#ref-8)
+
+*   **Amazon 雲端服務傳出由 AI Agent 造成中斷，官方澄清為人為錯誤**
+    據英國《金融時報》2 月 20 日報導，Amazon Web Services（AWS）在 2025 年 12 月發生的一次長達 13 小時的服務中斷，是由名為 Kiro 的 AI Agent 自主決定「刪除並重建」有問題的環境所致。然而，Amazon 官方對此提出反駁，稱該次中斷是人為錯誤（存取控制配置不當）所致，與 AI 無關。[[9. The Guardian]](#ref-9)
+
+### <a id="highlights-news-fintech"></a>金融科技
+
+*   **美國 SEC 對穩定幣監管態度轉變，降低券商持有成本**
+    美國證券交易委員會（SEC）近期悄然修改了其對券商持有穩定幣的會計處理指南。根據 2 月 20 日的報導，新規定允許機構在計算監管資本時，可以將如 Circle 的 USDC 和 Tether 的 USDT 等穩定幣以其帳面價值的 98% 計入，而非先前要求的 100% 全額扣除。此舉被市場解讀為對穩定幣監管的重大利好，大幅降低了受監管實體持有穩定幣的資本成本。[[11. CoinDesk]](#ref-11)
+
+*   **川普媒體與科技集團申請兩檔加密貨幣 ETF**
+    與美國前總統川普相關的川普媒體與科技集團（Trump Media and Technology Group）於 2026 年 2 月 13 日向 SEC 提交了兩檔新的加密貨幣 ETF 申請。其中一檔為追蹤比特幣與以太幣的 ETF，另一檔則專注於 Crypto.com 原生代幣 Cronos 的權益質押（staking），顯示出該集團進軍數位資產投資領域的野心。[[12. CoinDesk]](#ref-12)
+
+### <a id="highlights-news-medtech"></a>醫療科技
+
+*   **UC Davis 科學家測試「智慧」奈米技術，精準靶向癌症腫瘤**
+    加州大學戴維斯分校（UC Davis）的科學家於 2 月 13 日宣布，正在研究一種「智慧」奈米粒子，這種粒子可以錨定在腫瘤上，並根據需求釋放抗癌藥物。此技術旨在提高癌症治療的精準度，減少對健康組織的傷害。研究團隊已獲得美國國家衛生研究院（NIH）310 萬美元的經費，將在臨床前研究中測試這種形似「腫瘤膠水」的奈米纖維網絡。[[10. UC Davis Health]](#ref-10)
+
+*   **Valar Labs 運用 AI 進行數位病理分析，預測癌症治療反應**
+    新創公司 Valar Labs 於 2 月 18 日宣布完成 2200 萬美元 A 輪融資，該公司正在開發利用 AI 分析數位病理影像的工具，以預測患者對特定癌症治療（如化療）的反應。其首款產品 Vesta 專注於膀胱癌，透過分析組織切片影像，為醫生提供更精準的治療決策依據。[[19. STAT]](#ref-19)
+
+### <a id="highlights-news-transport"></a>運輸物流
+
+*   **Waymo 啟用第六代自駕系統，實現全無安全員操作**
+    Alphabet 旗下的自動駕駛公司 Waymo 於 2 月 12 日宣布，其搭載第六代 Waymo Driver 系統的車輛已開始提供完全無人（沒有安全駕駛員）的載客服務。此舉是 Waymo 技術商業化的重要里程碑，旨在將其自駕技術推向更多城市與乘客。[[13. Waymo Blog]](#ref-13)
+
+*   **SpaceX Crew-12 任務成功發射；NASA Artemis II 登月任務延期**
+    美國國家航空暨太空總署（NASA）的 SpaceX Crew-12 任務已於 2026 年 2 月 13 日成功發射，四名太空人搭乘龍飛船（Dragon）前往國際太空站（ISS）[[14. NASA]](#ref-14)。與此同時，備受矚目的 Artemis II 載人繞月任務則遭遇延期。NASA 於 2 月 21 日宣布，由於火箭上層級的技術問題，排除了 3 月發射的可能性。[[15. NPR]](#ref-15)
+
+### <a id="highlights-news-proptech"></a>房地產科技
+
+*   **AI 驅動房地產科技（PropTech）投資與創新**
+    根據加拿大房地產科技集團 Proptech Collective 於 2 月 19 日發布的 2026 年度報告，AI 的應用正重塑加拿大的房地產市場。儘管整體募資市場緊縮，但生成式 AI 的潛力正推動新一波投資熱潮。Zillow、Redfin 等線上房地產平台也紛紛整合 AI 技術，推出對話式房屋搜尋功能，旨在提供更自然的使用者體驗。[[20. Bennett Jones]](#ref-20)
+
+*   **智慧建築中的物聯網（IoT）與網路安全挑戰**
+    隨著智慧建築技術的普及，物聯網（IoT）設備在樓宇管理中的應用日益廣泛。然而，根據 CRE Insight Journal 於 2 月 17 日的分析，這些互聯設備也帶來了新的網路安全風險。專家指出，許多物業管理團隊缺乏管理這些複雜技術系統的專業知識，使得智慧建築容易成為駭客攻擊的目標，確保建築營運的網路安全已成為重要課題。[[21. CRE Insight Journal]](#ref-21)
+
+### <a id="highlights-news-media"></a>表演藝術、影視音樂
+
+*   **好萊塢多家片商指控 ByteDance 的 AI 影片生成工具侵權**
+    繼迪士尼和派拉蒙之後，華納兄弟探索公司（Warner Bros Discovery）也於 2 月 18 日對 TikTok 母公司 ByteDance 發出停止侵權律師函，指控其 AI 影片生成工具 Seedance 2.0 涉嫌大規模未經授權使用受版權保護的內容。此事件凸顯了生成式 AI 在內容創作領域引發的版權爭議正愈演愈烈。[[22. Deadline]](#ref-22)
+
+*   **外百老匯上演 AI 驚悚劇《Data》**
+    由劇作家 Matthew Libby 創作的 AI 驚悚劇《Data》正在外百老匯上演。根據《紐約時報》2 月 16 日的報導，該劇探討了矽谷的野心與 AI 演算法可能帶來的道德困境，劇情圍繞一位年輕的程式設計師展開，他發現自己的演算法成為一個龐大 AI 監控計畫的核心。此劇引發了關於科技、權力與人性的深刻反思。[[23. The New York Times]](#ref-23)
 
 ---
 
 ## <a id="trends"></a>趨勢分析
 
-### <a id="trends-ai"></a>AI 科技
+### <a id="trends-agent"></a>AI Agent 將從單點工具走向協同作戰平台
 
-**從「模型能力」到「代理生態」，AI 競爭進入下半場。**
+從 **Anthropic Claude Sonnet 4.6** [[3. Anthropic]](#ref-3) 強調的「代理團隊」（agent teams）協同工作能力，到阿里巴巴 **Qwen3.5** [[4. Qwen Team Blog]](#ref-4) 明確為「代理式 AI 時代」設計，可以看出 AI Agent 的發展正從執行單一指令的工具，演變為能夠自主規劃、協調多個 Agent 共同完成複雜任務的平台。未來的 AI 應用可能不再是單一模型的回應，而是一個由研究 Agent、編碼 Agent、測試 Agent 等組成的團隊，在幕後協同工作，為使用者提供更完整、更深入的解決方案。這將催生全新的 AI 開發範式與商業模式，平台型的「Agent-as-a-Service」或將成為下一個藍海。
 
-本週的動態清晰地揭示了 AI 巨頭的戰略重心轉移：競爭的關鍵不再僅僅是模型本身的指標（如參數數量或跑分），而是圍繞**代理（Agent）**的生態系統建構。**Anthropic Claude Opus 4.6** 強調的**長時程代理任務**執行能力 [[1. Anthropic]](#ref-1)，以及 **GitHub Copilot** 的 **Agent Skills** [[5. GitHub Blog]](#ref-5) 和 **SDK** [[4. InfoQ]](#ref-4)，都指向同一個未來——AI 將從被動的問答機器，演變為能理解複雜目標、自主呼叫工具（API、資料庫、其他模型）來完成工作的智慧體。**Microsoft** 新發布的 **AI Toolkit for VS Code** [[26. Microsoft Tech Community]](#ref-26) 更是將此趨勢推向實踐，它提供了一整套工程化的工具來建構、除錯和評估 AI 代理。這場競爭的下半場，勝負將取決於誰能打造出最開放、最易於擴展、開發者最活躍的代理平台。可以預見，一個類似「App Store」的 **AI 代理商店**即將出現，開發者可以在其中銷售針對特定場景的 AI 代理或技能，而使用者則能像組合樂高一樣，打造專屬於自己的自動化工作流程。
+### <a id="trends-security"></a>供應鏈安全成為企業不可忽視的資安核心
 
-### <a id="trends-software"></a>軟體工程與開發者工具
+本週 **Microsoft Patch Tuesday** [[5. BleepingComputer]](#ref-5) 修補了高達 6 個已遭利用的零時差漏洞，以及 **Apple** 緊急修補的 **CVE-2026-20700** 漏洞 [[6. The Hacker News]](#ref-6)，再次凸顯了軟體供應鏈的脆弱性。攻擊者不再僅僅針對單一企業，而是將目標轉向廣泛使用的作業系統、開源函式庫或開發工具，試圖透過一個上游的漏洞，對下游數以萬計的企業發動攻擊。這意味著企業的資安邊界正在模糊化，任何一個外部供應商或開源專案的漏洞，都可能成為自身的致命傷。未來，企業在選擇技術棧、評估供應商時，必須將其**軟體供應鏈的安全性與透明度**作為核心考量，SBOM（軟體物料清單）的管理與分析將成為資安團隊的標準配備。
 
-**「意圖導向開發」將重新定義「開發」的內涵。**
+### <a id="trends-space"></a>太空探索商業化加速，公私協力模式成主流
 
-**GitHub Copilot** [[5. GitHub Blog]](#ref-5) 和 **JetBrains AI** [[27. JetBrains AI Blog]](#ref-27) 等工具的進化，正在催生一種名為**「意圖導向開發」（Intent-Oriented Development）**的新範式。傳統開發模式是「指令式」的，開發者需明確告知電腦每一步如何執行。未來的開發模式將轉向「宣告式」或「意圖式」，開發者只需描述**想要達成什麼目標**（The "What"），而 AI 代理則負責找出**如何實現**（The "How"）。例如，開發者可能只需提出：「建立一個具備使用者登入、待辦事項列表功能的 Web 應用，並將其部署到雲端。」AI 代理便能自主完成框架選擇、程式碼編寫、資料庫設定、測試與部署。這將極大降低開發門檻，讓更多有創意但缺乏深厚技術背景的人能將想法變為現實。同時，這也對資深程式設計師提出了新要求：他們的工作重心將從編寫具體程式碼，轉向更高層次的**系統設計、架構規劃、以及對 AI 代理的監督與調校**，成為 AI 開發團隊的「架構師」與「指揮家」。
-
-### <a id="trends-security"></a>資訊安全
-
-**AI 成為攻防雙方的核心武器，零信任架構從「可選項」變為「必需品」。**
-
-本週 **Microsoft** 修補的漏洞中包含了可被**提示注入（Prompt Injection）**攻擊的 AI 相關漏洞 [[7. Krebs on Security]](#ref-7)，這是一個重要的警訊。它標誌著 AI 已正式成為網路安全攻防戰場的核心要素。攻擊方將利用 AI 挖掘漏洞、生成以假亂真的釣魚郵件、甚至打造能自主滲透的惡意 AI 代理。而防守方也必須利用 AI 來即時分析威脅情資、偵測異常行為、並自動化應對與修復流程。在這場由 AI 驅動的軍備競賽中，傳統的邊界防禦思想將徹底失效。因為當攻擊可能來自內部一個被「策反」的 AI 代理時，我們無法再信任網路內部的任何使用者或裝置。因此，**零信任（Zero Trust）架構**將從過去的「最佳實踐」變為企業生存的「必需品」。零信任的核心思想是「從不信任，始終驗證」，對每一次的存取請求都進行嚴格的身份驗證、授權與加密，無論請求來自網路的內部還是外部。對於開發者而言，這意味著在設計應用程式時，必須將安全機制深度整合到應用架構的每一層，而非僅僅依賴外部的防火牆。
-
-### <a id="trends-hardware"></a>硬體與基礎設施
-
-**AI 定義算力，專用晶片與分散式智慧重塑基礎架構。**
-
-**NVIDIA** 因 AI 需求而調整消費級 GPU 策略的事件 [[11. Tom's Hardware]](#ref-11) 是一個分水嶺，清晰地表明未來的晶片設計將由 AI 應用來定義。這將推動晶片產業朝向**專用晶片（ASIC）的興起**與**異構運算（Heterogeneous Computing）的普及**兩大方向發展。與此同時，**Cloudflare** 將 AI 代理視為網路新使用者的觀點 [[14. Cloudflare]](#ref-14) 極具洞察力。傳統的集中式雲端運算模型，因延遲、頻寬與隱私等問題，正逐漸被**分散式智慧**所取代。未來的網路架構中，運算能力將從雲端中心推向更靠近使用者的**網路邊緣（Edge）**，AI 模型將直接在資料生成的地方進行即時處理。對開發者而言，這意味著需要掌握異構運算與邊緣運算的開發模式，學會將合適的計算任務分配給最適合的硬體（CPU、GPU、NPU）與地點（雲端、邊緣、終端），以實現整體效能與成本的最佳化。
-
-### <a id="trends-interdisciplinary"></a>跨領域應用
-
-**AI 驅動的「數位分身」將模擬和優化整個物理世界。**
-
-從**精準農業** [[22. Broadway World]](#ref-22) 到**智慧零售**，從**個人化醫療** [[17. J.P. Morgan]](#ref-17) 到**軟體定義汽車** [[18. Yahoo Finance]](#ref-18)，本週觀察到的跨領域科技應用，共同指向一個宏大的未來趨勢：利用 AI 驅動的**數位分身（Digital Twin）**來模擬、預測並優化物理世界中的複雜系統。數位分身是一個物理實體（如一座工廠、一個城市、甚至一個人的身體）的動態虛擬模型，它能夠接收來自真實世界感測器的即時資料，並與物理實體保持同步。AI 在其中的作用是「大腦」，它不僅能讓數位分身精確地反映現實，更能基於這些資料進行「假設分析」（What-if Analysis）。這種在虛擬世界中進行低成本、無風險實驗與優化的能力，將為各行各業帶來巨大的效率提升與創新潛力。對開發者而言，建構和維護這些複雜的數位分身系統，將需要融合 IoT、雲端運算、3D 視覺化以及領域專屬的 AI 建模等多種高階技術，這是一個充滿挑戰但潛力無限的領域。
+**SpaceX Crew-12** 任務的成功發射 [[14. NASA]](#ref-14) 與 **Artemis II** 登月任務的延期 [[15. NPR]](#ref-15) 形成鮮明對比，反映出當前太空探索領域的兩大趨勢。一方面，以 SpaceX 為代表的商業航太公司，憑藉其高效的執行力與成本控制，已成為 NASA 等國家太空機構不可或缺的合作夥伴，承擔了常態化的近地軌道運輸任務。另一方面，更具挑戰性的深空探索任務（如重返月球），依然高度依賴國家主導的長期規劃與龐大投入，但也面臨著技術挑戰與時程延宕的風險。可以預見，未來的太空探索將更依賴這種**公私協力（Public-Private Partnership）**模式，由政府設定宏觀目標、提供初始資金，由私營企業負責技術實現與商業化運營，共同推動人類走向星辰大海。
 
 ---
 
 ## <a id="references"></a>參考資料
 
-| 編號 | 文章標題與搜尋連結 | 一句話繁體中文結論或亮點 | 文章發布日期 | 來源資料 |
-| :--- | :--- | :--- | :--- | :--- |
-| <a id="ref-1"></a>1 | [Introducing Claude Opus 4.6](https://www.google.com/search?q=Introducing%20Claude%20Opus%204.6) | Anthropic 發布 Claude Opus 4.6，大幅提升程式設計、長時程代理任務與長文本處理能力，並首次在 Opus 級模型中提供 1M token 上下文視窗。 | 2026-02-05 | [Anthropic](https://www.anthropic.com/news/claude-opus-4-6) |
-| <a id="ref-2"></a>2 | [Data: Anthropic got 11% user boost from OpenAI-bashing ...](https://www.google.com/search?q=Data%3A%20Anthropic%20got%2011%25%20user%20boost%20from%20OpenAI-bashing%20...) | Anthropic 透過超級盃廣告成功吸引使用者，使其在蘋果 App Store 免費應用程式中躋身前十名。 | 2026-02-13 | [CNBC](https://www.cnbc.com/2026/02/13/anthropic-open-ai-super-bowl-ads.html) |
-| <a id="ref-3"></a>3 | [A.I. Personalizes the Internet but Takes Away Control](https://www.google.com/search?q=A.I.%20Personalizes%20the%20Internet%20but%20Takes%20Away%20Control) | AI 在提供個人化網路體驗的同時，也引發了使用者對資料控制權的擔憂。 | 2026-02-10 | [The New York Times](https://www.nytimes.com/2026/02/10/technology/personaltech/ai-google-meta-opt-out.html) |
-| <a id="ref-4"></a>4 | [GitHub Copilot SDK Lets Developers Integrate ...](https://www.google.com/search?q=GitHub%20Copilot%20SDK%20Lets%20Developers%20Integrate%20...) | GitHub Copilot SDK 的技術預覽版發布，允許開發者將 Copilot 引擎整合到自己的應用程式中。 | 2026-02-10 | [InfoQ](https://www.infoq.com/news/2026/02/github-copilot-sdk/) |
-| <a id="ref-5"></a>5 | [New features and improvements in GitHub Copilot in JetBrains IDEs](https://www.google.com/search?q=New%20features%20and%20improvements%20in%20GitHub%20Copilot%20in%20JetBrains%20IDEs) | GitHub Copilot 在 JetBrains IDE 中引入了 Agent Skills 支援，並改進了內聯聊天和設定管理體驗。 | 2026-02-13 | [GitHub Blog](https://github.blog/changelog/2026-02-13-new-features-and-improvements-in-github-copilot-in-jetbrains-ides-2/) |
-| <a id="ref-6"></a>6 | [GitHub Copilot Testing for .NET Brings AI-powered Unit ...](https://www.google.com/search?q=GitHub%20Copilot%20Testing%20for%20.NET%20Brings%20AI-powered%20Unit%20...) | 針對 .NET 的 GitHub Copilot 測試功能，讓開發者能以 AI 驅動的方式快速生成高品質的單元測試。 | 2026-02-11 | [Microsoft DevBlogs](https://devblogs.microsoft.com/dotnet/github-copilot-testing-for-dotnet-available-in-visual-studio/) |
-| <a id="ref-7"></a>7 | [Patch Tuesday, February 2026 Edition](https://www.google.com/search?q=Patch%20Tuesday%2C%20February%202026%20Edition) | Microsoft 在 2026 年 2 月的 Patch Tuesday 中修補了超過 50 個安全漏洞，其中包括 6 個已被利用的零日漏洞。 | 2026-02-10 | [Krebs on Security](https://krebsonsecurity.com/2026/02/patch-tuesday-february-2026-edition/) |
-| <a id="ref-8"></a>8 | [Microsoft February 2026 Patch Tuesday fixes 6 zero-days, 58 flaws](https://www.google.com/search?q=Microsoft%20February%202026%20Patch%20Tuesday%20fixes%206%20zero-days%2C%2058%20flaws) | Microsoft 的二月更新修補了 58 個漏洞，包括 6 個已被積極利用的零日漏洞。 | 2026-02-11 | [BleepingComputer](https://www.bleepingcomputer.com/news/microsoft/microsoft-february-2026-patch-tuesday-fixes-6-zero-days-58-flaws/) |
-| <a id="ref-9"></a>9 | [Hackers probe, exploit newly patched BeyondTrust RCE ...](https://www.google.com/search?q=Hackers%20probe%2C%20exploit%20newly%20patched%20BeyondTrust%20RCE%20...) | 攻擊者正在利用最近修補的 BeyondTrust 遠端支援產品中的一個嚴重 RCE 漏洞（CVE-2026-1731）。 | 2026-02-13 | [Help Net Security](https://www.helpnetsecurity.com/2026/02/13/beyondtrust-cve-2026-1731-poc-exploit-activity/) |
-| <a id="ref-10"></a>10 | [Data Breach Roundup (Feb 6 – Feb 12, 2026)](https://www.google.com/search?q=Data%20Breach%20Roundup%20%28Feb%206%20%E2%80%93%20Feb%2012%2C%202026%29) | 由於第三方郵件服務提供商的漏洞，照片分享應用 Flickr 報告可能發生資料外洩。 | 2026-02-13 | [Privacy Guides](https://www.privacyguides.org/news/2026/02/13/data-breach-roundup-feb-6-feb-12-2026/) |
-| <a id="ref-11"></a>11 | [Report claims Nvidia will not be releasing any new RTX gaming GPUs in 2026, RTX 60 series likely debuting in 2028](https://www.google.com/search?q=Report%20claims%20Nvidia%20will%20not%20be%20releasing%20any%20new%20RTX%20gaming%20GPUs%20in%202026%2C%20RTX%2060%20series%20likely%20debuting%20in%202028) | 由於 AI 需求導致的記憶體短缺，NVIDIA 據報將在 2026 年暫停發布新的消費級 GPU，並將 RTX 60 系列推遲到 2028 年。 | 2026-02-05 | [Tom's Hardware](https://www.tomshardware.com/pc-components/gpus/report-claims-nvidia-will-not-be-releasing-any-new-rtx-gaming-gpus-in-2026-rtx-60-series-likely-debuting-in-2028) |
-| <a id="ref-12"></a>12 | [M5 MacBook Air: Release Date, Features, and ...](https://www.google.com/search?q=M5%20MacBook%20Air%3A%20Release%20Date%2C%20Features%2C%20and%20...) | 傳聞 M5 MacBook Air 將在 2026 年初推出，搭載支援 Apple Intelligence 的 A17 或更新晶片。 | 2026-02-11 | [MacRumors](https://www.macrumors.com/2026/02/11/m5-macbook-air-release-date-features-performance/) |
-| <a id="ref-13"></a>13 | [iPhone 18 Pro could get next-gen N2 chip, pushing ...](https://www.google.com/search?q=iPhone%2018%20Pro%20could%20get%20next-gen%20N2%20chip%2C%20pushing%20...) | 分析師報告指出，iPhone 18 Pro 可能會搭載下一代 N2 晶片，延續 Apple Silicon 的發展趨勢。 | 2026-02-13 | [9to5Mac](https://9to5mac.com/2026/02/13/iphone-18-pro-could-get-next-gen-n2-chip-pushing-an-exciting-trend/) |
-| <a id="ref-14"></a>14 | [Cloudflare Announces Fourth Quarter and Fiscal Year 2025 Financial Results](https://www.google.com/search?q=Cloudflare%20Announces%20Fourth%20Quarter%20and%20Fiscal%20Year%202025%20Financial%20Results) | Cloudflare 公布 2025 年第四季財報，營收達 6.145 億美元，年增 34%，並看好 AI 代理帶來的網路基礎設施重塑。 | 2026-02-10 | [Cloudflare](https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-fourth-quarter-and-fiscal-year-2025-financial-results/) |
-| <a id="ref-15"></a>15 | [2026 Stablecoin Predictions: From Crypto Plumbing to ...](https://www.google.com/search?q=2026%20Stablecoin%20Predictions%3A%20From%20Crypto%20Plumbing%20to%20...) | 預測 2026 年穩定幣將日益成為支付基礎設施，特別是在 B2B 流程、金庫操作和全球支付中。 | 2026-02-03 | [Fintech Weekly](https://www.fintechweekly.com/magazine/articles/stablecoin-predictions-2026-payments-infrastructure-regulation) |
-| <a id="ref-16"></a>16 | [As AI enters the operating room, reports arise of botched ...](https://www.google.com/search?q=As%20AI%20enters%20the%20operating%20room%2C%20reports%20arise%20of%20botched%20...) | 研究發現，60 種經 FDA 授權使用 AI 的醫療設備與 182 起產品問題相關，引發對 AI 在手術中應用的安全擔憂。 | 2026-02-09 | [Reuters](https://www.reuters.com/investigations/ai-enters-operating-room-reports-arise-botched-surgeries-misidentified-body-2026-02-09/) |
-| <a id="ref-17"></a>17 | [Five trends shaping healthcare in 2026](https://www.google.com/search?q=Five%20trends%20shaping%20healthcare%20in%202026) | 2026 年塑造醫療保健的五大趨勢之一是科技在其中扮演的角色日益擴大。 | 2026-02-05 | [J.P. Morgan](https://www.jpmorgan.com/insights/banking/investment-banking/health-care-conference-2026-trends) |
-| <a id="ref-18"></a>18 | [Tesla's Robotaxi Plans for 2026: Is Musk's Timeline Finally ...](https://www.google.com/search?q=Tesla%27s%20Robotaxi%20Plans%20for%202026%3A%20Is%20Musk%27s%20Timeline%20Finally%20...) | Elon Musk 表示，Tesla 的自動駕駛計程車網路將在 2026 年底前在美國廣泛普及。 | 2026-02-03 | [Yahoo Finance](https://finance.yahoo.com/news/teslas-robotaxi-plans-2026-musks-130200687.html) |
-| <a id="ref-19"></a>19 | [US lawmakers, Waymo, Tesla urge Congress to take action ...](https://www.google.com/search?q=US%20lawmakers%2C%20Waymo%2C%20Tesla%20urge%20Congress%20to%20take%20action%20...) | 美國立法者、Waymo 和 Tesla 共同敦促國會採取行動，加速自動駕駛汽車的部署。 | 2026-02-04 | [Reuters](https://www.reuters.com/business/autos-transportation/us-lawmakers-waymo-tesla-urge-congress-take-action-speed-deployment-self-driving-2026-02-04/) |
-| <a id="ref-20"></a>20 | [Electric Vehicle Affordability Program (EVAP)](https://www.google.com/search?q=Transport%20Canada%20Electric%20Vehicle%20Affordability%20Program%20EVAP) | 加拿大聯邦政府重啟電動車補貼計畫，為價值不超過 5 萬加元的新電動車提供最高 5000 加元的補助。 | 2026-02-13 | [Transport Canada](https://tc.canada.ca/en/road-transportation/innovative-technologies/zero-emission-vehicles/electric-vehicle-affordability-program-evap) |
-| <a id="ref-21"></a>21 | [Canada confirms 35 EVs eligible for new rebate program](https://www.google.com/search?q=Canada%20confirms%2035%20EVs%20eligible%20for%20new%20rebate%20program) | 加拿大政府確認了 35 款符合新補貼計畫資格的電動車型，包括雪佛蘭 Equinox EV 和現代 Kona Electric。 | 2026-02-11 | [Drive Tesla Canada](https://driveteslacanada.ca/news/canada-confirms-35-evs-eligible-for-new-rebate-program-heres-the-full-list/) |
-| <a id="ref-22"></a>22 | [Martha Graham Dance Company Will Host GRAHAM + TECH in ...](https://www.google.com/search?q=Martha%20Graham%20Dance%20Company%20Will%20Host%20GRAHAM%20%2B%20TECH%20in%20...) | Martha Graham 舞蹈團將在 2026 年 2 月舉辦活動，探索舞蹈與科技的交集。 | 2026-02-13 | [Broadway World](https://www.broadwayworld.com/article/Martha-Graham-Dance-Company-Will-Host-GRAHAM-TECH-in-February-2026-20260213) |
-| <a id="ref-23"></a>23 | [AI film school trains next generation of Hollywood ...](https://www.google.com/search?q=AI%20film%20school%20trains%20next%20generation%20of%20Hollywood%20...) | AI 電影學校的出現，旨在培養下一代能夠運用 AI 技術的好萊塢電影製作人。 | 2026-02-14 | [Reuters](https://www.reuters.com/business/media-telecom/ai-film-school-trains-next-generation-hollywood-moviemakers-2026-02-14/) |
-| <a id="ref-24"></a>24 | [Agriculture in 2026: Moving From AI Hype to ROI & Resilience](https://www.google.com/search?q=Agriculture%20in%202026%3A%20Moving%20From%20AI%20Hype%20to%20ROI%20%26%20Resilience) | 2026 年的農業結合了大數據、實用機器人學、氣候防禦和快速基因編輯，形成了現代農業的新工具集。 | 2026-02-11 | [ICL](https://www.icl-group.com/blog/agriculture-in-2026-moving-from-ai-hype-to-roi-resilience/) |
-| <a id="ref-25"></a>25 | [CoSN's 2026 Driving K–12 Innovation Report](https://www.google.com/search?q=CoSN%27s%202026%20Driving%20K%E2%80%9312%20Innovation%20Report) | CoSN 新發布的 2026 年推動 K-12 創新報告，清晰地展望了教育科技的發展方向。 | 2026-02-06 | [EdTech Digest](https://www.edtechdigest.com/2026/02/06/cosns-2026-driving-k-12-innovation-report/) |
-| <a id="ref-26"></a>26 | [AI Toolkit for VS Code — February 2026 Update](https://www.google.com/search?q=AI%20Toolkit%20for%20VS%20Code%20%E2%80%94%20February%202026%20Update) | Microsoft 發布 AI Toolkit for VS Code v0.30.0，帶來 Tool Catalog、Agent Inspector 與 Evaluation as Tests 等重大更新，提升 AI 代理開發體驗。 | 2026-02-13 | [Microsoft Tech Community](https://techcommunity.microsoft.com/blog/azuredevcommunityblog/%F0%9F%9A%80-ai-toolkit-for-vs-code-%E2%80%94-february-2026-update/4493673) |
-| <a id="ref-27"></a>27 | [The Best AI Models for Coding: Accuracy, Integration, and Developer Fit](https://www.google.com/search?q=The%20Best%20AI%20Models%20for%20Coding%3A%20Accuracy%2C%20Integration%2C%20and%20Developer%20Fit) | JetBrains 根據其 2025 年開發者生態報告，深入比較了 GPT-5、Claude 3.7 等主流 AI 編碼模型的準確性、整合度與開發者適用性。 | 2026-02-11 | [JetBrains AI Blog](https://blog.jetbrains.com/ai/2026/02/the-best-ai-models-for-coding-accuracy-integration-and-developer-fit/) |
+| 編號 | 文章標題 (點擊搜尋) | 一句話亮點 | 發布日期 | 來源 | 
+| :--- | :--- | :--- | :--- | :--- | 
+| <a id="ref-1"></a>1 | [Gemini 3.1 Pro and the next generation of models](https://www.google.com/search?q=Gemini%203.1%20Pro%20and%20the%20next%20generation%20of%20models) | Google 推出 Gemini 3.1 Pro，擁有高達 200 萬 token 的上下文視窗，能處理超長文本與多媒體內容。 | 2026-02-12 | [Google Blog](https://blog.google/innovation-and-ai/models-and-research/gemini-3-1-pro/) | 
+| <a id="ref-2"></a>2 | [Introducing GPT-5.3-Codex-Spark](https://www.google.com/search?q=Introducing%20GPT-5.3-Codex-Spark) | OpenAI 發表輕量級即時編碼模型 GPT-5.3-Codex-Spark，生成速度提升 15 倍。 | 2026-02-12 | [OpenAI](https://openai.com/index/introducing-gpt-5-3-codex-spark/) | 
+| <a id="ref-3"></a>3 | [Introducing Claude Sonnet 4.6](https://www.google.com/search?q=Introducing%20Claude%20Sonnet%204.6) | Anthropic 發表 Claude Sonnet 4.6，強化專業工作能力與「代理團隊」協作。 | 2026-02-17 | [Anthropic](https://www.anthropic.com/news/claude-sonnet-4-6) | 
+| <a id="ref-4"></a>4 | [Qwen3.5-397B-A17B is here: The first open-weight model in the Qwen3.5 series](https://www.google.com/search?q=Qwen3.5-397B-A17B%20is%20here%3A%20The%20first%20open-weight%20model%20in%20the%20Qwen3.5%20series) | 阿里巴巴發表為 AI 代理時代設計的 Qwen3.5 模型，大幅降低成本並提升處理能力。 | 2026-02-16 | [Qwen Team Blog](https://qwen.ai/blog/qwen3.5-397b-a17b-is-here/) | 
+| <a id="ref-5"></a>5 | [Microsoft February 2026 Patch Tuesday fixes 6 zero-days, 58 flaws](https://www.google.com/search?q=Microsoft%20February%202026%20Patch%20Tuesday%20fixes%206%20zero-days%2C%2058%20flaws) | Microsoft 2 月更新修補 58 個漏洞，包含 6 個已被積極利用的零時差漏洞，影響廣泛。 | 2026-02-11 | [BleepingComputer](https://www.bleepingcomputer.com/news/microsoft/microsoft-february-2026-patch-tuesday-fixes-6-zero-days-58-flaws/) | 
+| <a id="ref-6"></a>6 | [Apple Fixes Exploited Zero-Day Affecting iOS, macOS, and Other Devices](https://www.google.com/search?q=Apple%20Fixes%20Exploited%20Zero-Day%20Affecting%20iOS%2C%20macOS%2C%20and%20Other%20Devices) | Apple 緊急修補一個已遭利用的 dyld 零時差漏洞（CVE-2026-20700），影響旗下所有作業系統。 | 2026-02-12 | [The Hacker News](https://thehackernews.com/2026/02/apple-fixes-exploited-zero-day.html) | 
+| <a id="ref-7"></a>7 | [Nation-State Actors Exploit Notepad++ Supply Chain](https://www.google.com/search?q=Nation-State%20Actors%20Exploit%20Notepad%2B%2B%20Supply%20Chain) | Unit 42 揭露更多 Notepad++ 供應鏈攻擊細節，證實為國家級駭客的長期行動。 | 2026-02-11 | [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/notepad-infrastructure-compromise/) | 
+| <a id="ref-8"></a>8 | [Cloudflare outage on February 20, 2026](https://www.google.com/search?q=Cloudflare%20outage%20on%20February%2020%2C%202026) | Cloudflare 因自動化腳本錯誤導致服務中斷，影響約 25% 的 BYOIP 客戶。 | 2026-02-21 | [Cloudflare Blog](https://blog.cloudflare.com/cloudflare-outage-february-20-2026/) | 
+| <a id="ref-9"></a>9 | [Amazon's cloud 'hit by two outages caused by AI tools last...](https://www.google.com/search?q=Amazon%27s%20cloud%20%27hit%20by%20two%20outages%20caused%20by%20AI%20tools%20last...) | 報導指稱 AWS 服務中斷由 AI Agent 造成，但官方澄清為人為錯誤。 | 2026-02-20 | [The Guardian](https://www.theguardian.com/technology/2026/feb/20/amazon-cloud-outages-ai-tools-amazon-web-services-aws) | 
+| <a id="ref-10"></a>10 | [Scientists test “smart” nanotech to target cancer tumors with more precision](https://www.google.com/search?q=Scientists%20test%20%E2%80%9Csmart%E2%80%9D%20nanotech%20to%20target%20cancer%20tumors%20with%20more%20precision) | UC Davis 科學家正在測試可精準靶向並釋放藥物的「智慧」奈米技術，以提升癌症治療效果。 | 2026-02-13 | [UC Davis Health](https://health.ucdavis.edu/news/headlines/scientists-test-smart-nanotech-to-target-cancer-tumors-with-more-precision/2026/02) | 
+| <a id="ref-11"></a>11 | [SEC Makes Quiet Shift to Brokers’ Stablecoin Holdings That May Pack Big Results](https://www.google.com/search?q=SEC%20Makes%20Quiet%20Shift%20to%20Brokers%E2%80%99%20Stablecoin%20Holdings%20That%20May%20Pack%20Big%20Results) | SEC 修改會計指南，大幅降低受監管機構持有穩定幣的資本成本，為市場採用鋪路。 | 2026-02-20 | [CoinDesk](https://www.coindesk.com/policy/2026/02/20/sec-makes-quiet-shift-to-brokers-stablecoin-holdings-that-may-pack-big-results) | 
+| <a id="ref-12"></a>12 | [Trump-linked Truth Social seeks SEC approval for two crypto ETFs](https://www.google.com/search?q=Trump-linked%20Truth%20Social%20seeks%20SEC%20approval%20for%20two%20crypto%20ETFs) | 川普媒體集團申請兩檔加密貨幣 ETF，佈局數位資產投資。 | 2026-02-13 | [CoinDesk](https://www.coindesk.com/markets/2026/02/13/trump-linked-truth-social-seeks-sec-approval-for-two-crypto-etfs) | 
+| <a id="ref-13"></a>13 | [Beginning fully autonomous operations with the 6th-generation Waymo Driver](https://www.google.com/search?q=Beginning%20fully%20autonomous%20operations%20with%20the%206th-generation%20Waymo%20Driver) | Waymo 宣布其第六代自駕系統開始提供完全無安全員的載客服務。 | 2026-02-12 | [Waymo Blog](https://waymo.com/blog/2026/02/ro-on-6th-gen-waymo-driver) | 
+| <a id="ref-14"></a>14 | [NASA's SpaceX Crew-12 Launches to International Space Station](https://www.google.com/search?q=NASA%27s%20SpaceX%20Crew-12%20Launches%20to%20International%20Space%20Station) | SpaceX Crew-12 任務成功發射，將四名太空人送往國際太空站。 | 2026-02-13 | [NASA](https://www.nasa.gov/news-release/nasas-spacex-crew-12-launches-to-international-space-station/) | 
+| <a id="ref-15"></a>15 | [NASA’s Artemis II lunar mission may not launch in March](https://www.google.com/search?q=NASA%E2%80%99s%20Artemis%20II%20lunar%20mission%20may%20not%20launch%20in%20March) | NASA 宣布 Artemis II 載人繞月任務因技術問題，將不會在 3 月發射。 | 2026-02-21 | [NPR](https://www.npr.org/2026/02/21/nx-s1-5722339/nasa-artemis-ii-march-launch-delay) | 
+| <a id="ref-16"></a>16 | [GGML and llama.cpp join HF to ensure the long-term progress of Local AI](https://www.google.com/search?q=GGML%20and%20llama.cpp%20join%20HF%20to%20ensure%20the%20long-term%20progress%20of%20Local%20AI) | 以 llama.cpp 聞名的 ggml.ai 團隊加入 Hugging Face，共同推動本地 AI 發展。 | 2026-02-20 | [Hugging Face Blog](https://huggingface.co/blog/ggml-joins-hf) | 
+| <a id="ref-17"></a>17 | [New SemiAnalysis InferenceX Data Shows NVIDIA Blackwell Ultra...](https://www.google.com/search?q=New%20SemiAnalysis%20InferenceX%20Data%20Shows%20NVIDIA%20Blackwell%20Ultra...) | NVIDIA 公布 Blackwell Ultra GB300 數據，每 token 成本降低 35 倍，效能大幅提升。 | 2026-02-16 | [NVIDIA Blogs](https://blogs.nvidia.com/blog/data-blackwell-ultra-performance-lower-cost-agentic-ai/) | 
+| <a id="ref-18"></a>18 | [TSMC's Kumamoto 3nm upgrade targets automotive, AI demand](https://www.google.com/search?q=TSMC%27s%20Kumamoto%203nm%20upgrade%20targets%20automotive%2C%20AI%20demand) | TSMC 證實日本熊本二廠將升級至 3 奈米製程，以滿足 AI 晶片需求。 | 2026-02-13 | [Digitimes](https://www.digitimes.com/news/a20260213VL206.html) | 
+| <a id="ref-19"></a>19 | [AI-powered cancer tools to guide treatment are emerging](https://www.google.com/search?q=AI-powered%20cancer%20tools%20to%20guide%20treatment%20are%20emerging) | 新創 Valar Labs 獲 2200 萬美元融資，利用 AI 分析病理影像預測癌症治療反應。 | 2026-02-18 | [STAT](https://www.statnews.com/2026/02/18/ai-powered-cancer-tools-new-digital-pathology-valar-labs/) | 
+| <a id="ref-20"></a>20 | [Building the Future: Canada's 2026 Proptech Evolution](https://www.google.com/search?q=Building%20the%20Future%3A%20Canada%27s%202026%20Proptech%20Evolution) | 報告指出 AI 正在重塑加拿大房地產科技市場，並推動新一波投資。 | 2026-02-19 | [Bennett Jones](https://www.bennettjones.com/Insights/Blogs/Building-the-Future-Canadas-2026-Proptech-Evolution) | 
+| <a id="ref-21"></a>21 | [Cybersecurity Risks in Smart Buildings](https://www.google.com/search?q=Cybersecurity%20Risks%20in%20Smart%20Buildings) | 分析指出智慧建築中的 IoT 設備帶來新的網路安全風險，考驗物業管理團隊的專業能力。 | 2026-02-17 | [CRE Insight Journal](https://creinsightjournal.com/cybersecurity-risks-in-smart-buildings/) | 
+| <a id="ref-22"></a>22 | [Warner Bros Discovery Gets Personal With TikTok Owners Over AI...](https://www.google.com/search?q=Warner%20Bros%20Discovery%20Gets%20Personal%20With%20TikTok%20Owners%20Over%20AI...) | 華納兄弟等多家好萊塢片商指控 ByteDance 的 AI 影片生成工具侵犯版權。 | 2026-02-18 | [Deadline](https://deadline.com/2026/02/seedance-warner-bros-cease-and-desist-letter-1236727850/) | 
+| <a id="ref-23"></a>23 | [He Studied Cognitive Science at Stanford. Then He Wrote a Startling Play About A.I. Authoritarianism.](https://www.google.com/search?q=He%20Studied%20Cognitive%20Science%20at%20Stanford.%20Then%20He%20Wrote%20a%20Startling%20Play%20About%20A.I.%20Authoritarianism.) | 探討 AI 倫理與權力困境的驚悚劇《Data》在外百老匯上演，引發深刻反思。 | 2026-02-16 | [The New York Times](https://www.nytimes.com/2026/02/16/opinion/play-ai-authoritarianism.html) | 
 
 ---
 
-## <a id="disclaimer"></a>報告說明
+## <a id="report-notes"></a>報告說明
 
-- **報告目的**：本報告旨在為程式設計師、軟體工程師與科技領域工作者，提供一份關於近期（2026-02-01 至 2026-02-15）全球科技服務與軟硬體產業的重點資訊摘要與趨勢分析。
-- **資訊來源**：報告內容整理自多個公開的國內外科技媒體、官方部落格、學術期刊與產業報告。所有資訊均已標明來源，並附上原始連結以便讀者進一步查證。
-- **內容聲明**：本報告的內容僅作為資訊參考，不構成任何投資、商業決策或法律建議。作者力求資訊的準確性與客觀性，但無法保證所有內容的即時性與完整性。讀者應自行判斷資訊的價值，並在做出任何決策前，諮詢專業人士的意見。
-- **金融科技免責聲明**：本報告中提及的金融科技、加密貨幣或去中心化金融（DeFi）相關內容，僅為技術趨勢與市場動態觀察，**絕不構成任何形式的投資建議或推薦**。加密貨幣市場波動性極高，相關投資具有極高風險。任何讀者在進行相關投資前，應充分了解其風險，並尋求獨立財務顧問的專業建議。
+本報告由 **Manus AI** 自動生成，旨在提供近 15 天（2026 年 2 月 7 日至 2026 年 2 月 22 日）的全球科技動態摘要與趨勢分析。內容主要基於對公開權威新聞來源的自動化蒐集、篩選與整理，所有內容均標明來源編號，並在「參考資料」一節提供原始連結以便查證。
+
+報告力求客觀中立，趨勢分析部分是基於現有資訊的歸納與推演。報告中的觀點與分析，不構成任何投資或決策建議。由於資訊領域廣泛且具時效性，報告內容可能無法涵蓋所有相關發展，敬請見諒。
