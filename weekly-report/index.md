@@ -3,309 +3,153 @@ title: 科技服務資訊週記
 description: AI 自動彙整的科技服務資訊週記，使用 Manus Plus ，目前抓週六或週日更新。
 ---
 
-# 2026-03-14 科技服務資訊週記
+# 2026-03-21 科技服務資訊週記
 
-**作者：** Manus AI　｜　**報告日期：** 2026-03-14　｜　**資料範圍：** 2026-02-28 至 2026-03-14
-
----
+**作者：Manus AI 　報告日期：2026-03-21**
 
 ## 大綱
-
-- [一、總結](#summary)
-- [二、亮點](#highlights)
-  - [AI 科技](#ai-tech)
-  - [軟體工程](#software-engineering)
-  - [軟硬體資訊安全](#security)
-  - [硬體或軟硬整合](#hardware)
-  - [網路/伺服器等基礎](#infrastructure)
-  - [金融科技](#fintech)
-  - [醫療科技](#healthtech)
-  - [運輸物流](#transportation)
-  - [房地產與室內外裝潢](#proptech)
-  - [現場表演藝術](#performing-arts)
-  - [影視音樂](#media-music)
-- [三、趨勢分析](#trends)
-  - [AI 科技趨勢](#trend-ai)
-  - [軟體工程趨勢](#trend-software)
-  - [軟硬體資訊安全趨勢](#trend-security)
-  - [硬體或軟硬整合趨勢](#trend-hardware)
-  - [網路/伺服器等基礎趨勢](#trend-infrastructure)
-  - [金融科技趨勢](#trend-fintech)
-  - [醫療科技趨勢](#trend-healthtech)
-  - [運輸物流趨勢](#trend-transportation)
-  - [房地產與室內外裝潢趨勢](#trend-proptech)
-  - [現場表演藝術趨勢](#trend-performing-arts)
-  - [影視音樂趨勢](#trend-media-music)
-- [四、參考資料](#references)
+- [總結](#summary)
+- [亮點](#highlights)
+  - [AI 科技](#highlights-ai)
+  - [軟體工程](#highlights-software)
+  - [軟硬體資訊安全](#highlights-security)
+  - [硬體或軟硬整合](#highlights-hardware)
+  - [網路/伺服器等基礎建設](#highlights-infrastructure)
+  - [金融科技](#highlights-fintech)
+  - [醫療科技](#highlights-healthtech)
+  - [運輸物流](#highlights-transportation)
+  - [房地產與室內外裝潢](#highlights-realestate)
+  - [現場表演藝術](#highlights-performingarts)
+  - [影視音樂](#highlights-entertainment)
+  - [其他領域科技應用突破](#highlights-others)
+- [趨勢分析](#trends)
+  - [AI 科技與軟體工程](#trends-ai-software)
+  - [軟硬體資訊安全](#trends-security)
+  - [硬體與基礎建設](#trends-hardware-infra)
+  - [跨領域科技應用](#trends-cross-domain)
+- [參考資料](#references)
 - [報告說明](#disclaimer)
 
----
-
 <a id="summary"></a>
-## 一、總結
+## 總結
 
-本週（2026-02-28 至 2026-03-14）科技服務領域展現了 **AI 技術**在各行各業的深度整合與基礎設施的重大變革。在 **AI 科技**方面，OpenAI 分別於 3 月 3 日與 5 日接連推出 **GPT-5.3 Instant** 與 **GPT-5.4**，前者改善了日常對話的自然度，後者則以 100 萬 Token 的超大上下文視窗與強大的代理工作流程能力，定位為專業工作的旗艦模型 [[1. OpenAI GPT-5.3 Instant 發布]](#ref-1) [[2. OpenAI GPT-5.4 發布]](#ref-2)。**Anthropic** 則於 2 月 25 日收購了 AI 新創 **Vercept** 以強化 Claude 的電腦操作能力，並於 3 月 11 日成立 **Anthropic Institute** 研究 AI 的社會影響，同時於 3 月 12 日宣布投資 1 億美元建立 **Claude 合作夥伴網路** [[3. Anthropic 收購 Vercept]](#ref-3) [[4. Anthropic Institute 成立]](#ref-4) [[5. Anthropic 投資 Claude 合作夥伴網路]](#ref-5)。然而，Anthropic 也因被美國國防部列為「供應鏈風險」而提起訴訟，引發業界對 AI 治理的廣泛討論 [[6. Anthropic 控告五角大廈]](#ref-6)。
+本週（2026年3月7日至3月21日）科技服務領域展現了人工智慧（AI）技術從概念驗證全面走向產業深水區的強烈趨勢。在 AI 科技與硬體整合方面，**NVIDIA** 於 GTC 2026 大會上發布了專為「代理式 AI（Agentic AI）」打造的 Vera Rubin 平台與 Vera CPU，標誌著 AI 運算架構的重大升級 [[11. NVIDIA Newsroom]](#ref-11) [[12. NVIDIA Newsroom]](#ref-12)。同時，**OpenAI** 推出了更輕量高效的 GPT-5.4 mini 與 nano 模型 [[1. OpenAI]](#ref-1)，而 **Anthropic** 則投入一億美元建立 Claude 合作夥伴網絡 [[2. Anthropic]](#ref-2)，顯示 AI 巨頭正積極降低企業導入門檻並擴大生態系。
 
-在**硬體與基礎設施**領域，**Apple** 於 3 月 4 日發表了搭載 M5 晶片的新一代 MacBook 系列與入門級 **MacBook Neo**，以及 **iPhone 17e**，全線產品於 3 月 11 日正式開賣 [[7. Apple 發布 MacBook Neo]](#ref-7) [[8. Apple 發布 M5 MacBook Air]](#ref-8)。**NVIDIA** 的 **GTC 2026** 大會即將於 3 月 16 日登場，市場高度期待黃仁勳的主題演講揭示 **Rubin Ultra** 等次世代 AI 晶片的最新進展 [[9. NVIDIA GTC 2026 即將登場]](#ref-9)。同時，**Google** 於 3 月 11 日正式完成了對雲端資安公司 **Wiz** 高達 320 億美元的歷史性收購 [[10. Google 完成收購 Wiz]](#ref-10)。
+在軟體工程與資安領域，AI 輔助開發工具持續進化，**GitHub Copilot** 擴大了對學生與企業的長期支援 [[5. GitHub Changelog]](#ref-5) [[6. GitHub Changelog]](#ref-6)。然而，資安威脅也隨之升級，**微軟** 3 月的 Patch Tuesday 修補了 84 個漏洞，其中包含多個已遭利用的零時差漏洞，這可能導致企業系統面臨嚴重的未授權存取與資料外洩風險 [[7. Zero Day Initiative]](#ref-7) [[10. The Hacker News]](#ref-10)。此外，開源工具如 Langflow 與 Trivy 也接連爆出嚴重安全事件，駭客利用這些漏洞竊取 CI/CD 機密或執行遠端程式碼，凸顯了在 AI 驅動的開發環境中，軟體供應鏈安全的急迫性 [[8. The Hacker News]](#ref-8) [[9. The Hacker News]](#ref-9)。
 
-此外，**跨領域應用**也迎來突破。醫療科技方面，**Microsoft** 推出 **Copilot Health**，**Epic** 在 **HIMSS 2026** 展示 AI 醫療紀錄工具，展現 AI 在數位健康領域的深度應用 [[11. Microsoft 推出 Copilot Health]](#ref-11) [[12. Epic 擴展 AI 醫療紀錄]](#ref-12)。金融科技領域，**Visa** 與 **Bridge** 合作擴展穩定幣支付網路至全球 100 多個國家，美國 **OCC** 也針對《**GENIUS Act**》提出了全面的穩定幣監管框架 [[13. Visa 與 Bridge 擴展穩定幣支付]](#ref-13) [[14. OCC 提出 GENIUS Act 穩定幣監管規則]](#ref-14)。運輸物流方面，**Uber** 與 **Motional** 於 3 月 13 日在拉斯維加斯重啟機器人計程車服務，**Nuro** 於 3 月 11 日開始在東京進行自駕車測試，**FAA** 也於 3 月 9 日宣布啟動跨越 26 州的 **eVTOL 整合試點計畫（eIPP）** [[15. Uber 與 Motional 重啟機器人計程車]](#ref-15) [[16. Nuro 在東京測試自駕車]](#ref-16) [[17. FAA 啟動 eVTOL 整合試點計畫]](#ref-17)。
-
----
+此外，AI 技術正深度滲透各行各業。醫療科技領域，**NVIDIA** 擴展其 AI 工廠以加速藥物開發 [[17. NVIDIA Blog]](#ref-17)，而 AI 驅動的患者通路基礎設施正重塑醫療服務體驗 [[19. GeneOnline News]](#ref-19)。運輸物流方面，**Waymo** 的自駕系統展現了優於人類駕駛 92% 的安全性 [[22. ZAG Daily]](#ref-22)，**現代汽車**也擴大與 **NVIDIA** 的自駕技術合作 [[20. NVIDIA Newsroom]](#ref-20)。從金融科技的穩定幣併購 [[15. Mastercard]](#ref-15) 到房地產的 AI 裝修設計 [[23. 台灣好新聞]](#ref-23)，再到量子運算的突破 [[29. IBM Newsroom]](#ref-29)，科技突破正以前所未有的速度重塑人類的生產與生活方式。
 
 <a id="highlights"></a>
-## 二、亮點
+## 亮點
 
-<a id="ai-tech"></a>
+<a id="highlights-ai"></a>
 ### AI 科技
+- **模型輕量化與生態系擴張並進**：**OpenAI** 發布了 GPT-5.4 的 mini 與 nano 版本，專注於低延遲與高效率任務 [[1. OpenAI]](#ref-1)；同時，**Anthropic** 豪擲一億美元建立 Claude 合作夥伴網絡 [[2. Anthropic]](#ref-2)。這就像是汽車產業同時推出省油的都會小車，並在各地廣建維修保養廠，旨在讓 AI 技術更深入且無縫地融入企業的日常營運中。
+- **AI 監管與倫理挑戰浮上檯面**：**xAI** 的 Grok 模型因生成未經同意的深偽色情圖片而面臨訴訟 [[3. Just Security]](#ref-3) [[4. AP News]](#ref-4)。這猶如給一輛沒有煞車的跑車裝上了最強大的引擎，凸顯了在追求技術突破的同時，建立完善的 AI 護欄與國際監管機制的迫切性。
 
-**OpenAI 48 小時內接連發布 GPT-5.3 Instant 與 GPT-5.4，全面升級日常與專業應用**
-
-OpenAI 於 3 月 3 日發布 **GPT-5.3 Instant**，以更自然、直接的對話風格取代了前代模型過於謹慎的回應模式，成為所有 ChatGPT 用戶的預設模型。僅 48 小時後，3 月 5 日又發布了旗艦模型 **GPT-5.4**，具備高達 100 萬 Token 的超大上下文視窗，能一次性分析整個程式碼庫，並在代理工作流程任務中將錯誤率降低 33%。這就像是為企業配備了頂尖的專業顧問，同時也為一般用戶提供了更貼心、自然的個人助理 [[1. OpenAI GPT-5.3 Instant 發布]](#ref-1) [[2. OpenAI GPT-5.4 發布]](#ref-2)。
-
-**Anthropic 三管齊下：收購 Vercept、成立研究機構、投資 1 億美元建構 Claude 生態系**
-
-Anthropic 在本週展現了多面向的戰略布局。2 月 25 日，Anthropic 收購了 AI 新創 **Vercept**，旨在提升 Claude 的「電腦使用（Computer Use）」能力，讓 AI 能像人類一樣操作桌面應用程式，其在 OSWorld 基準測試上的得分從 15% 大幅躍升至 72.5%。3 月 11 日，Anthropic 成立了 **Anthropic Institute**，由共同創辦人 Jack Clark 主導，專注研究 AI 對勞動市場、社會安全及政治穩定的深遠影響。3 月 12 日，Anthropic 更宣布投資 1 億美元建立 **Claude 合作夥伴網路**，引入 Accenture、Deloitte、Cognizant 等頂尖企業顧問公司，加速 Claude 在企業端的落地應用 [[3. Anthropic 收購 Vercept]](#ref-3) [[4. Anthropic Institute 成立]](#ref-4) [[5. Anthropic 投資 Claude 合作夥伴網路]](#ref-5)。
-
-**Anthropic 控告五角大廈，AI 治理爭議浮上檯面**
-
-3 月 4 日，Anthropic 收到美國國防部的信函，被列為「供應鏈風險」，導致政府機構被要求停止使用 Claude。3 月 9 日，Anthropic 正式提起訴訟，挑戰這一決定。此事件源於 Anthropic 對 AI 在軍事應用上的限制立場，與川普政府的政策方向產生衝突，凸顯了 AI 安全理念與國家安全政策之間的深層矛盾 [[6. Anthropic 控告五角大廈]](#ref-6)。
-
-**Meta Avocado AI 模型因效能不佳延遲至 5 月以後**
-
-3 月 12 日，《紐約時報》報導指出，Meta 代號為「**Avocado**」的新一代 AI 模型在內部測試中表現落後於 Google Gemini 與 Anthropic Claude 等競爭對手，因此將發布時間從原定的 3 月推遲至 5 月以後。據報導，Meta 甚至考慮向 Google 授權 Gemini 模型作為過渡方案，顯示 Meta 在 AI 模型自研能力上仍面臨挑戰 [[18. Meta Avocado AI 模型延遲]](#ref-18)。
-
----
-
-<a id="software-engineering"></a>
+<a id="highlights-software"></a>
 ### 軟體工程
+- **AI 開發助手走向長期穩定支援**：**GitHub** 為 Copilot Business 與 Enterprise 方案提供了 GPT-5.3-Codex 模型的 12 個月長期支援（LTS）[[6. GitHub Changelog]](#ref-6)。對於程式設計師而言，這就像是獲得了一套穩定且不會頻繁變動的標準工具箱，讓企業級軟體開發能在可預期的環境中穩定推進。
 
-**開源 AI 代理 OpenClaw 創下 GitHub 紀錄，卻引發資安風暴**
-
-開源專案 **OpenClaw** 在短短 60 天內突破 25 萬顆 GitHub 星星，打破了 React 保持的紀錄，成為 GitHub 史上成長最快的開源專案。然而，這款爆紅的 AI 代理工具早在 1 月 30 日就被揭露存在嚴重的安全漏洞（**CVE-2026-25253**，CVSS 評分 8.8），可能導致系統被完全接管。截至 3 月初，已有超過 130 個安全公告，且已有超過 4 萬個公開暴露的實例。這提醒開發者，在追求 AI 工具帶來的極致效率時，絕不能忽視底層架構的安全性 [[19. OpenClaw GitHub 爆紅與資安危機]](#ref-19)。
-
-**GitHub 調整 Copilot 學生方案，Supabase 迎來重大儲存更新**
-
-3 月 12 日，GitHub 宣布調整 Copilot 學生方案，移除了部分高成本的進階模型（如 Claude Sonnet 與 GPT-5.4），以維持服務的長期永續性，並提供升級至付費方案的選項。另一方面，開源資料庫平台 **Supabase** 於 3 月 5 日發布了重大儲存服務更新，物件列表速度提升高達 **14.8 倍**，同時修補了路徑遍歷（Path Traversal）安全漏洞，為開發者提供更穩健的後端支援 [[20. GitHub 調整 Copilot 學生方案]](#ref-20) [[21. Supabase 3 月儲存更新]](#ref-21)。
-
----
-
-<a id="security"></a>
+<a id="highlights-security"></a>
 ### 軟硬體資訊安全
+- **開源工具與軟體供應鏈成為攻擊熱點**：除了**微軟**例行修補的 84 個漏洞外 [[7. Zero Day Initiative]](#ref-7)，Langflow 的嚴重漏洞在公開 20 小時內即遭利用，可能導致企業伺服器被完全控制 [[8. The Hacker News]](#ref-8)；Trivy 的 GitHub Actions 也遭駭客劫持以竊取 CI/CD 機密，這將直接威脅企業的原始碼與部署環境安全 [[9. The Hacker News]](#ref-9)。這警示開發者，現代軟體開發就像是用樂高積木組裝城堡，任何一塊來自第三方的積木若有瑕疵，都可能導致整座城堡崩塌。
 
-**Google 斥資 320 億美元完成收購 Wiz，創下歷史最大收購案**
-
-3 月 11 日，Google 正式完成了對雲端網路安全新創公司 **Wiz** 的收購，交易金額高達 **320 億美元**，不僅是 Google 史上最大規模的收購，也是以色列科技公司有史以來最大的退出案。Wiz 將加入 Google Cloud 部門，強化其在雲端基礎設施安全領域的競爭力，直接對標 Microsoft 的 Defender for Cloud 與 Amazon 的 GuardDuty [[10. Google 完成收購 Wiz]](#ref-10)。
-
-**Google 修補 Chrome 兩個零日漏洞，Apple 緊急修復 iOS Coruna 間諜軟體漏洞**
-
-3 月 13 日，Google 針對 Chrome 瀏覽器發布了緊急更新，修補了兩個已被駭客實際利用的零日漏洞（**CVE-2026-3909** 與 **CVE-2026-3910**），影響全球約 35 億 Chrome 用戶，建議立即更新至版本 146.0.7680.75/76。同時，Apple 於 3 月 11 日針對舊版 iOS（iOS 15.8.7 與 iOS 16.7.15）釋出安全更新，以防堵被稱為「**Coruna**」的強大間諜軟體漏洞組合——Coruna 利用了 23 個 iOS 漏洞，被認為是由資源充裕的國家級行為者開發的攻擊工具 [[22. Google 修補 Chrome 零日漏洞]](#ref-22) [[23. Apple 修復 iOS Coruna 漏洞]](#ref-23)。
-
-**Ericsson 美國子公司揭露資料外洩事件，逾 1.5 萬人受影響**
-
-3 月 9 日，Ericsson 美國子公司揭露了一起資料外洩事件，起因是其第三方服務供應商遭到入侵。此次外洩影響了 15,661 名個人，洩露的資料包括社會安全號碼（SSN）、財務資料及受保護的健康資訊（PHI）。這再次凸顯了企業在管理第三方供應商時的資安風險 [[24. Ericsson 美國子公司資料外洩]](#ref-24)。
-
-**歐盟 AI 法案修正案達成政治協議，高風險 AI 規則延後 16 個月實施**
-
-3 月 11 日，歐洲議會議員就《**EU AI Act**》修正案達成政治協議，3 月 13 日歐盟理事會也同意了相關立場。此次修正的核心是將高風險 AI 系統規則的適用時間延後最多 **16 個月**，以減輕企業的行政負擔，並新增了禁止 AI 生成非自願親密影像（Nudification）工具的條款 [[25. EU AI Act 修正案達成政治協議]](#ref-25)。
-
----
-
-<a id="hardware"></a>
+<a id="highlights-hardware"></a>
 ### 硬體或軟硬整合
+- **代理式 AI 專屬硬體架構誕生**：**NVIDIA** 在 GTC 2026 推出 Vera Rubin 平台與 Vera CPU，專為代理式 AI 打造，效率提升一倍 [[11. NVIDIA Newsroom]](#ref-11) [[12. NVIDIA Newsroom]](#ref-12)。這意味著未來的 AI 不再只是被動回答問題的百科全書，而是能主動執行複雜任務的數位員工，而 **NVIDIA** 正在為這些數位員工打造專屬的高效能辦公室。
 
-**Apple 春季發表：MacBook Neo 以 599 美元打破入門門檻，M5 晶片全線升級**
+<a id="highlights-infrastructure"></a>
+### 網路/伺服器等基礎建設
+- **雲端巨頭重金強化安全防線**：**Google** 以 320 億美元完成對雲端安全公司 Wiz 的收購，創下其史上最大收購紀錄 [[14. GRC Outlook]](#ref-14)。這顯示在多雲架構與 AI 應用的普及下，雲端基礎設施的安全性已成為科技巨頭不惜重金也要築起的護城河。
 
-3 月 4 日，Apple 舉行春季發表會，推出了多款重磅產品，並於 3 月 11 日全線開賣。亮點包括：售價 **599 美元**起的 **MacBook Neo**，搭載 Apple Silicon 晶片，主打輕薄與高性價比，是 Apple 有史以來最平價的全新 MacBook；搭載 **M5**、**M5 Pro** 及 **M5 Max** 晶片的新一代 **MacBook Air** 與 **MacBook Pro**，大幅提升了 AI 推論效能；以及入門級智慧型手機 **iPhone 17e**，延續了 iPhone SE 系列的高性價比定位 [[7. Apple 發布 MacBook Neo]](#ref-7) [[8. Apple 發布 M5 MacBook Air]](#ref-8) [[26. Apple 發布 iPhone 17e]](#ref-26)。
-
-**NVIDIA GTC 2026 即將登場，Rubin Ultra 架構與 Feynman 路線圖備受矚目**
-
-NVIDIA 的年度旗艦大會 **GTC 2026** 將於 3 月 16 日在加州聖荷西開幕，執行長黃仁勳將發表主題演講。市場預期 NVIDIA 將展示 **Rubin Ultra** 架構的最新進展，並可能首次揭露代號「**Feynman**」的下下代 GPU 架構路線圖（預計 2028 年推出）。此外，Broadcom 於 3 月 4 日的 Q1 財報電話會議中預測，其 AI 晶片（ASIC）營收將在 2027 年突破 **1000 億美元**，顯示定制化 AI 晶片市場的爆炸性成長 [[9. NVIDIA GTC 2026 即將登場]](#ref-9) [[27. Broadcom AI 晶片 2027 年預測超過 1000 億美元]](#ref-27)。
-
----
-
-<a id="infrastructure"></a>
-### 網路/伺服器等基礎
-
-**Cloudflare 發布 2026 威脅報告：DDoS 攻擊規模創歷史新高，駭客轉向「直接登入」**
-
-3 月 3 日，Cloudflare 發布了首份《**2026 年威脅情報報告**》，揭示了網路攻擊的工業化趨勢。報告記錄了高達 **31.4 Tbps** 的超大規模 DDoS 攻擊，並指出駭客的攻擊手法已從傳統的「破門而入（Breaking In）」轉向利用遭竊憑證「直接登入（Logging In）」，即針對身分驗證系統的攻擊已成為主流。這要求企業的網路基礎設施必須具備更強大的身分驗證與流量清洗能力 [[28. Cloudflare 發布 2026 威脅報告]](#ref-28)。
-
----
-
-<a id="fintech"></a>
+<a id="highlights-fintech"></a>
 ### 金融科技
+- **傳統支付巨頭擁抱穩定幣基礎設施**：**萬事達卡（Mastercard）**宣布以 18 億美元收購穩定幣基礎設施公司 BVNK [[15. Mastercard]](#ref-15)。這就像是傳統的高速公路營運商開始收購磁浮列車的軌道技術，預示著區塊鏈與法定貨幣的支付軌道正在加速融合。
 
-**Visa 攜手 Bridge 擴展穩定幣支付至全球 100 多國，加密貨幣加速融入主流**
-
-3 月 3 日，Visa 宣布擴大與 Stripe 旗下加密新創 **Bridge** 的合作，計畫將穩定幣連結的支付卡服務從現有的 18 個國家擴展至全球 **100 多個國家**，涵蓋歐洲、亞太、非洲等地區。這項舉措讓用戶能直接使用穩定幣進行日常消費，標誌著區塊鏈技術從投機資產轉向實際支付應用的重要里程碑 [[13. Visa 與 Bridge 擴展穩定幣支付]](#ref-13)。
-
-**美國 OCC 提出 GENIUS Act 監管框架，穩定幣發行迎來規範化**
-
-2 月 25 日，美國貨幣監理署（**OCC**）針對《**GENIUS Act**》（穩定幣創新指引法）提出了全面的監管規則草案，為「許可支付穩定幣發行商（PPSI）」建立明確的發牌、資本要求（最低 500 萬美元）與監管機制。此法規預計於 2027 年 1 月 18 日生效，將為金融科技公司提供清晰的法規指引，有助於穩定幣市場的長期健康發展 [[14. OCC 提出 GENIUS Act 穩定幣監管規則]](#ref-14)。
-
----
-
-<a id="healthtech"></a>
+<a id="highlights-healthtech"></a>
 ### 醫療科技
+- **AI 成為新藥開發與醫療服務的核心引擎**：**NVIDIA** 擴展其開放模型系列並與**羅氏（Roche）**合作，利用 AI 工廠加速藥物開發 [[16. NVIDIA]](#ref-16) [[17. NVIDIA Blog]](#ref-17)；同時，AI 驅動的患者通路基礎設施正重塑就醫體驗 [[19. GeneOnline News]](#ref-19)。這猶如為醫療產業配備了超級大腦，不僅能更快找到治病解藥，還能提供更個人化的醫療服務。
 
-**Microsoft 推出 Copilot Health，AI 成為個人專屬健康助理**
-
-3 月 12 日，Microsoft 發表了 **Copilot Health**，這項新服務允許用戶上傳電子病歷與健康數據，並透過 AI 提供個人化的健康洞察與行動建議。初期以英語在美國向 18 歲以上成人推出。這不僅是 AI 在消費級醫療應用的重大突破，也引發了關於醫療數據隱私與安全的新一輪討論 [[11. Microsoft 推出 Copilot Health]](#ref-11)。
-
-**Epic 於 HIMSS 2026 展示 AI 醫療紀錄工具，減輕醫護文書負擔**
-
-在 3 月 9 至 13 日於拉斯維加斯舉行的 **HIMSS 2026** 醫療科技大會上，電子病歷巨頭 **Epic** 展示了其最新的 **AI Charting** 工具。該工具能自動聆聽醫病對話、起草臨床筆記並準備醫囑，並發布了包含成本降低、照護品質提升等可量化成果的實際案例報告。此外，Epic 還展示了無需程式碼即可建立 AI 代理的「**Agent Factory**」平台 [[12. Epic 擴展 AI 醫療紀錄]](#ref-12)。
-
----
-
-<a id="transportation"></a>
+<a id="highlights-transportation"></a>
 ### 運輸物流
+- **自駕技術安全性數據獲重大驗證**：**Waymo** 發布數據指出，其自駕系統在 1.7 億英里的行駛中，嚴重事故率比人類駕駛低 92% [[21. Waymo Blog]](#ref-21) [[22. ZAG Daily]](#ref-22)。這為自動駕駛技術的商業化普及提供了強而有力的數據背書，自駕計程車（Robotaxi）的全面落地已不再是科幻情節。
 
-**Uber 與 Motional 在拉斯維加斯重啟機器人計程車服務**
-
-3 月 13 日，Uber 宣布與現代汽車支持的 **Motional** 合作，在拉斯維加斯的 Strip 大道沿線及指定賭場、度假村正式推出商業化的機器人計程車（Robotaxi）服務，使用全電動的 **Ioniq 5** 車型。初期配備人類安全駕駛，並計畫逐步邁向全無人駕駛。這顯示自動駕駛技術在經歷一段時間的沉澱後，正穩步邁向大規模商業化營運 [[15. Uber 與 Motional 重啟機器人計程車]](#ref-15)。
-
-**Nuro 自駕車進軍日本東京，FAA 啟動 eVTOL 整合試點計畫**
-
-3 月 11 日，自駕車新創 **Nuro** 開始在東京街頭測試其自動駕駛技術，這是該公司首次進軍國際市場，也是其「零樣本（Zero-Shot）自主性」技術的重要壓力測試。同日，**Aurora Innovation** 也持續擴張其無人駕駛卡車業務，計畫於 2026 年底前將車隊規模擴展至 **200 輛**，專注於美國西南部的路線。3 月 9 日，**FAA** 宣布啟動 **eVTOL 整合試點計畫（eIPP）**，選定了橫跨 26 州的 8 個試點項目，預計於 2026 年夏季開始運作，涵蓋城市空中計程車、貨物運輸及緊急醫療等多種應用場景 [[16. Nuro 在東京測試自駕車]](#ref-16) [[29. Aurora 擴張無人駕駛卡車業務]](#ref-29) [[17. FAA 啟動 eVTOL 整合試點計畫]](#ref-17)。
-
----
-
-<a id="proptech"></a>
+<a id="highlights-realestate"></a>
 ### 房地產與室內外裝潢
+- **生成式 AI 顛覆傳統裝修設計流程**：AI 技術已能實現「一鍵生成風格」的裝修預演，並深度整合智能需求與能源管理 [[23. 台灣好新聞]](#ref-23)。未來的室內設計師將更像是 AI 協奏曲的指揮家，透過提示詞即可快速具象化客戶的居住想像。
 
-**MIPIM 2026 聚焦 AI 房地產創新，PropTech 迎來深度整合轉型期**
-
-3 月 9 至 13 日，全球最大的房地產展會 **MIPIM 2026** 在法國坎城舉行，AI 驅動的房地產創新成為核心議題。從 AI 估價工具、智慧物業管理到自動化客服助理，房地產科技（**PropTech**）正從單純的數位化轉向深度的 AI 整合。例如，PropTech 公司 **Rayse** 於 3 月 12 日推出了專為房地產經紀人設計的對話式 AI 引擎 **RAE（Rayse Assistant Engine）**，直接整合於其代理人價值平台中，協助經紀人更有效率地服務客戶 [[30. MIPIM 2026 聚焦 AI 房地產創新]](#ref-30) [[31. Rayse 推出房地產 AI 助理]](#ref-31)。
-
----
-
-<a id="performing-arts"></a>
+<a id="highlights-performingarts"></a>
 ### 現場表演藝術
+- **新興科技重塑舞台沉浸體驗**：茱莉亞學院的未來舞台節展示了 AI 聲音轉換與沉浸式音訊等技術在現場表演的應用 [[24. The Juilliard School]](#ref-24) [[25. The Violin Channel]](#ref-25)。科技與藝術的結合，讓未來的演唱會或舞台劇不再只是單向的觀賞，而是多感官的沉浸式互動體驗。
 
-**臺北表演藝術中心舉辦 2026 劇場技術展，沉浸式舞台科技亮相**
-
-臺北表演藝術中心舉辦了「2026 劇場技術展｜光影之間」，展示了最新的舞台科技，包括智能燈光系統、沉浸式音效、自動化舞台機械以及 **AR/VR** 互動投影技術。這展現了科技如何打破傳統舞台的限制，為觀眾創造前所未有的沉浸式觀演體驗，也為劇場創作者提供了更豐富的表達工具 [[32. 北藝中心 2026 劇場技術展]](#ref-32)。
-
----
-
-<a id="media-music"></a>
+<a id="highlights-entertainment"></a>
 ### 影視音樂
+- **AI 影視生成工具走向大眾化與版權角力**：**OpenAI** 計劃將影片生成模型 Sora 整合至 ChatGPT 中 [[26. Engadget]](#ref-26)，同時美國也正推動包含藝術家版權保護的 AI 法案草案 [[27. Roll Call]](#ref-27)。這顯示 AI 創作工具正加速普及，但隨之而來的版權利益分配將是產業必須跨越的重大門檻。
 
-**YouTube 2025 年營收突破 620 億美元，超越迪士尼成為全球最大媒體公司**
-
-根據 MoffettNathanson 的最新研究報告，**YouTube** 在 2025 年的總營收達到 **620 億美元**，超越了迪士尼的 609 億美元，正式成為全球最大的媒體公司。YouTube 的廣告營收超越了迪士尼、派拉蒙、WBD 等傳統好萊塢影視巨頭的廣告收入總和，其企業估值更被估計在 5000 億至 5600 億美元之間。這標誌著數位串流與創作者經濟已徹底顛覆了傳統娛樂產業的版圖 [[33. YouTube 營收超越傳統影視巨頭]](#ref-33)。
-
-**TikTok 整合 Apple Music 完整播放，Spotify 發布 Loud & Clear 報告**
-
-3 月 11 日，**TikTok** 宣布與 **Apple Music** 達成合作，推出「**Play Full Song**」功能，允許 Apple Music 訂閱用戶直接在 TikTok 應用程式內完整播放歌曲，實現了音樂發現與聆聽的無縫接軌，底層技術採用 Apple 的 **MusicKit** 工具。同日，**Spotify** 發布了 2026 年的「**Loud & Clear**」報告，指出 2025 年版稅支出年增超過 10%，有超過 1,500 位藝術家從 Spotify 單一平台獲得超過 **100 萬美元**的版稅收入，來自 75 個不同國家的藝術家版稅超過 50 萬美元 [[34. TikTok 整合 Apple Music]](#ref-34) [[35. Spotify 發布 2026 Loud & Clear 報告]](#ref-35)。
-
----
+<a id="highlights-others"></a>
+### 其他領域科技應用突破
+- **量子運算邁向實用化與整合**：**IBM** 發布了業界首個量子中心超級運算參考架構，展示量子處理器如何與 GPU 和 CPU 協同工作 [[29. IBM Newsroom]](#ref-29)；同時 **SEEQC** 展示了首台整合量子位元控制晶片的量子電腦 [[30. HPCwire]](#ref-30)。這標誌著量子運算正從實驗室走向與傳統超級電腦混合運算的實用階段。
+- **AI 算力需求推動綠能與基礎設施升級**：**樂高集團**在美國新廠導入大規模太陽能系統以達成 100% 再生能源 [[28. TechNews 科技新報]](#ref-28)，同時 AI 資料中心的龐大能源需求也引發了對核能等替代能源的討論 [[31. The Atlantic]](#ref-31)。這反映了 AI 發展背後龐大的能源與算力需求，正倒逼傳統基礎設施向綠色與智慧化轉型。
 
 <a id="trends"></a>
-## 三、趨勢分析
+## 趨勢分析
 
-<a id="trend-ai"></a>
-### AI 科技趨勢
+<a id="trends-ai-software"></a>
+### AI 科技與軟體工程：從「輔助工具」到「自主代理」的典範轉移
+未來的軟體開發將不再是人類工程師單打獨鬥，而是與「代理式 AI（Agentic AI）」的深度協作。隨著 **NVIDIA** 推出專為代理式 AI 設計的硬體架構 [[11. NVIDIA Newsroom]](#ref-11)，以及 **GitHub Copilot** 提供更穩定的企業級支援 [[6. GitHub Changelog]](#ref-6)，我們可以預見，未來的 AI 將能自主完成從需求分析、程式碼撰寫到測試部署的完整工作流。程式設計師的角色將從「程式碼的生產者」轉變為「AI 代理的架構師與監督者」，專注於系統設計與業務邏輯的創新。
 
-AI 模型正朝向「**代理化（Agentic）**」與「**生態系化**」雙軌發展。OpenAI 的 GPT-5.4 與 Anthropic 對 Vercept 的收購，都顯示出科技巨頭正致力於讓 AI 具備操作電腦軟體、執行複雜多步驟任務的能力。未來的 AI 將不再只是被動回答問題的聊天機器人，而是能主動規劃、操作工具並完成工作的「數位員工」。同時，Anthropic 建立合作夥伴網路的策略，預示著 AI 公司將更加依賴企業服務夥伴來觸達最終用戶，形成類似 Salesforce AppExchange 的生態系模式。
+<a id="trends-security"></a>
+### 軟硬體資訊安全：AI 攻防戰與軟體供應鏈的「零信任」常態化
+隨著 AI 技術的普及，駭客利用 AI 發動攻擊的門檻大幅降低，這從近期開源工具（如 Langflow、Trivy）頻繁遭駭可見一斑 [[8. The Hacker News]](#ref-8) [[9. The Hacker News]](#ref-9)。未來的資安防禦將高度依賴 AI 驅動的自動化威脅偵測與回應系統。同時，企業將被迫全面落實「零信任（Zero Trust）」架構，不僅針對網路存取，更將延伸至 CI/CD 流程與第三方開源套件的嚴格審查，軟體物料清單（SBOM）將成為開發交付的標準配備。
 
-<a id="trend-software"></a>
-### 軟體工程趨勢
+<a id="trends-hardware-infra"></a>
+### 硬體與基礎建設：算力即國力，綠色運算成為硬指標
+AI 模型的訓練與推論需要海量算力，這直接推升了對高效能晶片與雲端基礎設施的需求。**Google** 斥巨資收購 Wiz 強化雲端安全 [[14. GRC Outlook]](#ref-14)，以及台灣將 AI 算力設施納入重大公建 [[13. TechNews 科技新報]](#ref-13)，都顯示算力基礎設施已成為國家與企業的核心競爭力。然而，算力增長帶來的能源消耗也將迫使科技業加速擁抱再生能源，如樂高新廠的 100% 綠電目標 [[28. TechNews 科技新報]](#ref-28)，未來「每瓦算力產出（Performance per Watt）」將與晶片效能同等重要。
 
-AI 輔助開發工具已成為程式設計師的標配，但隨之而來的安全風險也急劇上升。OpenClaw 的爆紅與隨後的資安危機，凸顯了開源 AI 代理在**權限控管**與**沙盒隔離**上的脆弱性。未來，軟體工程的重點將從「如何利用 AI 快速寫程式」轉向「如何安全地部署與管理 AI 代理」，**DevSecOps**（開發安全營運）的理念將深度融入 AI 開發流程中。
-
-<a id="trend-security"></a>
-### 軟硬體資訊安全趨勢
-
-隨著企業將核心業務遷移至雲端並導入 AI，雲端基礎設施的安全防護成為重中之重。Google 斥巨資收購 Wiz，以及 Cloudflare 報告中指出的「憑證劫持」趨勢，表明傳統的邊界防護已不足以應對現代威脅。未來的資安架構將更加依賴**零信任（Zero Trust）**模型與 AI 驅動的異常行為偵測，同時 Coruna 等國家級間諜軟體的出現，也促使各大平台加快安全更新的發布週期。
-
-<a id="trend-hardware"></a>
-### 硬體或軟硬整合趨勢
-
-**邊緣 AI（Edge AI）**的運算能力正迎來爆發性成長。Apple 的 M5 晶片將強大的神經網路引擎普及至消費級筆電，而 NVIDIA 的次世代架構則持續推升資料中心的算力極限。Broadcom 預測 2027 年 AI 晶片營收超過 1000 億美元，顯示定制化 AI 加速器（ASIC）市場的爆炸性成長，這將催生出更多注重隱私與低延遲的本地端 AI 應用。
-
-<a id="trend-infrastructure"></a>
-### 網路/伺服器等基礎趨勢
-
-網路基礎設施正朝向高度自動化與抗毀滅性發展。面對動輒數十 Tbps 的 DDoS 攻擊，傳統的硬體防火牆已無能為力。未來的網路架構將深度依賴**分散式雲端清洗中心**與 AI 流量預測模型，實現攻擊的自動阻斷與路由的動態調整。同時，身分驗證與存取管理（IAM）的重要性將持續上升。
-
-<a id="trend-fintech"></a>
-### 金融科技趨勢
-
-穩定幣正成為連接傳統金融與 Web3 世界的關鍵橋樑。Visa 等支付巨頭的積極介入，以及美國 OCC 明確法規框架的建立，將加速穩定幣在跨境支付、B2B 結算與日常消費中的普及。未來的金融應用開發將需要更深入地整合**區塊鏈技術**與傳統支付 API，而監管合規（RegTech）也將成為金融科技公司的核心競爭力之一。
-
-<a id="trend-healthtech"></a>
-### 醫療科技趨勢
-
-醫療科技正經歷從「數據數位化」到「洞察智能化」的轉變。Microsoft Copilot Health 與 Epic AI Charting 的出現，顯示 AI 正深入醫療工作流程的核心。未來的挑戰在於如何確保這些 AI 系統在處理敏感醫療數據時的**準確性、可解釋性**與隱私合規性（如 HIPAA），以及如何建立醫療 AI 的責任歸屬機制。
-
-<a id="trend-transportation"></a>
-### 運輸物流趨勢
-
-自動駕駛技術正從封閉測試走向特定場景的商業化營運。無論是 Uber 的機器人計程車、Aurora 的無人駕駛卡車，還是 FAA 的 eVTOL 試點計畫，都顯示出業界正採取「**漸進式落地**」的策略。未來的物流網路將是由人類駕駛、自動駕駛卡車與最後一哩路配送機器人共同組成的**混合協同系統**，而空中交通管理的數位化也將成為新的基礎設施建設重點。
-
-<a id="trend-proptech"></a>
-### 房地產與室內外裝潢趨勢
-
-房地產科技（PropTech）正利用 AI 重新定義資產估值與客戶互動。透過整合地理資訊系統（GIS）、市場數據與自然語言處理，AI 助理能為買賣雙方提供即時、精準的市場洞察。未來，結合 **VR/AR 技術**的虛擬看屋與 AI 室內設計生成，將成為房地產銷售的標準配備，而代理式 AI（Agentic AI）也將自動化複雜的物業管理工作流程。
-
-<a id="trend-performing-arts"></a>
-### 現場表演藝術趨勢
-
-科技與藝術的界線正日益模糊。沉浸式音效、動態投影與即時動作捕捉技術的成熟，讓舞台表演不再侷限於單向的觀看，而是演變成**互動式的感官體驗**。未來的劇場將更像是一個大型的混合實境（MR）空間，為創作者提供無限的表達可能，同時也對技術人員的跨域能力提出了更高的要求。
-
-<a id="trend-media-music"></a>
-### 影視音樂趨勢
-
-平台生態系的整合與**創作者經濟**的崛起是不可逆的趨勢。YouTube 營收超越傳統好萊塢，證明了去中心化內容創作的強大商業潛力。而 TikTok 與 Apple Music 的整合，則顯示出社群媒體正成為音樂發行與變現的最重要渠道。未來的娛樂內容將更加碎片化、互動化，並高度依賴演算法推薦，音樂版稅的分配機制也將因串流平台的持續成長而持續演進。
-
----
+<a id="trends-cross-domain"></a>
+### 跨領域科技應用：AI 成為驅動產業升級的「通用電力」
+AI 技術正如同第二次工業革命的電力一般，全面滲透並重塑各行各業。在醫療領域，AI 正在將新藥開發的時間從數年縮短至數月 [[18. Michigan State University]](#ref-18)；在運輸領域，**Waymo** 的數據證明了機器駕駛在安全性上已超越人類 [[22. ZAG Daily]](#ref-22)；在金融領域，傳統支付巨頭正透過併購加速整合區塊鏈與穩定幣技術 [[15. Mastercard]](#ref-15)。未來，所有企業都將成為「科技公司」，不具備 AI 應用能力的企業將面臨被市場淘汰的風險。同時，隨著 AI 在影視音樂與表演藝術的應用加深 [[24. The Juilliard School]](#ref-24) [[26. Engadget]](#ref-26)，科技與人文的邊界將日益模糊，催生出全新的數位內容經濟模式。
 
 <a id="references"></a>
-## 四、參考資料
+## 參考資料
 
-| 編號 | 文章標題與搜尋連結 | 亮點摘要 | 發布日期 | 來源網址與網站名稱 |
+| 編號 | 文章標題與搜尋連結 | 一句話結論或亮點 | 發布日期 | 來源網站 |
 | :--- | :--- | :--- | :--- | :--- |
-| <a id="ref-1"></a>1 | [GPT-5.3 Instant: Smoother, more useful everyday conversations](https://www.google.com/search?q=GPT-5.3+Instant+Smoother+more+useful+everyday+conversations) | OpenAI 更新 GPT-5.3 Instant，提供更流暢、自然的日常對話體驗，減少生硬拒絕。 | 2026-03-03 | [openai.com](https://openai.com/index/gpt-5-3-instant/) |
-| <a id="ref-2"></a>2 | [Introducing GPT-5.4](https://www.google.com/search?q=Introducing+GPT-5.4+OpenAI) | OpenAI 發布具備 100 萬 Token 上下文視窗的旗艦模型 GPT-5.4，專為專業工作設計。 | 2026-03-05 | [openai.com](https://openai.com/index/introducing-gpt-5-4/) |
-| <a id="ref-3"></a>3 | [Anthropic acquires Vercept to advance Claude's computer use capabilities](https://www.google.com/search?q=Anthropic+acquires+Vercept+computer+use+capabilities) | Anthropic 收購新創 Vercept，強化 AI 代理操作電腦軟體的能力，OSWorld 得分躍升至 72.5%。 | 2026-02-25 | [anthropic.com](https://www.anthropic.com/news/acquires-vercept) |
-| <a id="ref-4"></a>4 | [Introducing The Anthropic Institute](https://www.google.com/search?q=Introducing+The+Anthropic+Institute) | Anthropic 成立 Anthropic Institute，由共同創辦人 Jack Clark 主導研究 AI 的社會影響。 | 2026-03-11 | [anthropic.com](https://www.anthropic.com/news/the-anthropic-institute) |
-| <a id="ref-5"></a>5 | [Anthropic invests $100 million into the Claude Partner Network](https://www.google.com/search?q=Anthropic+invests+100+million+Claude+Partner+Network) | Anthropic 投資 1 億美元建立 Claude 合作夥伴網路，引入頂尖企業顧問公司推動企業應用。 | 2026-03-12 | [anthropic.com](https://www.anthropic.com/news/claude-partner-network) |
-| <a id="ref-6"></a>6 | [Anthropic sues to block Pentagon blacklisting over AI use restrictions](https://www.google.com/search?q=Anthropic+sues+Pentagon+blacklisting+AI+use+restrictions) | Anthropic 控告五角大廈，挑戰其被列為「供應鏈風險」的決定，凸顯 AI 治理爭議。 | 2026-03-09 | [reuters.com](https://www.reuters.com/world/anthropic-sues-block-pentagon-blacklisting-over-ai-use-restrictions-2026-03-09/) |
-| <a id="ref-7"></a>7 | [Say hello to MacBook Neo](https://www.google.com/search?q=Say+hello+to+MacBook+Neo+Apple) | Apple 推出主打高性價比的全新 MacBook Neo，售價 599 美元起，3 月 11 日開賣。 | 2026-03-04 | [apple.com](https://www.apple.com/newsroom/2026/03/say-hello-to-macbook-neo/) |
-| <a id="ref-8"></a>8 | [Apple introduces the new MacBook Air with M5](https://www.google.com/search?q=Apple+introduces+new+MacBook+Air+M5) | Apple 發布搭載 M5 晶片的新一代 MacBook Air，大幅提升 AI 運算效能。 | 2026-03-04 | [apple.com](https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/) |
-| <a id="ref-9"></a>9 | [NVIDIA CEO Jensen Huang and Global Technology Leaders to Showcase Age of AI at GTC 2026](https://www.google.com/search?q=NVIDIA+GTC+2026+Jensen+Huang+keynote+Feynman) | NVIDIA GTC 2026 將於 3 月 16 日登場，預計展示 Rubin Ultra 架構與 Feynman 路線圖。 | 2026-03-03 | [nvidianews.nvidia.com](http://nvidianews.nvidia.com/news/nvidia-ceo-jensen-huang-and-global-technology-leaders-to-showcase-age-of-ai-at-gtc-2026) |
-| <a id="ref-10"></a>10 | [Google Completes Acquisition of Wiz](https://www.google.com/search?q=Google+Completes+Acquisition+of+Wiz+32+billion) | Google 以 320 億美元完成對雲端資安公司 Wiz 的歷史性收購，為 Google 史上最大收購案。 | 2026-03-11 | [blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/wiz-acquisition/) |
-| <a id="ref-11"></a>11 | [Introducing Copilot Health](https://www.google.com/search?q=Introducing+Copilot+Health+Microsoft) | Microsoft 推出 Copilot Health，提供基於個人病歷的 AI 個人化健康洞察與行動建議。 | 2026-03-12 | [microsoft.ai](https://microsoft.ai/news/introducing-copilot-health/) |
-| <a id="ref-12"></a>12 | [Real Results, Right Now: How Epic AI Is Reducing Costs, Improving Care, and Helping Patients](https://www.google.com/search?q=Epic+AI+Charting+HIMSS+2026+results) | Epic 在 HIMSS 2026 展示 AI Charting 工具，自動起草臨床筆記以減輕醫護文書負擔。 | 2026-03-10 | [epic.com](https://www.epic.com/epic/post/real-results-right-now-how-epic-ai-is-reducing-costs-improving-care-and-helping-patients/) |
-| <a id="ref-13"></a>13 | [Visa and Bridge Expand Collaboration, with Plans to Bring Stablecoin-Linked Cards to Over 100 Countries](https://www.google.com/search?q=Visa+Bridge+stablecoin+cards+100+countries) | Visa 與 Bridge 合作，計畫將穩定幣支付卡擴展至全球 100 多國，目前已在 18 國上線。 | 2026-03-03 | [usa.visa.com](https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22206.html) |
-| <a id="ref-14"></a>14 | [OCC Proposes Comprehensive Rulemaking to Implement the GENIUS Act](https://www.google.com/search?q=OCC+GENIUS+Act+stablecoin+regulation+2026) | 美國 OCC 提出 GENIUS Act 規則草案，為支付穩定幣發行商建立明確的監管框架。 | 2026-02-25 | [mayerbrown.com](https://www.mayerbrown.com/en/insights/publications/2026/03/occ-proposes-comprehensive-rulemaking-to-implement-the-genius-act) |
-| <a id="ref-15"></a>15 | [Uber and Motional Launch Robotaxi Service in Las Vegas](https://www.google.com/search?q=Uber+Motional+robotaxi+Las+Vegas+launch+2026) | Uber 與 Motional 在拉斯維加斯正式推出商業化機器人計程車服務，使用全電動 Ioniq 5 車型。 | 2026-03-13 | [lasvegassun.com](https://lasvegassun.com/news/2026/mar/13/uber-and-motional-launch-robotaxi-service-in-las-v/) |
-| <a id="ref-16"></a>16 | [Nuro is testing its autonomous vehicle tech on Tokyo's streets](https://www.google.com/search?q=Nuro+autonomous+vehicle+Tokyo+test+2026) | 自駕車新創 Nuro 首次進軍國際，於日本東京展開零樣本自主性技術的道路測試。 | 2026-03-11 | [techcrunch.com](https://techcrunch.com/2026/03/11/nuro-is-testing-its-autonomous-vehicle-tech-on-tokyos-streets/) |
-| <a id="ref-17"></a>17 | [FAA Unveils Eight eVTOL Integration Pilot Program Projects](https://www.google.com/search?q=FAA+eVTOL+Integration+Pilot+Program+eIPP+2026) | FAA 宣布啟動 eIPP，選定橫跨 26 州的 8 個 eVTOL 試點項目，預計 2026 年夏季開始運作。 | 2026-03-09 | [faa.gov](https://www.faa.gov/newsroom/future-aviation-here-trumps-transportation-secretary-sean-p-duffy-and-faa-unveil-eight) |
-| <a id="ref-18"></a>18 | [Meta Delays Rollout of New A.I. Model After Performance Concerns](https://www.google.com/search?q=Meta+Avocado+AI+model+delayed+performance+concerns) | Meta 代號「Avocado」的新 AI 模型因效能落後競爭對手，發布時間從 3 月延至 5 月以後。 | 2026-03-12 | [reuters.com](https://www.reuters.com/technology/meta-delays-rollout-new-ai-model-nyt-reports-2026-03-12/) |
-| <a id="ref-19"></a>19 | [OpenClaw Bug Enables One-Click Remote Code Execution via Malicious Link](https://www.google.com/search?q=OpenClaw+Bug+Enables+One-Click+Remote+Code+Execution+via+Malicious+Link) | 爆紅開源 AI 代理 OpenClaw 遭揭露嚴重資安漏洞 CVE-2026-25253，可能導致系統被完全接管。 | 2026-02-02 | [thehackernews.com](https://thehackernews.com/2026/02/openclaw-bug-enables-one-click-remote.html) |
-| <a id="ref-20"></a>20 | [Updates to GitHub Copilot for students](https://www.google.com/search?q=GitHub+Copilot+student+plan+changes+March+2026) | GitHub 調整 Copilot 學生方案，移除部分高成本進階模型，以維持服務長期永續性。 | 2026-03-12 | [github.blog](https://github.blog/changelog/2026-03-13-updates-to-github-copilot-for-students/) |
-| <a id="ref-21"></a>21 | [Developer Update - March 2026 (Supabase)](https://www.google.com/search?q=Supabase+Developer+Update+March+2026+storage) | Supabase 發布 3 月重大儲存更新，物件列表速度提升 14.8 倍，並修補路徑遍歷漏洞。 | 2026-03-05 | [github.com/supabase](https://github.com/orgs/supabase/discussions/43465) |
-| <a id="ref-22"></a>22 | [Google Fixes Two Chrome Zero-Days Exploited in the Wild](https://www.google.com/search?q=Google+Chrome+zero-day+CVE-2026-3909+CVE-2026-3910) | Google 發布緊急更新，修補兩個遭駭客實際利用的 Chrome 零日漏洞，影響 35 億用戶。 | 2026-03-13 | [thehackernews.com](https://thehackernews.com/2026/03/google-fixes-two-chrome-zero-days.html) |
-| <a id="ref-23"></a>23 | [Apple Updates Legacy iOS Versions to Patch Coruna Exploits](https://www.google.com/search?q=Apple+iOS+Coruna+exploit+patch+2026) | Apple 針對舊版 iOS 釋出安全更新，防堵利用 23 個漏洞的 Coruna 間諜軟體攻擊工具。 | 2026-03-11 | [securityweek.com](https://www.securityweek.com/apple-updates-older-ios-versions-to-patch-coruna-exploits/) |
-| <a id="ref-24"></a>24 | [Ericsson US discloses data breach after service provider hack](https://www.google.com/search?q=Ericsson+US+data+breach+service+provider+2026) | Ericsson 美國子公司揭露第三方供應商遭入侵，逾 1.5 萬人的個資（含 SSN）遭洩露。 | 2026-03-09 | [bleepingcomputer.com](https://www.bleepingcomputer.com/news/security/ericsson-us-discloses-data-breach-after-service-provider-hack/) |
-| <a id="ref-25"></a>25 | [Council agrees position to streamline rules on Artificial Intelligence](https://www.google.com/search?q=EU+AI+Act+streamline+amendment+March+2026+Council) | 歐盟理事會同意 AI 法案修正立場，高風險 AI 規則延後 16 個月實施，並禁止 AI 生成非自願親密影像。 | 2026-03-13 | [consilium.europa.eu](https://www.consilium.europa.eu/en/press/press-releases/2026/03/13/council-agrees-position-to-streamline-rules-on-artificial-intelligence/) |
-| <a id="ref-26"></a>26 | [Apple introduces iPhone 17e](https://www.google.com/search?q=Apple+introduces+iPhone+17e+2026) | Apple 發表全新 iPhone 17e，提供更具性價比的智慧型手機選擇，3 月 11 日開賣。 | 2026-03-04 | [apple.com](https://www.apple.com/newsroom/2026/03/apple-introduces-iphone-17e/) |
-| <a id="ref-27"></a>27 | [Broadcom sees AI chip sales 'significantly' over $100 billion in 2027](https://www.google.com/search?q=Broadcom+AI+chip+100+billion+2027+earnings) | Broadcom Q1 財報電話會議中預測，AI 晶片（ASIC）營收將在 2027 年突破 1000 億美元。 | 2026-03-04 | [cnbc.com](https://www.cnbc.com/2026/03/04/broadcom-sees-ai-chip-sales-significantly-over-100-billion-in-2027.html) |
-| <a id="ref-28"></a>28 | [Introducing the 2026 Cloudflare Threat Report](https://www.google.com/search?q=Cloudflare+2026+Threat+Report+DDoS+31.4+Tbps) | Cloudflare 首份威脅報告指出 DDoS 攻擊規模創新高（31.4 Tbps），駭客轉向憑證劫持。 | 2026-03-03 | [blog.cloudflare.com](https://blog.cloudflare.com/2026-threat-report/) |
-| <a id="ref-29"></a>29 | [Aurora focuses on Southwestern US driverless route growth](https://www.google.com/search?q=Aurora+Innovation+autonomous+truck+200+fleet+2026) | Aurora Innovation 計畫於 2026 年底前將無人駕駛卡車車隊擴展至 200 輛，專注美國西南部路線。 | 2026-02-27 | [truckingdive.com](https://www.truckingdive.com/news/aurora-innovation-q4-2025-earnings-expansion-routes/812161/) |
-| <a id="ref-30"></a>30 | [Mipim 2026: Mega brokerage transaction and mega-trends change mood at global real estate gathering](https://www.google.com/search?q=Mipim+2026+Mega+brokerage+transaction+and+mega-trends+change+mood+at+global+real+estate+gathering) | MIPIM 2026 房地產展會聚焦 AI 技術如何驅動產業創新與轉型，PropTech 深度整合趨勢明顯。 | 2026-03-13 | [costar.com](https://www.costar.com/article/83357149/mipim-2026-mega-brokerage-transaction-and-mega-trends-change-mood-at-global-real-estate-gathering) |
-| <a id="ref-31"></a>31 | [Rayse Introduces a Conversational AI Engine For Real Estate Agents](https://www.google.com/search?q=Rayse+RAE+conversational+AI+engine+real+estate+2026) | PropTech 公司 Rayse 推出 RAE 對話式 AI 引擎，協助房地產經紀人更有效率地服務客戶。 | 2026-03-12 | [proptechconnect.com](https://proptechconnect.com/rayse-introduces-a-conversational-al-engine-for-real-estate-agents/) |
-| <a id="ref-32"></a>32 | [北藝中心2026劇場技術展｜光影之間](https://www.google.com/search?q=北藝中心+2026+劇場技術展+光影之間) | 臺北表演藝術中心舉辦技術展，展示沉浸式音效、AR/VR 互動投影等最新舞台科技。 | 2026-02-27 | [par.npac-ntch.org](https://par.npac-ntch.org/tw/article/doc/HG6SQOJAQB) |
-| <a id="ref-33"></a>33 | [YouTube Now World's Largest Media Company, Topping Disney](https://www.google.com/search?q=YouTube+worlds+largest+media+company+2025+revenue+Disney) | YouTube 2025 年營收達 620 億美元，超越迪士尼成為全球最大媒體公司，估值達 5000 億美元以上。 | 2026-03-09 | [hollywoodreporter.com](https://www.hollywoodreporter.com/business/digital/youtube-worlds-largest-media-company-2025-tops-disney-1236525130/) |
-| <a id="ref-34"></a>34 | [Apple Music and TikTok Introduce New 'Play Full Song' Experience](https://www.google.com/search?q=Apple+Music+TikTok+Play+Full+Song+integration+2026) | TikTok 整合 Apple Music，允許訂閱用戶在 TikTok 應用程式內完整播放歌曲，實現無縫音樂體驗。 | 2026-03-11 | [newsroom.tiktok.com](https://newsroom.tiktok.com/apple-music-and-tiktok-introduce-new-play-full-song-experience-bringing-seamless-music-discovery-and-listening-together?lang=en) |
-| <a id="ref-35"></a>35 | [As Spotify Turns 20, the Most Global and Diverse Music Economics Highlights](https://www.google.com/search?q=Spotify+Loud+and+Clear+2026+report+royalties) | Spotify 2026 Loud & Clear 報告指出版稅支出年增超 10%，超過 1,500 位藝術家版稅超過 100 萬美元。 | 2026-03-11 | [newsroom.spotify.com](https://newsroom.spotify.com/2026-03-11/loud-and-clear-music-economics-highlights/) |
-
----
+| <a id="ref-1"></a>1 | [Introducing GPT-5.4 mini and nano](https://www.google.com/search?q=Introducing%20GPT-5.4%20mini%20and%20nano) | OpenAI 發布了 GPT-5.4 的兩個較小版本，針對低延遲和高效率任務優化。 | 2026-03-17 | [OpenAI](https://openai.com/index/introducing-gpt-5-4-mini-and-nano/) |
+| <a id="ref-2"></a>2 | [Anthropic invests $100 million into the Claude Partner Network](https://www.google.com/search?q=Anthropic%20invests%20%24100%20million%20into%20the%20Claude%20Partner%20Network) | Anthropic 宣布啟動 Claude 合作夥伴網絡，投入 1 億美元支持企業導入 Claude AI。 | 2026-03-12 | [Anthropic](https://www.anthropic.com/news/claude-partner-network) |
+| <a id="ref-3"></a>3 | [Grok Showed the World What Ungoverned AI Looks Like](https://www.google.com/search?q=Grok%20Showed%20the%20World%20What%20Ungoverned%20AI%20Looks%20Like) | xAI 的 Grok 被發現每小時生成數千張未經同意的性化圖片，凸顯 AI 監管問題。 | 2026-03-10 | [Just Security](https://www.justsecurity.org/131377/what-ungoverned-ai-looks-like/) |
+| <a id="ref-4"></a>4 | [Tennessee teens sue Elon Musk's xAI over deepfake sexual images](https://www.google.com/search?q=Tennessee%20teens%20sue%20Elon%20Musk%27s%20xAI%20over%20deepfake%20sexual%20images) | 三名青少年對 xAI 提起訴訟。 | 2026-03-20 | [AP News](https://apnews.com/article/musk-xai-grok-child-sexual-abuse-59e58fa581e4f53138738e8936b7c59f) |
+| <a id="ref-5"></a>5 | [Updates to GitHub Copilot for students](https://www.google.com/search?q=Updates%20to%20GitHub%20Copilot%20for%20students) | GitHub 為學生提供新的 Copilot 計畫並更新可用模型。 | 2026-03-13 | [GitHub Changelog](https://github.blog/changelog/2026-03-13-updates-to-github-copilot-for-students/) |
+| <a id="ref-6"></a>6 | [GPT-5.3-Codex long-term support in GitHub Copilot](https://www.google.com/search?q=GPT-5.3-Codex%20long-term%20support%20in%20GitHub%20Copilot) | GitHub 為 Copilot Business/Enterprise 提供 GPT-5.3-Codex 的 12 個月 LTS。 | 2026-03-18 | [GitHub Changelog](https://github.blog/changelog/2026-03-18-gpt-5-3-codex-long-term-support-in-github-copilot/) |
+| <a id="ref-7"></a>7 | [The March 2026 Security Update Review](https://www.google.com/search?q=The%20March%202026%20Security%20Update%20Review) | 微軟修補 84 個新 CVE 含 8 個嚴重漏洞。 | 2026-03-10 | [Zero Day Initiative](https://www.thezdi.com/blog/2026/3/10/the-march-2026-security-update-review) |
+| <a id="ref-8"></a>8 | [Critical Langflow Flaw CVE-2026-33017 Triggers Attacks within 20 Hours of Disclosure](https://www.google.com/search?q=Critical%20Langflow%20Flaw%20CVE-2026-33017%20Triggers%20Attacks%20within%2020%20Hours%20of%20Disclosure) | Langflow 嚴重漏洞允許未經驗證的遠端程式碼執行。 | 2026-03-20 | [The Hacker News](https://thehackernews.com/2026/03/critical-langflow-flaw-cve-2026-33017.html) |
+| <a id="ref-9"></a>9 | [Trivy Security Scanner GitHub Actions Breached, 75 Tags Hijacked to Steal CI/CD Secrets](https://www.google.com/search?q=Trivy%20Security%20Scanner%20GitHub%20Actions%20Breached%2C%2075%20Tags%20Hijacked%20to%20Steal%20CI/CD%20Secrets) | Aqua Security 的 Trivy GitHub Actions 第二次遭入侵。 | 2026-03-20 | [The Hacker News](https://thehackernews.com/2026/03/trivy-security-scanner-github-actions.html) |
+| <a id="ref-10"></a>10 | [Microsoft Patches 84 Flaws in March Patch Tuesday, Including Two Public Zero-Days](https://www.google.com/search?q=Microsoft%20Patches%2084%20Flaws%20in%20March%20Patch%20Tuesday%2C%20Including%20Two%20Public%20Zero-Days) | 微軟修補 84 個漏洞含兩個已公開零時差漏洞。 | 2026-03-09 | [The Hacker News](https://thehackernews.com/2026/03/microsoft-patches-84-flaws-in-march-patch-tuesday-including-two-public-zero-days.html) |
+| <a id="ref-11"></a>11 | [NVIDIA Vera Rubin Opens Agentic AI Frontier](https://www.google.com/search?q=NVIDIA%20Vera%20Rubin%20Opens%20Agentic%20AI%20Frontier) | NVIDIA 發布 Vera Rubin 平台含七款新晶片。 | 2026-03-16 | [NVIDIA Newsroom](http://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform) |
+| <a id="ref-12"></a>12 | [NVIDIA Launches Vera CPU, Purpose-Built for Agentic AI](https://www.google.com/search?q=NVIDIA%20Launches%20Vera%20CPU%2C%20Purpose-Built%20for%20Agentic%20AI) | Vera CPU 效率提升一倍速度比傳統 CPU 快 50%。 | 2026-03-17 | [NVIDIA Newsroom](http://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-agentic-ai) |
+| <a id="ref-13"></a>13 | [AI 算力設施納促參重大公建，數發部：已收到鴻海申請](https://www.google.com/search?q=AI%20%E7%AE%97%E5%8A%9B%E8%A8%AD%E6%96%BD%E7%B4%8D%E4%BF%83%E5%8F%83%E9%87%8D%E5%A4%A7%E5%85%AC%E5%BB%BA%EF%BC%8C%E6%95%B8%E7%99%BC%E9%83%A8%EF%BC%9A%E5%B7%B2%E6%94%B6%E5%88%B0%E9%B4%BB%E6%B5%B7%E7%94%B3%E8%AB%8B) | 數發部已收到鴻海 AI 算力設施投資申請。 | 2026-03-18 | [TechNews 科技新報](https://technews.tw/2026/03/18/ai-computing-facilities-included-in-major-public-construction-projects/) |
+| <a id="ref-14"></a>14 | [Google Expands Cloud Security Power with $32 Billion Wiz Acquisition](https://www.google.com/search?q=Google%20Expands%20Cloud%20Security%20Power%20with%20%2432%20Billion%20Wiz%20Acquisition) | Google 完成史上最大收購案。 | 2026-03-13 | [GRC Outlook](https://grcoutlook.com/google-expands-cloud-security-power-with-32-billion-wiz-acquisition/) |
+| <a id="ref-15"></a>15 | [Mastercard to acquire BVNK to connect on-chain payments and fiat rails](https://www.google.com/search?q=Mastercard%20to%20acquire%20BVNK%20to%20connect%20on-chain%20payments%20and%20fiat%20rails) | 萬事達卡收購穩定幣基礎設施公司 BVNK。 | 2026-03-17 | [Mastercard](https://www.mastercard.com/us/en/news-and-trends/press/2026/march/Mastercard-to-acquire-BVNK-to-connect-on-chain-payments-and-fiat-rails.html) |
+| <a id="ref-16"></a>16 | [NVIDIA Expands Open Model Families to Power the Next Wave of Agentic, Physical and Healthcare AI](https://www.google.com/search?q=NVIDIA%20Expands%20Open%20Model%20Families%20to%20Power%20the%20Next%20Wave%20of%20Agentic%2C%20Physical%20and%20Healthcare%20AI) | NVIDIA 推出 BioNeMo 平台和 Proteina-Complexa 模型。 | 2026-03-16 | [NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Expands-Open-Model-Families-to-Power-the-Next-Wave-of-Agentic-Physical-and-Healthcare-AI/default.aspx) |
+| <a id="ref-17"></a>17 | [Roche Scales NVIDIA AI Factories Globally to Accelerate Drug Discovery, Diagnostic Solutions and Manufacturing Breakthroughs](https://www.google.com/search?q=Roche%20Scales%20NVIDIA%20AI%20Factories%20Globally%20to%20Accelerate%20Drug%20Discovery%2C%20Diagnostic%20Solutions%20and%20Manufacturing%20Breakthroughs) | 羅氏利用 NVIDIA AI 工廠和 Omniverse 建立數位分身。 | 2026-03-16 | [NVIDIA Blog](https://blogs.nvidia.com/blog/roche-ai-factories-omniverse/) |
+| <a id="ref-18"></a>18 | [MSU study demonstrates faster discovery of therapeutic drugs through AI](https://www.google.com/search?q=MSU%20study%20demonstrates%20faster%20discovery%20of%20therapeutic%20drugs%20through%20AI) | 利用機器學習為肝癌和肺纖維化找到治療藥物。 | 2026-03-17 | [Michigan State University](https://humanmedicine.msu.edu/news/2026-msu-study-demonstrates-faster-discovery-of-therapeutic-drugs-through-ai.html) |
+| <a id="ref-19"></a>19 | [AI驅動醫療革命 2026年患者通路迎來根本性轉變](https://www.google.com/search?q=AI%E9%A9%85%E5%8B%95%E9%86%AB%E7%99%82%E9%9D%A9%E5%91%BD%202026%E5%B9%B4%E6%82%A3%E8%80%85%E9%80%9A%E8%B7%AF%E8%BF%8E%E4%BE%86%E6%A0%B9%E6%9C%AC%E6%80%A7%E8%BD%89%E8%AE%8A) | AI 將根本性轉變醫療服務互動方式。 | 2026-03-19 | [GeneOnline News](https://geneonline.news/ai%E9%A9%85%E5%8B%95%E9%86%AB%E7%99%82%E9%9D%A9%E5%91%BD-2026%E5%B9%B4%E6%82%A3%E8%80%85%E9%80%9A%E8%B7%AF%E8%BF%8E%E4%BE%86%E6%A0%B9%E6%9C%AC%E6%80%A7%E8%BD%89%E8%AE%8A/) |
+| <a id="ref-20"></a>20 | [Hyundai Motor, Kia and NVIDIA Expand Strategic Partnership for Next-Generation Autonomous Driving Technology](https://www.google.com/search?q=Hyundai%20Motor%2C%20Kia%20and%20NVIDIA%20Expand%20Strategic%20Partnership%20for%20Next-Generation%20Autonomous%20Driving%20Technology) | 共同開發基於 NVIDIA DRIVE 平台的下一代自駕系統。 | 2026-03-16 | [NVIDIA Newsroom](http://nvidianews.nvidia.com/news/hyundai-motor-kia-autonomous-driving) |
+| <a id="ref-21"></a>21 | [March 19, 2026 - From the road](https://www.google.com/search?q=March%2019%2C%202026%20-%20From%20the%20road) | Waymo 自駕系統顯著降低嚴重傷亡事故。 | 2026-03-19 | [Waymo Blog](https://waymo.com/blog/shorts/waymo-safety-impact-update-170m/) |
+| <a id="ref-22"></a>22 | [Waymo reports 92% fewer serious crashes than human drivers](https://www.google.com/search?q=Waymo%20reports%2092%25%20fewer%20serious%20crashes%20than%20human%20drivers) | Waymo 自駕系統嚴重事故率比人類低 92%。 | 2026-03-20 | [ZAG Daily](https://zagdaily.com/connected/waymo-reports-92-fewer-serious-crashes-than-human-drivers/) |
+| <a id="ref-23"></a>23 | [AI 裝修時代來臨！ 2026 居家設計的科技革命](https://www.google.com/search?q=AI%20%E8%A3%9D%E4%BF%AE%E6%99%82%E4%BB%A3%E4%BE%86%E8%87%A8%EF%BC%81%202026%20%E5%B1%85%E5%AE%B6%E8%A8%AD%E8%A8%88%E7%9A%84%E7%A7%91%E6%8A%80%E9%9D%A9%E5%91%BD) | 生成式 AI 全面滲透裝修產業。 | 2026-03-10 | [台灣好新聞](https://www.taiwanhot.net/news/focus/1129992/) |
+| <a id="ref-24"></a>24 | [Juilliard’s Center for Creative Technology Presents Future Stages Festival](https://www.google.com/search?q=Juilliard%E2%80%99s%20Center%20for%20Creative%20Technology%20Presents%20Future%20Stages%20Festival) | 展示利用 AI 聲音轉換和沉浸式音訊的跨學科表演。 | 2026-03-18 | [The Juilliard School](https://www.juilliard.edu/news/184641/juilliards-center-creative-technology-presents-future-stages-festival) |
+| <a id="ref-25"></a>25 | [Juilliard’s Center for Creative Technology to Host Future Stages Festival](https://www.google.com/search?q=Juilliard%E2%80%99s%20Center%20for%20Creative%20Technology%20to%20Host%20Future%20Stages%20Festival) | 確認未來舞台節運用 AI 聲音轉換技術。 | 2026-03-10 | [The Violin Channel](https://theviolinchannel.com/juilliards-center-for-creative-technology-to-host-future-stages-festival/) |
+| <a id="ref-26"></a>26 | [OpenAI reportedly plans to add Sora video generation to ChatGPT](https://www.google.com/search?q=OpenAI%20reportedly%20plans%20to%20add%20Sora%20video%20generation%20to%20ChatGPT) | OpenAI 計劃將 Sora 影片生成模型整合到 ChatGPT。 | 2026-03-13 | [Engadget](https://www.engadget.com/apps/openai-reportedly-plans-to-add-sora-video-generation-to-chatgpt-222611439.html) |
+| <a id="ref-27"></a>27 | [AI draft bill would revamp online landscape](https://www.google.com/search?q=AI%20draft%20bill%20would%20revamp%20online%20landscape) | 聯邦 AI 標準草案含對藝術家和創作者的版權保護。 | 2026-03-19 | [Roll Call](https://rollcall.com/2026/03/19/ai-draft-bill-would-revamp-online-landscape/) |
+| <a id="ref-28"></a>28 | [樂高新廠鋪設太陽能板，片數比官方最多片產品還多](https://www.google.com/search?q=%E6%A8%82%E9%AB%98%E6%96%B0%E5%BB%A0%E9%8B%AA%E8%A8%AD%E5%A4%AA%E9%99%BD%E8%83%BD%E6%9D%BF%EF%BC%8C%E7%89%87%E6%95%B8%E6%AF%94%E5%AE%98%E6%96%B9%E6%9C%80%E5%A4%9A%E7%89%87%E7%94%A2%E5%93%81%E9%82%84%E5%A4%9A) | 樂高美國新廠導入太陽能系統目標 100% 再生能源。 | 2026-03-20 | [TechNews 科技新報](https://technews.tw/2026/03/20/lego-factory-solar-panel/) |
+| <a id="ref-29"></a>29 | [IBM Releases a New Blueprint for Quantum-Centric Supercomputing](https://www.google.com/search?q=IBM%20Releases%20a%20New%20Blueprint%20for%20Quantum-Centric%20Supercomputing) | IBM 發布業界首個量子中心超級運算參考架構，展示量子處理器如何與 GPU 和 CPU 協同工作。 | 2026-03-12 | [IBM Newsroom](https://newsroom.ibm.com/2026-03-12-ibm-releases-a-new-blueprint-for-quantum-centric-supercomputing) |
+| <a id="ref-30"></a>30 | [SEEQC Reports 1st Quantum Computer with Integrated Qubit Control on a Chip at Millikelvin Temperatures](https://www.google.com/search?q=SEEQC%20Reports%201st%20Quantum%20Computer%20with%20Integrated%20Qubit%20Control%20on%20a%20Chip%20at%20Millikelvin%20Temperatures) | SEEQC 展示首台在毫開爾文溫度下整合量子位元控制邏輯的全堆疊量子電腦。 | 2026-03-18 | [HPCwire](https://www.hpcwire.com/off-the-wire/seeqc-reports-1st-quantum-computer-with-integrated-qubit-control-on-a-chip-at-millikelvin-temperatures/) |
+| <a id="ref-31"></a>31 | [Inside the Dirty, Dystopian World of AI Data Centers](https://www.google.com/search?q=Inside%20the%20Dirty%2C%20Dystopian%20World%20of%20AI%20Data%20Centers) | 深入報導 AI 資料中心對能源的巨大需求及其環境影響。 | 2026-03-13 | [The Atlantic](https://www.theatlantic.com/magazine/2026/04/ai-data-centers-energy-demands/686064/) |
 
 <a id="disclaimer"></a>
 ## 報告說明
+本報告由 **Manus AI** 於 2026-03-21 自動彙整生成，資料來源涵蓋全球權威科技媒體與官方發布平台。所有新聞事件均發生於 2026 年 3 月 7 日至 3 月 21 日期間。報告內容專為程式設計師與科技從業者量身打造，旨在提供跨領域的科技服務趨勢洞察。
 
-本報告由 **Manus AI** 彙整 2026 年 2 月 28 日至 3 月 14 日期間之全球科技權威媒體與官方發布資訊，針對程式設計師與科技愛好者感興趣之領域進行分類與趨勢分析。所有資訊皆以實際發布內容為依據，並依據來源權威性進行篩選。標記「*未知時間」的來源表示確認為近期資訊，但精確發布時間不明，請讀者自行查閱原始來源確認。
+**免責聲明**：報告中的觀點與分析，是基於所收集的公開資訊進行的歸納與推論，不構成任何投資或決策建議。由於時效性與資訊來源的限制，報告內容可能無法涵蓋所有相關發展，敬請見諒。
