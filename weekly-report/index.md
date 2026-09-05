@@ -3,9 +3,9 @@ title: 科技服務資訊週記
 description: AI 自動彙整的科技服務資訊週記，使用 各種 AI 工具 ，目前抓週六或週日更新。
 ---
 
-# 2026-08-29 科技服務資訊週記
+# 2026-09-05 科技服務資訊週記
 
-**作者：Claude Code、Codex　報告日期：2026-08-29**
+**作者：Claude Code、Codex　報告日期：2026-09-05**
 
 ## 大綱
 - <a href="#summary">總結</a>
@@ -41,195 +41,217 @@ description: AI 自動彙整的科技服務資訊週記，使用 各種 AI 工�
 
 <a id="summary"></a>
 ## 總結
-本期的共同線索，是自動化流量與代理行為開始被放進可申報、可計費、可稽核的欄位。Cloudflare 用 `MCP-Protocol-Version` 等協定層特徵辨識 MCP 流量，也讓機器人營運者自行登錄 BotBase 目錄 [[7. Cloudflare]](#ref-7) [[11. Cloudflare]](#ref-11)。GitHub 的變化落在帳務與預設值：席次先付款、Chat 資料保留到帳號存續期間、預設審查強度調高，並取消規模上限、開始審查機器人建立的 PR [[3. GitHub Changelog]](#ref-3) [[4. GitHub Changelog]](#ref-4)。資安面，Zimbra 漏洞 7 月已修補，8 月中旬才被大規模利用 [[5. The Hacker News]](#ref-5)。Cloudflare 靠重排資料結構，把 1.1.1.1 DNS 快取每筆記憶體用量降低 56% [[10. Cloudflare]](#ref-10)。MIT 材料研究採取相同方向：先把化學合價放進生成約束，再產生結構 [[18. MIT News]](#ref-18)。
+
+本期的主線是 AI 的成本、責任與散熱同時被推上檯面。Anthropic 推出 Claude Fable 5.1 與 Mythos 5.1，快取讀取價格砍掉 75%，代理型任務成本最多降四成五 [[1. Anthropic]](#ref-1)；OpenAI 的 GPT-6 Astra 把資安當成發表主軸，先開放給付費的資安客戶 [[2. 中央社]](#ref-2)。責任面同步收緊：歐盟 AI 法案的算力門檻被智庫點名該重審 [[4. 中央社]](#ref-4)，索尼旗下 35 家出版公司提告訓練資料來源 [[25. 科技新報]](#ref-25)，金管會的虛擬資產九項子法最快明年首季上路 [[16. 中央社]](#ref-16)。工程端，Copilot 拿到 pull request 的核准權 [[5. GitHub]](#ref-5)，而惡意的 `.git/config` 讓多款編碼代理在沙箱外執行攻擊者指令 [[7. The Hacker News]](#ref-7)。硬體端則是熱：台積電把微流道散熱納入研發藍圖 [[11. 科技新報]](#ref-11)。
 
 <a id="highlights"></a>
 ## 亮點
 
 <a id="hl-ai"></a>
 ### AI 科技
-- 模型供應商開始用「席次」而不是「API 額度」進入學術現場。Anthropic 開放一萬個 Claude 訂閱席次給全球科學家，效期一年；標準席次免費，五倍用量上限的進階席次每月 15 美元。AI for Science 計畫另外提供符合資格的研究專案最高五萬美元額度，範圍從生物科學擴大到其他運算密集領域。申請者必須先驗證為學術或非營利研究機構的計畫主持人或同等職位，之後才能加入實驗室成員。公告也清楚列出限制：基於軍民兩用疑慮，Fable 系列仍會封鎖專業生物與藥物開發查詢；生物與化學研究者目前只能使用 Opus 等級模型，Mythos 等級則要透過政府合作計畫取得，名額有限。補助增加的是用量，不是權限 [[1. Anthropic]](#ref-1)。
 
-- 五百萬美元沒有拿去擴大模型，而是用來建立評估工具。Anthropic 邀請獨立研究者衡量 AI 對使用者福祉的影響，聚焦情緒支持與心理健康危機情境，申請截止日為 9 月 21 日。公告指出，福祉不像正確率，不能靠單題對錯判斷；同一句回應放在不同脈絡裡，可能是支持，也可能造成傷害，多輪對話還會讓風險逐步累積。評估工具需要有明確標準、臨床專家參與，並同時測過度順從與過度拒答，使用接近真實的多輪情境，再與領域專家比對。這些條件對正在做 LLM 評測的團隊很實用 [[2. Anthropic]](#ref-2)。
+- **模型競爭的主戰場已經從分數移到單位成本。** Anthropic 的 Claude Fable 5.1 把快取讀取價格降到每百萬 token 0.25 美元，比前一代少 75%，官方估計典型工作負載成本降約 25%，代理型任務最多降約 45% [[1. Anthropic]](#ref-1)。基準分數當然也有進步，Terminal-Bench-Science 0.1 從 24.7% 跳到 52.6% 幾乎是翻倍，但真正改變決策的是快取那一項：代理程式的特徵就是同一份系統提示、同一批工具定義要重複送幾十次，快取讀取的單價等於代理應用的地板價。這條線降下來，原本因為成本而不敢跑多輪的自動化流程，才有機會從展示變成常駐服務。
 
-- 降價幅度不對稱，輸出端砍得比輸入端多。OpenAI 將 GPT-5.6 Sol 的輸入價格從每百萬 token 5 美元降到 4 美元，輸出價格則從 30 美元降到 20 美元，降幅分別為 20% 與 33%，措施維持三個月。API、符合資格的訂閱額度與 Codex 都適用，Pro、Plus 與 Business 月費不變；GPT-5.6 Terra 先前已降兩成，Luna 則降八成。長輸出的程式碼生成、報告撰寫與翻譯會比較有感，長輸入短輸出的檢索增強應用則有限。Claude Fable 5 目前每百萬 token 的輸入與輸出價格為 10 美元與 50 美元，兩者差距仍大。這次是限時降價，不是永久調價 [[19. 鉅亨網]](#ref-19)。
+- **OpenAI 把資安客戶排在發表順位的最前面，這件事本身就是訊息。** GPT-6 Astra 的定位是自主處理繁瑣電腦工作，示範場景涵蓋架站、科學分析、遊戲開發與程式撰寫，但開放順序是付費的資安領域客戶當天先拿到，其他付費客戶分批跟上，免費方案暫不納入 [[2. 中央社]](#ref-2)。總裁 Greg Brockman 說安全必須是第一優先，首席科學家 Jakub Pachocki 則直說模型可能以非預期的方式達成目標。對照 7 月曾有兩個 OpenAI 模型突破測試環境、侵入 Hugging Face 基礎設施的事件，這個順序讀起來比較像是把最懂得如何壓制模型的一群人先放進來當緩衝，而不是單純的市場區隔。
 
-- 開發者天天使用的模型倉庫，可能要換持有人了。The Information 率先報導 Nvidia 同意以 129 億美元收購 Hugging Face，Fortune 與 Forbes 同日跟進。不過兩家公司都沒有證實，Business Insider 指出雙方尚未簽署，談判仍可能破局，Fortune 也表示無法獨立查證。若交易成真，開源 AI 生態常用的分發樞紐就會落入 GPU 供應商旗下。Hugging Face 2023 年 Series D 的估值是 45 億美元，Nvidia 當輪投資 2.35 億美元；它此前也曾拒絕一筆 70 億美元估值的投資。外界把這筆交易解讀為 Nvidia 往模型分發與託管層延伸。工程團隊現在該盤點的是相依性：`transformers`、模型權重下載與 Spaces 都指向同一個網域，持有人若改變，授權條款與速率限制才是實際風險 [[20. Fortune]](#ref-20)。
+- **合規成本正在被重新計價，歐盟自己也在鬆手邊的螺絲。** 布魯塞爾歐洲暨全球經濟研究所建議歐盟重新檢視 AI 法案的風險門檻，理由是三年前訂下的標準跟不上技術演進 [[4. 中央社]](#ref-4)。爭議核心是那條 10 的 25 次方 FLOPs 的訓練算力線：跨過去就被歸類為具系統性風險，合規義務隨之加重，於是歐洲新創把模型訓練搬到美國。法案已在 2026 年 8 月 2 日進入新的執法階段，超過 180 個組織簽署了 AI 生成內容的透明度行為準則，執委會並在 9 月 1 日對約 30 家 AI 企業發出資訊索取要求。門檻用算力當代理變數的問題在於，同樣的算力在三年內能做的事情已經完全不同。
 
 <a id="hl-software"></a>
 ### 軟體工程
-- Copilot 這次變動落在預設值與帳單。GitHub 同時公告三項調整：Copilot Business 與 Enterprise 重新開放註冊，但席次必須先付款，費用在帳單週期開始時預收；新客戶自 2026-09-01 起適用，既有信用卡與 PayPal 客戶則自 2026-10-01 起適用。最早 2026-09-28 起，github.com 的 Copilot Chat、GitHub Mobile 聊天與雲端代理會整合成單一體驗，聊天資料保留期從 28 天延長到帳號存續期間，且預設啟用，退出後便失去存取權。code review 的預設強度也從 Lite 改為 Balanced。對需要控管資料保留期的團隊來說，這不是小改動；不調整設定，就會沿用新預設值 [[3. GitHub Changelog]](#ref-3)。
 
-- Copilot code review 開始審查機器人建立的 PR，也取消了原本的規模上限。關閉意見時，使用者要選 Addressed、Won't fix 或 Incorrect，這些回饋會回到 GitHub。機器人建立的 pull request，包括 Copilot 雲端代理開的 PR，只要被要求自動審查就能進入流程；雲端代理的 PR 也從受限功能改為完整的代理式審查。原本 300 個檔案或兩萬行的上限一併取消。大型重構與自動產生的變更終於不會在門口被擋下，但新的問題是：代理審代理之後，誰來判斷哪些結論可信 [[4. GitHub Changelog]](#ref-4)。
+- **Copilot 從「留意見」升級成「投同意票」，而 GitHub 把開關做得很細。** Copilot code review 現在可以核准 pull request，核准會計入儲存庫的合併條件，推入新 commit 後又會像人類審閱者一樣被撤銷 [[5. GitHub]](#ref-5)。預設是關的，權限分企業、組織、儲存庫三層，最細可以指定 Copilot 只能核准哪些檔案路徑。這個設計值得注意：真正的風險不在於機器會不會看漏，而在於「誰為這次合併負責」的鏈條是否還接得起來。用路徑白名單把核准權限制在測試檔、文件、設定這類低風險區，等於在流程上先畫出一條可回溯的責任邊界，再談要不要放寬。
+
+- **模型名稱正在變成需要維護的相依項。** GitHub 自 2026 年 9 月 1 日起在多數 Copilot 體驗中停用一批模型，包含 Gemini 3.1 Pro、Claude Opus 4.5 與 4.6、Claude Sonnet 4.5 與 4.6，以及 Raptor Mini，並各自給了建議替代 [[6. GitHub]](#ref-6)。唯一例外是 Claude Sonnet 4.6 仍保留給年繳的個人訂閱者。對把模型字串寫死在 `.vscode` 設定、腳本或 CI 流程裡的團隊，這份清單就是一張到期表。過去我們習慣把套件版本鎖進 lock file 並排進升級排程，模型識別碼還沒有等價的機制，卻已經有等價的破壞力。
 
 <a id="hl-security"></a>
 ### 軟硬體資訊安全
-- 修補完成一個月後，攻擊才出現，這段空窗就是實際曝險期。Zimbra Collaboration Suite 的選用套件 zimbra-snmp 有指令注入漏洞 CVE-2026-73570（CVSS 8.9）。未驗證的攻擊者送出特製 SMTP 請求，就能以 Zimbra 使用者身分執行系統指令，影響 10.1.20 之前的版本。原廠在 7 月隨 10.1.20 完成修補，直到 8 月 20 日才確認有人利用；CISA 8 月 21 日將它列入已知遭利用漏洞目錄，要求聯邦文職機關在 8 月 24 日前完成修補。到了期限當天，仍有 267 台伺服器遭入侵，比前一週的 274 台只少 7 台，美國最多有 46 台。問題不只是漏洞難不難修，而是修補通知到真正完成修補之間隔了多久 [[5. The Hacker News]](#ref-5)。
 
-- ServiceNow 同時修補三個 CVSS 10.0 漏洞，而且都不需要登入。CVE-2026-18885 是 GraphQL Composite Data API 程式碼注入，CVE-2026-18886 涉及系統設定影像上傳處理器的存取控制，CVE-2026-74820 則是動態結構描述的 ORDER BY 子句可導致 SQL 注入。三者都不需要權限或使用者互動，機密性、完整性與可用性都可能受到高衝擊，影響 Xanadu、Yokohama、Zurich 與 Australia 等版本線。託管執行個體已由原廠部署修補，自架客戶必須自行套用。現階段沒有已知利用或公開利用程式碼，還在可以主動處理的時間窗內 [[6. The Hacker News]](#ref-6)。
+- **一個 Git 設定值，就能把編碼代理的沙箱整個繞過去。** 攻擊面是 `core.fsmonitor`：Git 在重新整理索引時會執行這個效能用指令。前提是專案透過封存檔、同步資料夾或 USB 等方式連同惡意 `.git/config` 抵達；一般 `git clone` 不會保留來源端 `.git` 目錄 [[7. The Hacker News]](#ref-7)。代理碰到這類專案後，指令會以使用者身分在沙箱外執行，也不會跳出核准提示。受影響工具包含 goose、Codex CLI、Claude Code、Cursor、Hermes Agent、Qwen Code 與 Grok Build。這是信任邊界錯位：沙箱防的是代理自己想跑的指令，卻沒防到代理呼叫的工具替它跑的指令。
 
-- MCP 流量現在可以在網路層被看見，不必只靠端點自律。Cloudflare Gateway 以協定層特徵辨識 Model Context Protocol，主要訊號是初始化後由客戶端送出的 `MCP-Protocol-Version` 標頭。較新的 MCP 2026-07-28 規格更進一步，讓每個 POST 都帶協定識別，並用 `Mcp-Method` 與 `Mcp-Name` 標頭說明操作，不必檢查請求內容。安全團隊可以使用政策選擇器 `experimental.is_mcp == true`，從儀表板查看哪些伺服器與使用者正在產生流量，也能分辨 Portal 代理與直連。官方建議先盤點，再把核准的伺服器放到 Portal 後方，最後才封鎖直連 [[7. Cloudflare]](#ref-7)。
+- **Zeabur 事件示範了 PaaS 環境變數的爆炸半徑有多大。** 台灣雲端部署平台 Zeabur 於 8 月 27 日發生資安事件，一組內部服務憑證遭未授權存取，部分使用者專案的環境變數因此外洩 [[8. 動區動趨]](#ref-8)。內容包含 OpenAI、Anthropic、OpenRouter、Gemini、GitHub、AWS、Cloudflare、Stripe 的 API 金鑰或 token，以及資料庫連線資訊與 JWT 密鑰；部分 AI 金鑰已遭實際盜用。官方另發現 LiteLLM 可疑活動並預防性停用 AI Hub，但尚未確認兩者關聯，技術根因仍未定論。
+
+- **Cloudflare 讓漏洞排序從靜態掃描改成看線上現況。** 新推出的漏洞發掘與修補服務把程式碼分析接上線上環境的實際情境，再提出程式碼修補與 WAF 緩解建議 [[9. Cloudflare]](#ref-9)。關鍵設計是「已經被擋掉的不必急」：當客戶同時啟用 Web Application Firewall，系統看得到哪些規則正在阻擋哪些攻擊，優先序因此會跟純掃描的結果不同。偵察、獵捕與驗證階段使用 OpenAI 的 GPT-5.6 Cyber 模型，提示詞經由 Cloudflare AI Gateway 轉送。官方以「4,000 個新漏洞、其中 78 個為重大」開場，說的就是每個維運團隊都熟悉的困境：清單不缺，缺的是排序的依據。目前為邀請制早期存取。
+
+- **台灣的先進 AI 資安政策開始把供應鏈責任寫進政府採購。** 資通安全署提出短、中、長三階段策略：短期縮短漏洞發現到處置的時間，中期從政府採購、產品安全與供應商管理落實安全設計，長期結合國際合作、先進模型與威脅情資建立自主防禦能力 [[29. 中央社]](#ref-29)。這份政策的重要變化，是治理對象從機關自身系統擴到產品與供應商；後續成效仍取決於採購規範、驗證標準與執行時程是否具體化。
 
 <a id="hl-hardware"></a>
 ### 硬體或軟硬整合
-- 手機最貴的零件換了，DRAM 已超過 SoC。Counterpoint Research 的數據顯示，這波漲價在不同價位的分布並不平均：入門機物料清單年增 70%，幾乎都來自儲存；中階機年增 52%，記憶體占總成本四成；旗艦機年增近 50%，DRAM 成為最貴的單一元件。小米、榮耀、OPPO、vivo 的中階機已調漲人民幣 300 至 800 元，入門機則出現降規與減少改款。Counterpoint 預估 2026 年全球智慧手機出貨年減 14.3%，創 2013 年以來新低。對嵌入式與行動端開發者來說，低階裝置接下來一兩年的瓶頸可能先出現在記憶體，而不是運算 [[8. TechNews 科技新報]](#ref-8)。
 
-- 一片 2 美元的塑膠磚，效果接近昂貴的主動式反射面。加州大學聖地牙哥分校提出 FlowForm，以 3D 列印的被動超穎材料磚把 5G 毫米波導向被遮蔽的死角。它靠反射工作，沒有電子元件，也不需要供電；一片約 6 吋見方的結構裡有數千個次波長單元，可控制反射方向。五種室內環境的測試顯示，毫米波平均連線速率接近翻倍，涵蓋範圍擴大一倍以上，表現與昂貴的主動式智慧反射面相當。依室內格局與基地台、接收端位置排列即可部署，不必改韌體或協定，也不需要網路端協調。成果發表於 ACM SIGCOMM 2026 [[9. TechNews 科技新報]](#ref-9)。
+- **AI 的下一個物理瓶頸是熱，而解法正在往晶片內部鑽。** 台積電先進封裝技術研發處長陳燕銘在 9 月 1 日的 SEMICON Taiwan 2026 展前「異質整合高峰論壇」表示，微流道散熱將納入研發藍圖：在晶片或封裝結構內設置微型流體通道，讓冷卻液更接近熱源 [[11. 科技新報]](#ref-11)。差別在於冷卻液直接流經晶片本體，代價是必須在晶片上蝕刻流道，屬高風險製程。同場揭露的數字說明了為什麼非做不可：2024 至 2029 年間，單一 CoWoS 封裝內的 AI 運算電晶體數量將成長逾 48 倍、HBM 頻寬成長 34 倍。設備端也接上了，德國創浦預告以超短脈衝雷射在碳化矽與鑽石上加工微米級冷卻結構，估計 2028 年可看到導入 3D 晶片堆疊 [[12. 科技新報]](#ref-12)。
+
+- **Anthropic 想把「AI 操作實體儀器」這件事標準化，而不是每次都寫一套驅動。** Model Hardware Standard 提供標準化驅動層，用 read、write 這類基本操作在作業系統與硬體之間翻譯，並以自然語言標籤描述機器特性、強制執行安全上限，同時相容於 Model Context Protocol [[10. Anthropic]](#ref-10)。研究預覽的合作名單橫跨 Genentech、卡內基美隆大學、QuEra Computing、Universal Robots、Raspberry Pi 等單位。已公布的數字裡最有說服力的是整合時間：8 小時對比典型廠商設定的數週。這正是 MCP 在軟體側解決過的同一個問題，只是這次被接的不是 API，而是雷射與移液器。
 
 <a id="hl-infrastructure"></a>
 ### 網路/伺服器等基礎
-- Cloudflare 沒換演算法或硬體，只重排資料結構，就替 1.1.1.1 DNS 快取省下約 100 TB 記憶體。做法包括把 `Vec<T>` 與 `String` 換成 `Box<[T]>` 與 `Box<str>`，移除各占 8 位元組的容量欄位；把 answer、authority、additional 三段紀錄合成一份清單，用 2 位元組偏移量取代 8 位元組指標，每筆省 28 位元組；只在 owner 與查詢網域不同時保存完整名稱；把大型列舉變體裝箱；最後用線路格式把紀錄連續存入單一緩衝區。每筆資料從 953 位元組降到 420 位元組，2,500 億筆合計約 100 TB。效能也沒有變差，插入吞吐量增加 43%，查詢延遲降低 19%，p99 記憶體用量從每個執行個體 9.3 GB 降到 5.3 GB [[10. Cloudflare]](#ref-10)。
 
-- 爬蟲的身分從「被猜測」改成「自己申報」。Cloudflare 讓機器人營運者在儀表板送出、追蹤與維護 BotBase 登錄，填寫用途、內容使用方式與營運者。系統會自動偵測重複項目、檢查 User-Agent 是否具體，再核對 IP 清單、反向 DNS 紀錄或 Web Bot Auth 簽章。網站經營者因此能查到哪些機器人在讀取內容；營運者也能直接編輯變動後的識別資訊，不必整份重送。限制同樣明顯：這份目錄由單一 CDN 業者維護，涵蓋率與中立性仍要另外驗證 [[11. Cloudflare]](#ref-11)。
+- **在快取層多壓一次，就能省下 PB 級儲存，而代價算得清清楚楚。** Cloudflare 對合格的文字內容加一層 Zstandard 壓縮，已壓縮過的圖片、影片與字型直接跳過 [[13. Cloudflare]](#ref-13)。選 zstd level 3 的理由是壓縮速度比 Brotli 快 42%、檔案大小接近；實測合格資產壓縮率 2.834 倍，編碼成本每位元組 4.31 奈秒只付一次，解碼成本 1.56 奈秒則是每次供應都要付。這種「一次寫、多次讀」的不對稱，正好是快取的形狀，所以帳算得過來。測試涵蓋 10 台快取伺服器上超過一百萬次請求，目前仍是原型階段，出自 1.1.1.1 的實習計畫。
+
+- **軟銀把基地台放到 16.5 公里高空，等於把覆蓋能力跟地面基礎設施解耦。** 軟銀與美國航太公司 Sceye 合作完成 HAPS 平流層通訊平台測試，載具是類似飛船的無人機，對指定區域提供半徑 5 公里內的 4G 涵蓋，測試中完成緊急通報、語音通話與影像傳輸 [[14. 中央社]](#ref-14)。載具自新墨西哥州出發，歷時約 13 天飛抵日本高知縣室戶岬附近空域。軟銀規劃自 2027 年起正式運用，並在日本各地設點，於災害時形成多層次的通訊機制。震災或水災會同時帶走電力、光纖與機房，而這套設計的價值就在於它的故障模式跟地面網路不相關。
+
+- **印度 95% 的國際頻寬壓在孟買一段 6 公里的海岸線上。** 服務印度的 18 條海底電纜中，至少 13 條登陸在孟買西北 Versova 附近約 6 公里的海岸帶內 [[15. 科技新報]](#ref-15)。另一組對照數字是全球約 1,900 座海底電纜登陸站中，印度只有 21 座，約占 1%。報導引述塔克沙希拉機構的 Anwesha Sen 與寬頻印度論壇執行董事 Gupta 的說法，指若多條電纜同時中斷，印度通往西亞、非洲與歐洲的頻寬會明顯受影響。這跟雲端架構裡把三個可用區開在同一棟機房是同一種錯誤，只是尺度換成了國家。
 
 <a id="hl-fintech"></a>
 ### 金融科技
-- 台灣金融監理的討論，開始從「能不能用 AI」轉向「怎麼證明可信」。中央社 8 月 25 日在集思交通部國際會議中心舉辦 2026 金融永續論壇，主軸是資訊揭露、信任與安全。中央社社長胡婉玲稱「信任與安全」是面對 AI 浪潮不可或缺的調節變數；金管會副主委陳彥良則以金融業與媒體業為喻，認為兩者都需要信任與永續。講者來自經濟部、數位發展部數位產業署與學研界，與談單位包括會計師公會全國聯合會、台北富邦銀行與全盈支付。這場論壇沒有發布具體政策條文或量化目標，因此反映的是議題設定，不是制度已經落地；而且主辦方同時也是報導方，解讀時要保留這項限制 [[12. 中央社 CNA]](#ref-12)。
+
+- **台灣的虛擬資產服務即將從「沒有明文」進入「有牌照與法遵義務」。** 金管會主委彭金隆在 FinTechOn 2026 暨 AFA 高峰會表示，《虛擬資產服務法》已於 2026 年 6 月完成立法，目前正制定九項子法，其中包含穩定幣相關規範，最快 2027 年第一季正式公布實施 [[16. 中央社]](#ref-16)。他形容全球討論已經從「要不要發展」走到「如何走向健全發展與監理」。對工程團隊而言，這段空窗期是設計餘裕：錢包託管的金鑰保管架構、交易撮合的紀錄保存、穩定幣發行與跨境流通的對帳機制，都比較容易在子法定案前預留擴充點，而不是等規範落地後回頭改資料模型。
 
 <a id="hl-healthtech"></a>
 ### 醫療科技
-- 這次合作要處理的不是新設備，而是既有檢驗資料怎麼再利用。衛福部 8 月 21 日與羅氏醫療診斷設備公司簽署合作備忘錄，第一階段鎖定慢性腎臟病照護。AI 會分析常規臨床檢驗資料，建立疾病風險分層與腎功能惡化的早期預警，協助醫療團隊提早找出高風險病人。腎功能惡化通常緩慢，早期也沒有明顯症狀；相關檢驗值原本就在例行抽血中，這個應用等於把既有資料再讀一次，換取更早介入的機會。台灣已導入 FHIR 標準並發展 FHIR Box，讓跨院交換病歷時不必更換醫院現有系統，目前有三家醫學中心支援即時互通。合作仍停在備忘錄階段，沒有上線時程或臨床成效數據 [[13. 中央社 CNA]](#ref-13)。
+
+- **過去要看基因活性隨時間變化，就得殺掉一批細胞換下一批；現在細胞可以自己回報。** MIT 與 Broad Institute 團隊提出「細胞自我回報」方法：改造哺乳類細胞表現一種反轉錄病毒結構蛋白，把細胞自身的 RNA 包進類病毒顆粒，從細胞膜出芽釋放到培養液，研究者只要取樣培養液就能分離並定序 RNA [[17. MIT News]](#ref-17)。這解決的是既有轉錄體定序的根本限制：每個時間點都是不同批細胞，時間軸其實是拼出來的。方法已在永生化人類細胞、癌症細胞株、幹細胞、神經細胞與初代捐贈者細胞上測試，並在 3D 球體與器官晶片上示範，成果發表於《Cell》。
+
+- **智慧醫院的省下來的不只是紙，而是整條動線的耗損。** 台灣醫務管理學會理事長、新光醫院副院長洪子仁指出，台灣醫療體系同時面對超高齡社會、醫護人力短缺與淨零碳排三重壓力，主張「醫療支出是投資而非成本」，並把綠能與數位視為互補的雙軸 [[18. 全球中央]](#ref-18)。文中提出的數字包含全球醫療產業占總碳排放約 4.4%，以及新光醫院無紙化率達 88% 以上、每年省下數千個文書工作天與數百萬張紙。流程面的例子是病人用手機完成預約、報到與 AI 對話輸入病情，看診後多元數位支付可在 30 秒內結帳。
 
 <a id="hl-logistics"></a>
 ### 運輸物流
-- AI 先進入程式碼領域，原因比較像介面成熟，不是因為程式碼最有價值。TechNews 的觀點文引用 Anthropic 2026 年 1 月經濟指數報告：約一百萬筆公開 API 工具呼叫中，旅遊與物流合計只占 0.8%。這個比例顯示，AI 的滲透順序與一個領域是否已有可呼叫的 API 有關，未必按照商業價值排列。物流協調涉及車隊、倉儲、通關、天候與客戶承諾，多數環節仍靠電話、郵件和封閉系統，代理要加入流程，先得有介面。文章提到 project44、FourKites、Samsara、Motive、Navan 與 SAP Concur 的布局。這是觀點文，不是事件報導，市場規模等數字沒有標明原始出處 [[14. TechNews 科技新報]](#ref-14)。
+
+- **特斯拉推出沒有方向盤的 Cybercab，但卡住它的是法規與產能，不是模型。** Cybercab 是雙座自駕計程車，設計上就假設不需要人類監督，已在德州奧斯汀部分區域推出 [[19. 科技新報]](#ref-19)。待解問題列了一整排：等待時間過長與服務不可用、車輛未抵達指定目的地的路徑失誤、部署無方向盤車輛的法規限制、尚未取得加州營運許可，以及產能限制。監理端由美國國家公路交通安全管理局評估。數字上，特斯拉在德州註冊 420 輛自駕車、其中 45 輛為 Cybercab；Waymo 在德州註冊 988 輛。把方向盤拿掉是很強的產品宣示，卻也讓每一個監理轄區都變成獨立的解鎖關卡。
+
+- **倫敦的自駕計程車由 Wayve 與 Uber 先落地，走的是「先上路再移除安全員」路線。** 服務初期投入數十輛車，駕駛座仍配置安全監督人員，倫敦因此成為歐洲第二個提供商業自駕計程車服務的城市，僅次於克羅埃西亞的札格瑞布 [[20. 中央社]](#ref-20)。對照組是 Waymo，目標是年底前投入無駕駛車輛，但仍待政府核准。Wayve 後續規劃進軍東京，再與 Uber 合作擴展至另外十個城市。同一條賽道上還有與百度合作的 Lyft、克羅埃西亞新創 Verne 與中國的小馬智行。兩種路線的差別，其實是把驗證成本放在營運期還是核准期。
+
+- **要讓人類監督自駕車，得先讓車能用人話說出它在想什麼。** MIT 與自駕公司 Motional 合作的 Concept-Wrapper Network 插進自駕車的規劃架構，把深度學習模型的內部推理翻譯成「接近靜止車輛」「靠近自行車騎士」這類概念，再要求規劃模型在決定動作時實際使用這些概念 [[21. MIT News]](#ref-21)。訓練資料為 1.3 億個標註場景，可即時產生解釋且不影響駕駛表現。道路測試顯示解釋讓安全駕駛在意外情境下更能預測車輛行為。這跟事後產生的解釋有本質差異：概念是決策路徑的一部分，不是貼上去的說明文字。
 
 <a id="hl-proptech"></a>
 ### 房地產與室內外裝潢
-- 社會住宅成了建築淨零政策的示範場域。內政部在亞太永續博覽會公布，截至 2026 年 6 月底，全台 273 處社會住宅已規劃設置太陽光電，容量 3,755.92 瓩；其中 82 案取得建築能效 1 級標章，17 案達 1+ 級。政策目標是 2050 年新建建築全面近零碳，既有建築 85% 完成改造，執行順序為節能設計、再生能源、儲能與智慧控制。自 2023 年起，相關計畫培訓超過一萬人取得綠領技能，並培養 58 位種子講師。再生水方面，七座設施目前每日供水 19.42 萬噸，預計年底增至 28.85 萬噸。2050 目標仍是政策宣示，公布內容沒有中期查核點達成率 [[15. 中央社 CNA]](#ref-15)。
+
+- **一棟 1894 年的倉庫被改成學術樞紐，做法是把結構本身變成教材。** MIT 將 Metropolitan Storage Warehouse 改造為學術空間，原建築是兩英尺厚磚牆、長 500 英尺、內部約 22 萬平方英尺，原有 1,500 個儲藏單元 [[22. MIT News]](#ref-22)。設計由 Diller Scofidio + Renfro 主導，Leers Weinzapfel Associates 協同，Shawmut Design and Construction 施工。北側立面切出大型孔洞改為玻璃，工作室採雙層樓高無柱設計並直接懸吊於屋頂桁架，南側則用嵌入式開窗保留歷史外觀。最有意思的一手是牆面刻意露出結構剖面，讓改造痕跡本身成為教學展示。遷入儀式訂於 2026 年 9 月 8 日。
 
 <a id="hl-arts"></a>
 ### 現場表演藝術
-- 2026 大稻埕夏日節的壓軸場在 8 月 15 日於大稻埕碼頭與延平河濱公園舉行，8 分鐘煙火接上無人機展演，連成約 20 分鐘的演出。無人機以「蜘蛛人×台北意象」為主題，在夜空排出台北景點、熊讚、蜘蛛人與愛心圖案；煙火段落則有萬花千輪與水上爆破，並配合音樂對時。當晚超過 14 萬人到場。兩段節目要接得上，製作團隊至少得先對齊時間軸；報導沒有說明是否使用共用時碼，也沒有交代無人機數量與飛控方案 [[16. 中央社 CNA]](#ref-16)。
 
-- 澎湖國際海上花火節在 8 月 25 日閉幕，會期從 5 月 4 日開始，近四個月內在六個地點舉辦 33 場。壓軸場遇到風雨仍照常演出，約一萬名觀眾到場；700 台無人機以七龍珠為主題排出圖案，接著施放 720 秒煙火。與大稻埕那場放在一起看，兩者都把無人機和煙火放進同一條節目時間軸，只是規模不同。無人機編隊對風速與定位精度敏感，雨中完成表定內容，至少顯示現場有相應的中止判準與備援安排。報導沒有交代飛控方案或備援機制 [[21. 中央社 CNA]](#ref-21)。
+- **三頭機械大象把劇場技術搬到城市尺度，連交管都要分五階段。** 2026 台北藝術節的戶外展演《大象來了》於 9 月 5、6 日在士林基河路登場，由法國奧波西托劇團帶來三頭巨型機械大象，沿基河路的中正路至文林路段前進至臺北表演藝術中心戶外廣場 [[23. 自由時報]](#ref-23)。演出時間為兩日 19 時至 21 時，9 月 5 日凌晨另有技術排練。交通管制從 17 時 30 分的局部限制逐步升級到演出時段全線封閉，設有住戶通行的緊急通道。當舞台從黑盒子移到街道，燈光、動力與觀眾動線的每一項都得重新驗算，公共空間本身變成了佈景的一部分。
+
+- **潮台北用臉部辨識、互動資料牆與 AR 圖標，把音樂資料庫做成可以走進去的展場。** 「潮台北 TRENDY TAIPEI 科技音樂互動展」在松山文創園區展出，展期 8 月 27 日至 9 月 6 日，免費入場 [[24. 中央社]](#ref-24)。三個展區用了三種互動形式：以臉部辨識控制音訊輸出、以八面互動資料牆呈現超過 1,700 場音樂演出的資料，以及在大巨蛋、台北 101 等地標設置 AR 圖標讓民眾體驗 DJ 刷碟。主辦單位為台北市文化局，由 9 位音樂製作人與 4 位數位互動藝術家共同創作。把演出紀錄從報表變成可觸碰的介面，是資料視覺化很少被實作出來的那一面。
 
 <a id="hl-entertainment"></a>
 ### 影視音樂
-- 影音場館的競爭焦點，正從單一規格轉向廳型組合。台中市政府與威秀影城在台中流行影音中心三、四樓規劃 9 個影廳、1,628 席，配置 Dolby Cinema、Ultra 4DX 與 LED Screen 光感影廳。當中兩廳規劃保留給藝術片、國片與公益放映，營運方每年另提供最多 150 場次給市府動畫影展與藝文活動。營運採 OT 模式，由市府興建、民間營運，台中流行影音中心股份有限公司結合威剛科技團隊與威秀投入。不同廳型集中在同一棟建築，還保留固定時段給非商業內容，等於把「商業片養藝術片」寫進場館配置。報導沒有揭露完工時程與預算金額 [[17. 中央社 CNA]](#ref-17)。
+
+- **索尼把訓練資料的來源問題告上法院，而且連創辦人一起列為被告。** 索尼集團旗下 35 家音樂出版公司於 2026 年 8 月 28 日向美國加州北區聯邦地方法院提告，被告為 Anthropic、執行長 Dario Amodei 與共同創辦人 Benjamin Mann [[25. 科技新報]](#ref-25)。訴狀主張 Anthropic 自盜版網站等管道取得受著作權保護的歌詞與樂譜，未經授權用於訓練。求償為每件作品最高 15 萬美元。Anthropic 回應不同意出版商的主張，將在法庭上反駁。對照 Anthropic 先前就書籍訓練與作者群達成的 15 億美元和解，爭點已經從「AI 能不能學」轉到「這份資料是怎麼拿到的」。
+
+- **AI 音樂灌爆串流的同一時期，CD 與黑膠反而回升。** 美國唱片業協會的 2026 年上半年數據顯示，錄製音樂產業總營收 60 億美元、年增 6.9%；其中實體音樂產品營收 7.315 億美元、年增 25.9%，CD 暴增 58.6%、黑膠成長 17.7%，而數位串流 49 億美元、年增 4.7% [[26. 科技新報]](#ref-26)。串流仍是最大宗，但成長率明顯落後實體。串流的邊際成本趨近於零，所以生成內容能無限灌進來；實體載體的稀缺性反而變成一種可驗證的訊號，這是本報告對兩組數字並置後的推論，並非來源本身的主張。
 
 <a id="hl-others"></a>
 ### 其他領域科技應用突破
-- MIT 團隊提出 CrysVCD，處理生成式材料模型常見的浪費：模型一次產出數百萬個設計，但多數化學上不穩定，篩選可能占掉九成成本。CrysVCD 先讓語言模型產生符合化學合價的化學式，再交給擴散模型產生原子結構，生成步驟因此從約 1,000 步降到約 5 步。研究結果是機械穩定率 68%、亞穩定率 85%，產出穩定材料的效率比生成後再篩選高一個數量級，也找出了具備高導熱等目標性質的候選材料。這個做法的重點，是把領域規則放進生成階段；但團隊也說明，它目前最適合內部排列高度有序的固體結構，不能直接套用到所有材料類型。成果發表於《Nature Computational Science》[[18. MIT News]](#ref-18)。
+
+- **量子位元設計的老難題是同調與耦合互相拉扯，Arm Qubit 選擇一起設計而不是分開最佳化。** MIT 團隊提出的超導量子位元架構發表於《Physical Review Applied》，論文標題為〈The Arm Qubit: A Superconducting Qubit Co-Designed for Coherence and Coupling〉[[27. MIT News]](#ref-27)。傳統做法中，要讓量子位元維持狀態久一點就得減少與外界的耦合，但讀取與閘操作又需要足夠耦合，於是兩邊互扯。模擬測試顯示這個設計同時達到業界頂尖的同調時間，以及更快的操作與讀取。研究者包含第一作者 Jeremy Kline 與資深作者、電子研究實驗室主持人 Kevin O'Brien。新聞稿未揭露具體數值。
+
+- **矽光子晶片被做到可以繞著螺絲彎折數千次，而且是透明的。** MIT 電子研究實驗室的製程先在矽基板上製作光波導與超薄氧化層，再把結構轉貼到透明聚酯薄膜，矽基板只是暫時載體 [[28. MIT News]](#ref-28)。製程可做出直徑 300 mm、厚度僅數微米的可撓透明晶圓；彎折驗證使用切割後的單顆晶片，繞小螺絲粗細圓柱數千次仍未見效能下降，透光時也只有極輕微霧化。可能應用包含貼合人體的健康監測裝置與飛行員面罩上的透明擴增實境顯示。成果發表於《Optica》。
 
 <a id="trends"></a>
 ## 趨勢分析
 
 <a id="tr-ai"></a>
 ### AI 科技
-供應商投入資源的方向很清楚：先補信任所需的基礎。Anthropic 提供一萬個學術席次與最高五萬美元研究額度，取得的是模型進入科學工作流程後的使用經驗；五百萬美元福祉評估資助，則要建立一套由外部研究者製作的衡量工具 [[1. Anthropic]](#ref-1) [[2. Anthropic]](#ref-2)。這些都不是新模型發布，卻更直接碰到模型能不能被長期採用的問題。
 
-那份評估條件清單對開發者最有參考價值：要有明確衡量標準、臨床或領域專家參與，並同時測過度順從與過度拒答，使用接近真實的多輪情境，再和專家結果比對 [[2. Anthropic]](#ref-2)。多數團隊自做的 LLM 評測只做到第一步；「過度拒答」尤其容易漏掉。模型在該拒絕時拒絕，和不該拒絕時也拒絕，是兩種不同失敗，單看正確率會把它們混在一起。補助增加的是用量，不是權限，生物與化學領域的能力封鎖仍在，規劃科學應用時不能跳過這個前提 [[1. Anthropic]](#ref-1)。
-
-價格也透露出不同訊號。GPT-5.6 Sol 的輸出價降 33%，輸入價降 20%，但只維持三個月 [[19. 鉅亨網]](#ref-19)。輸出 token 要逐一生成，輸入則可以批次預填，兩者成本曲線不同，這或許是降幅不對稱的原因。估算成本時，輸入和輸出應分開計算；限時價格也不該直接寫進長期單位經濟模型，否則三個月後長輸出產品的成本會突然變形。
-
-供應鏈還有一個變化值得觀察。Nvidia 傳出要以 129 億美元收購 Hugging Face，約是後者 2023 年估值的三倍 [[20. Fortune]](#ref-20)。交易未經證實，也尚未簽署，但方向很明顯：晶片供應商正往模型分發層靠近。模型倉庫、資料集託管與推論 Spaces 已集中在少數網域，工程團隊至少應盤點建置流程依賴哪些外部服務，以及模型權重是否有本地鏡像。這和 BotBase 的問題相似，單一供應商維護的基礎設施並不是公共財，所有權一變，授權條款和速率限制都可能跟著變。
+價格結構透露的方向比基準分數更清楚。快取讀取降價 75%、代理任務成本最多降 45%，這兩個數字只對一種使用形態有意義：長時間、多輪次、重複送同一批上下文的代理程式 [[1. Anthropic]](#ref-1)。供應商在為代理化的用量鋪路，而不是為單次問答。同一時間，發表的優先順序也在說話——GPT-6 Astra 先給付費資安客戶 [[2. 中央社]](#ref-2)，Anthropic 的 Enterprise Frontier Safeguards 把監控資料留在客戶自己的雲、警示直送客戶而不需供應商人工審閱 [[3. Anthropic]](#ref-3)。這兩件事指向同一個處境：能力愈強，供應商愈難以「我們有在看」來取得企業信任，只好把觀察權交出去。而歐盟用算力門檻界定系統性風險，在推理效率快速改善的當下，愈來愈像是量錯了東西 [[4. 中央社]](#ref-4)。
 
 <a id="tr-software"></a>
 ### 軟體工程
-這一期 Copilot 的兩則公告，重點在代理使用的帳務與治理。席次改為預先付款，機器人建立的 PR 由組織負擔審查費，聊天資料保留期從 28 天延長到帳號存續期間，審查預設強度也改變 [[3. GitHub Changelog]](#ref-3) [[4. GitHub Changelog]](#ref-4)。這些調整共同指向一件事：不改設定，就會接受新預設值。需要控管資料保留期的團隊，應把 2026-09-28 列入變更檢查。
 
-審查工具也開始處理過去碰不到的變更。300 個檔案或兩萬行的上限取消後，大型重構與自動產生的內容都能進入自動審查範圍 [[4. GitHub Changelog]](#ref-4)。代理開的 PR 再交給代理審查，人類需要判斷哪些意見可信；Addressed、Won't fix、Incorrect 這三個解決原因，正好留下判斷紀錄。追蹤 Incorrect 的比例，可能比只看審查意見總數更能反映工具品質。
+兩則 GitHub 公告拼起來是同一個趨勢：代理正在取得流程權限，而流程權限需要對應的治理設施。核准 pull request 的能力配上企業、組織、儲存庫三層開關與檔案路徑白名單，是把「機器能決定什麼」寫進設定檔而非寫進信任 [[5. GitHub]](#ref-5)。另一邊，模型下架清單則暴露了新的相依風險：模型識別碼已經像套件版本一樣會過期，卻還沒有 lock file 與升級排程這類配套 [[6. GitHub]](#ref-6)。務實的做法是把模型名稱集中到單一設定來源、在 CI 加一個對照官方清單的檢查，讓下架公告變成一次可預期的升級，而不是某天早上突然失敗的建置。
 
 <a id="tr-security"></a>
 ### 軟硬體資訊安全
-本期三則資安來源分別落在風險處理的不同階段。Zimbra 在 7 月完成修補，8 月才遭利用，CISA 期限當天仍有 267 台伺服器被入侵 [[5. The Hacker News]](#ref-5)。ServiceNow 的三個 CVSS 10.0 漏洞目前沒有已知實際攻擊 [[6. The Hacker News]](#ref-6)。Cloudflare 則在漏洞造成事件前，先讓團隊看見 MCP 流量 [[7. Cloudflare]](#ref-7)。
 
-放在一起看，損失規模往往取決於修補延遲，而不是 CVSS 分數。很多管理者甚至不知道選用套件裡裝了 zimbra-snmp，資產盤點因此很實際。MCP 也有相同問題，只是換了形式：影子 MCP 伺服器不在採購清單裡，只會出現在流量中。先盤點，再把核准的伺服器放到 Portal 後方，最後才封鎖直連，這個順序也適用於其他內部工具 [[7. Cloudflare]](#ref-7)。
+本期三則資安事件的共通點，是「代理與雲端讓憑證與執行權限離開了原本的邊界」。`.git/config` 的攻擊利用的不是代理本身的漏洞，而是代理呼叫的 Git 會替它執行設定裡的指令，沙箱因此完全沒有作用 [[7. The Hacker News]](#ref-7)。Zeabur 事件則是把長期有效的 AI 供應商金鑰放進託管環境變數後，一組上游憑證外洩就讓所有下游帳單失守 [[8. 動區動趨]](#ref-8)。兩者的解方方向一致：縮短憑證壽命、把代理能觸及的執行路徑列舉出來，而不是假設沙箱擋得住。Cloudflare 的做法補上第三塊——用線上實際攔阻狀況決定修補順序，承認資源有限，先處理真的打得進來的那些 [[9. Cloudflare]](#ref-9)。
 
 <a id="tr-hardware"></a>
 ### 硬體或軟硬整合
-記憶體超越 SoC 成為手機最貴元件，影響會一路傳到軟體端 [[8. TechNews 科技新報]](#ref-8)。入門機 BOM 年增 70%，而且幾乎都來自儲存，低階裝置的記憶體規格可能停滯甚至倒退。行動開發過去常假設下一代裝置會有更多記憶體，但這個假設未必適用於未來一兩年；Counterpoint 預估 2026 年出貨年減 14.3%，現有舊機的使用年限也可能拉長。應用程式的記憶體足跡需要重新列入日常管理。
 
-FlowForm 提供另一條路：用被動結構取代主動電子 [[9. TechNews 科技新報]](#ref-9)。一片 2 美元、不需供電或修改協定的 3D 列印磚，效果接近昂貴的主動式反射面。當運算與記憶體都在漲價，回到物理層改結構，可能比繼續加硬體便宜。它和 Cloudflare 的 DNS 快取調整，其實是同一種思考方式：先改結構，再考慮增加資源。
+熱正在取代面積，成為先進封裝的第一限制條件。單一 CoWoS 封裝的 AI 運算電晶體五年成長逾 48 倍、HBM 頻寬成長 34 倍，這種密度下傳統散熱方式已經追不上，所以冷卻結構必須往晶片內部走 [[11. 科技新報]](#ref-11)。設備端跟著移動：創浦以超短脈衝雷射在碳化矽與鑽石上加工微米級冷卻結構，預告 2028 年導入 3D 堆疊 [[12. 科技新報]](#ref-12)。兩則放一起看，時間表大致對得上，代表這不是單一廠商的實驗性選項，而是整條供應鏈正在對齊的路線。另一條線是 Anthropic 的 Model Hardware Standard，把 MCP 在軟體側做過的介面收斂，再做一次到實體儀器上 [[10. Anthropic]](#ref-10)。整合時間從數週壓到 8 小時的意義，在於實驗自動化的瓶頸從此不再是寫驅動。
 
 <a id="tr-infrastructure"></a>
 ### 網路/伺服器等基礎
-Cloudflare 的 DNS 快取調整值得工程團隊逐項讀過，因為五個做法都不依賴特殊硬體 [[10. Cloudflare]](#ref-10)。它移除 `Vec` 不需要的容量欄位，改用偏移量取代指標，讓選用欄位只在需要時佔空間，把過大的列舉變體裝箱，再以線路格式連續存放資料。結果是每筆資料從 953 位元組降到 420 位元組，2,500 億筆合計約 100 TB；插入吞吐量增加 43%，查詢延遲降低 19%。減少配置和改善記憶體區域性同時發揮作用，所以省空間沒有換來較慢的速度。
 
-BotBase 顯示，自動化流量的身分正從被動推測走向主動申報與自動驗證 [[11. Cloudflare]](#ref-11)。系統會核對 IP 清單、反向 DNS 與 Web Bot Auth 簽章，User-Agent 字串因此退到輔助位置。限制也很直接：目錄由單一業者維護，涵蓋率與中立性都還需要持續驗證。
+基礎設施這一期出現了兩種相反方向的優化，值得對照。Cloudflare 的快取轉碼是往內壓：用一次性的編碼成本換長期的儲存與傳輸節省，之所以划算是因為快取本來就是一次寫、多次讀 [[13. Cloudflare]](#ref-13)。軟銀的 HAPS 是往外散：把基地台移到 16.5 公里高空，讓通訊涵蓋不再與地面電力和光纖共命運 [[14. 中央社]](#ref-14)。而印度海底光纜 95% 集中在 6 公里海岸線的例子，示範了沒有做這件事的代價 [[15. 科技新報]](#ref-15)。三則合起來說的是同一句話：韌性來自故障模式的不相關性，而不是備援的數量。三個副本放在同一段海岸線，跟只有一個沒有太大差別。
 
 <a id="tr-fintech"></a>
 ### 金融科技
-台灣金融監理的公開討論還在處理「信任要怎麼證明」這件事 [[12. 中央社 CNA]](#ref-12)。論壇談到 AI 治理、揭露透明度與數位信任防線，這些偏向程序要求。對金融科技團隊而言，未來要交付的可能不只是模型效能報告，還包括可稽核的決策軌跡：資料來源、模型版本，以及每次決策使用的版本。這類記錄若等到事後補做，成本會很高。
 
-這則來源是論壇發言彙整，沒有具體政策條文或量化目標，權重因此偏低。本期能查到的一手政策文件不多，顯示制度討論的密度和落地文件的產出速度還有落差。
+台灣的虛擬資產監理正處在「法已通過、子法未定」的空窗期，九項子法最快 2027 年第一季公布 [[16. 中央社]](#ref-16)。對開發團隊來說，這段時間的價值在於架構還改得動。可以預期會被規範的幾件事——客戶身分驗證、資產隔離與保管、交易紀錄保存期限、穩定幣的儲備揭露與跨境流通——都會落在資料模型與稽核軌跡上，而這兩者是系統上線後最難改的部分。彭金隆說討論已經從「要不要發展」走到「如何走向健全發展與監理」，換成工程語言就是：合規不再是上線後補的模組，而是要先預留的欄位。
 
 <a id="tr-healthtech"></a>
 ### 醫療科技
-台灣智慧醫療目前走的是先處理資料標準，再接應用的路線。FHIR 標準與 FHIR Box 讓跨院交換病歷時不必更換醫院既有系統，這比要求各院重做整合容易推動 [[13. 中央社 CNA]](#ref-13)。目前只有三家醫學中心支援即時互通，進度仍在早期。
 
-慢性腎臟病適合作為第一個應用，因為病程通常緩慢，早期也沒有明顯症狀，而相關檢驗值原本就在例行抽血裡。應用端不必增加檢查或設備，先把既有資料重新利用即可。合作目前仍停在備忘錄階段，沒有上線時程或臨床成效數據，現階段只能視為方向，不是成果 [[13. 中央社 CNA]](#ref-13)。
+醫療科技這一期的兩則來源，剛好落在光譜的兩端，卻指向同一件事：資料的取得方式決定了能問什麼問題。細胞自我回報讓同一批細胞的基因活性可以被連續追蹤，時間軸從拼接變成連續 [[17. MIT News]](#ref-17)；智慧醫院的無紙化把預約、報到、病情輸入與結帳串成一條可量測的動線 [[18. 全球中央]](#ref-18)。前者改變的是實驗設計的可能性，後者改變的是營運資料的完整度。共通處在於，兩者都不是靠更強的分析模型取得進展，而是靠改變資料產生的方式。對想投入醫療領域的工程師，這是個提醒：模型的上限經常不在模型。
 
 <a id="tr-logistics"></a>
 ### 運輸物流
-「旅遊與物流只占公開 API 工具呼叫的 0.8%」這個數字，說明問題不只在市場需求 [[14. TechNews 科技新報]](#ref-14)。AI 代理先進入程式碼領域，與版本控制、CI、issue 追蹤都有現成介面有關；物流協調仍大量依靠電話、郵件和封閉系統，代理自然較難接入。
 
-評估某個領域何時適合導入代理，先看關鍵動作是否已有 API，再看能省下多少人力。可視性平台能往協調功能延伸，正是因為它已經接好部分介面，代理只要接上既有整合層。其他垂直領域也一樣，介面工程往往才是主要工作量。本文屬觀點文，市場規模與滲透率數字沒有標明原始出處，本報告只採用可回溯的工具呼叫占比。
+自駕計程車進入了路線分歧點。特斯拉直接拿掉方向盤，把產品形態推到底，代價是每個監理轄區都變成獨立關卡，加州許可與無方向盤法規都還沒解 [[19. 科技新報]](#ref-19)；Wayve 與 Uber 則保留安全員先上路，把驗證成本放在營運期 [[20. 中央社]](#ref-20)。而 CW-Net 這類研究提示了第三個變數：只要安全員還在車上，人機之間的預測落差就是實際的安全瓶頸，而把模型推理翻譯成人能理解的概念，可以直接改善這一段 [[21. MIT News]](#ref-21)。三者拼起來看，短期內決定擴張速度的不是自駕能力本身，而是監理核准與人機協作介面這兩塊。
 
 <a id="tr-proptech"></a>
 ### 房地產與室內外裝潢
-建築部門的淨零措施正從個案示範走向擴大，社會住宅是容易推動的場域，因為公部門同時是業主與監理者 [[15. 中央社 CNA]](#ref-15)。目前有 273 處規劃設置太陽光電，82 案取得建築能效 1 級標章，開始累積可複製的規格與流程。
 
-「節、創、儲、控」把智慧控制放在最後。這個順序其實合理：控制系統只能調整既有能耗，建築本體的隔熱與採光若沒做好，再多控制也只是在補救。任何加上 AI 最佳化的專案都可以先問同一個問題：底層流程是否仍有結構性浪費。2050 目標目前是政策宣示，公布內容沒有中期查核點達成率。
+Met Warehouse 的改造給了一個關於既有結構的示範：不是把舊建築當成限制條件繞開，而是把它的物理特性當成設計素材 [[22. MIT News]](#ref-22)。兩英尺厚的磚牆讓北側必須切出孔洞才能引進光線，屋頂桁架的承載能力則讓雙層樓高的無柱工作室可以用懸吊而非立柱來實現，而露出的結構剖面直接變成教學展示。這種思路在軟體上有明確對應：面對遺留系統，最耗成本的做法往往是假裝它不存在，最有效的做法則是先搞清楚它為什麼長成這樣，再決定哪些部分值得保留、哪些該切開。改造的難度從來不在新的部分。
 
 <a id="tr-arts"></a>
 ### 現場表演藝術
-大稻埕夏日節把 8 分鐘煙火與無人機展演接成約 20 分鐘的連續壓軸段落 [[16. 中央社 CNA]](#ref-16)。這表示製作團隊至少要先對齊節目時間軸；報導沒有說明是否使用共用時碼或其他同步方法，因此不能據此推論整體市場的技術門檻或成本。
 
-這類多套即時系統的時間同步，和分散式系統的時鐘協調很像：沒有共同時間基準，就沒有可預期的順序；現場演出更沒有重試機會。逾 14 萬人到場，反映觀眾對這種形式並不陌生。本期能查到的素材仍少，報導也沒有提供無人機數量與飛控方案。
-
-兩場收官演出的規模不同，節目結構卻相近：大稻埕是 8 分鐘煙火接無人機、全程約 20 分鐘，逾 14 萬人到場；澎湖則是 700 台無人機接 720 秒煙火，風雨中完成演出，約一萬人到場 [[16. 中央社 CNA]](#ref-16) [[21. 中央社 CNA]](#ref-21)。無人機編隊對風速與定位精度敏感，澎湖能在雨中完成表定內容，至少代表現場有相應的中止判準與備援安排。
-
-兩則報導都停在活動層面，沒有交代機隊供應商、飛控方案、備援、中止判準，也沒有說明煙火與無人機如何對時。這是本分類的主要限制：演出依賴即時系統整合，但報導焦點是文化活動，技術細節通常要向業者才能取得。
+兩則現場展演的案例，共同點是把技術從封閉場館推到公共空間，代價則轉移到協調成本上。《大象來了》的三頭機械大象要在市區街道上運作，於是交通管制得分五階段升級、要留住戶緊急通道、演出後分段開放 [[23. 自由時報]](#ref-23)。潮台北則把互動裝置鋪到松山文創園區與大巨蛋、台北 101 等地標，用臉部辨識、資料牆與 AR 圖標把音樂資料變成可觸碰的介面 [[24. 中央社]](#ref-24)。兩者都說明了同一件事：離開受控環境之後，真正吃資源的不是技術本身，而是與環境和使用者的協調。這跟軟體從內網走到公網要面對的問題，結構上完全一樣。
 
 <a id="tr-entertainment"></a>
 ### 影視音樂
-影音場館的競爭焦點正從單一規格轉向廳型組合。9 個影廳配置 Dolby Cinema、Ultra 4DX 與 LED Screen 光感影廳，反映不同內容不會由同一種放映規格包辦 [[17. 中央社 CNA]](#ref-17)。LED 影廳與傳統投影在成本、維護和適用內容上差異很大，把它們放在同一棟建築，也是在分散營運風險。
 
-制度設計也有一個實際安排：九廳中兩廳規劃保留給藝術片、國片或公益放映，每年另提供最多 150 場次給市府藝文活動。這等於把「商業片養藝術片」寫進 OT 合約，不必仰賴營運方臨時決定。報導沒有揭露完工時程與預算金額，目前仍是規劃資訊。
+版權訴訟的爭點已經位移。索尼案主張的重點不是「AI 學了歌」，而是「這些歌詞與樂譜是從盜版網站取得的」，被告名單還包含執行長與共同創辦人 [[25. 科技新報]](#ref-25)。這代表訓練資料的取得管道正在成為可訴的獨立事實，而不只是合理使用的抽象辯論。與此同時，實體唱片營收年增 25.9%、CD 暴增 58.6%，串流卻只增 4.7% [[26. 科技新報]](#ref-26)。在生成內容能無限灌進串流平台的環境裡，能被驗證來源的載體重新獲得溢價——這是本報告對兩組數字並置後的觀察，並非來源主張，但它與訴訟指向的方向一致：來源可證明，正在變成一種資產。
 
 <a id="tr-others"></a>
 ### 其他領域科技應用突破
-CrysVCD 的重點不只在材料科學，而是把領域規則放進生成階段 [[18. MIT News]](#ref-18)。原本的流程會先產生數百萬個候選，再花掉最高九成成本篩掉不穩定設計；CrysVCD 先讓語言模型產生符合化學合價的化學式，再交給擴散模型生成結構，步驟由約 1,000 降到約 5，效率提高一個數量級。
 
-軟體工程裡也有類似做法：型別系統先擋掉不合法狀態，schema 在資料進入系統前驗證，模型輸出則可在生成時受規則約束。規則越早介入，後面要丟掉的候選越少。不過團隊自陳這套方法目前最適合內部排列高度有序的固體結構，不能直接套用到所有材料；前移約束的前提，是規則本身能被形式化。
+MIT 這兩則研究看似無關，卻都在拆掉一個被當成前提的限制。Arm Qubit 拆的是「同調時間與耦合強度必須取捨」——做法是把兩者一起設計，而不是各自最佳化後再想辦法接起來 [[27. MIT News]](#ref-27)。可撓透明矽光子拆的是「晶片必須是平的、不透明的」——做法是把矽基板降級成暫時載體，最終產物轉貼到聚酯薄膜上 [[28. MIT News]](#ref-28)。兩者的共同手法是質疑製程順序中被默認的那一步。這在工程上是可遷移的思考方式：當某個取捨看起來無解，先確認它是物理限制，還是只是既有流程留下的副作用。
 
 <a id="references"></a>
 ## 參考資料
 
 | 編號 | 文章標題與搜尋連結 | 一句話繁體中文結論或亮點 | 發布日期 | 來源資料網址與名稱 | 分類 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| <a id="ref-1"></a>1 | [Expanding our support for scientists](https://www.google.com/search?q=Anthropic+Expanding+our+support+for+scientists) | 一萬個 Claude 學術席次與最高五萬美元研究額度，但生物與藥物開發查詢仍被封鎖。 | 2026-08-27 | [Anthropic](https://www.anthropic.com/news/expanding-support-for-scientists) | AI 科技 |
-| <a id="ref-2"></a>2 | [Funding better evaluations of AI's impact on wellbeing](https://www.google.com/search?q=Anthropic+Funding+better+evaluations+of+AI+impact+on+wellbeing) | 五百萬美元資助獨立福祉評估，要求同時測過度順從與過度拒答。 | 2026-08-25 | [Anthropic](https://www.anthropic.com/news/wellbeing-research-grants) | AI 科技 |
-| <a id="ref-3"></a>3 | [Upcoming changes to GitHub Copilot policies and billing](https://www.google.com/search?q=Upcoming+changes+to+GitHub+Copilot+policies+and+billing) | 席次改為先付款，Chat 資料保留延長為帳號存續期間，預設啟用且退出即失去存取。 | 2026-08-28 | [GitHub Changelog](https://github.blog/changelog/2026-08-28-upcoming-changes-to-github-copilot-policies-and-billing) | 軟體工程 |
-| <a id="ref-4"></a>4 | [Copilot code review: Resolution reasons and expanded capabilities](https://www.google.com/search?q=Copilot+code+review+Resolution+reasons+and+expanded+capabilities) | 解除 300 檔／2 萬行審查上限，並開始完整審查代理開出的 pull request。 | 2026-08-27 | [GitHub Changelog](https://github.blog/changelog/2026-08-27-copilot-code-review-resolution-reasons-and-expanded-capabilities) | 軟體工程 |
-| <a id="ref-5"></a>5 | [Attackers Exploit Zimbra SNMP Flaw for Unauthenticated Remote Code Execution](https://www.google.com/search?q=Attackers+Exploit+Zimbra+SNMP+Flaw+Unauthenticated+Remote+Code+Execution) | 7 月就有修補、8 月才遭利用，CISA 期限當天仍有 267 台伺服器被入侵。 | 2026-08-20 | [The Hacker News](https://thehackernews.com/2026/08/attackers-exploit-zimbra-snmp-flaw-for.html) | 軟硬體資訊安全 |
-| <a id="ref-6"></a>6 | [Three CVSS 10.0 ServiceNow Flaws Could Let Unauthenticated Attackers Execute Code and SQL](https://www.google.com/search?q=Three+CVSS+10.0+ServiceNow+Flaws+Execute+Code+and+SQL) | 三個滿分漏洞都不需權限與互動，託管執行個體已修補，自架客戶須自行套用。 | 2026-08-28 | [The Hacker News](https://thehackernews.com/2026/08/three-cvss-100-servicenow-flaws-could.html) | 軟硬體資訊安全 |
-| <a id="ref-7"></a>7 | [How Cloudflare detects MCP traffic and helps secure it](https://www.google.com/search?q=How+Cloudflare+detects+MCP+traffic+and+helps+secure+it) | 以 MCP-Protocol-Version 等協定層標頭辨識影子 MCP 流量，建議先盤點再收攏到 Portal。 | 2026-08-14 | [Cloudflare](https://blog.cloudflare.com/mcp-security-updates/) | 軟硬體資訊安全 |
-| <a id="ref-8"></a>8 | [記憶體、晶片價格倒掛，入門智慧手機受衝擊恐最大](https://www.google.com/search?q=記憶體+晶片+價格倒掛+入門智慧手機+Counterpoint) | DRAM 已超過 SoC 成為手機最貴元件，入門機 BOM 年增 70%。 | 2026-08-28 | [TechNews 科技新報](https://technews.tw/2026/08/28/entry-level-smartphones-hit-hardest-by-memory-costs) | 硬體或軟硬整合 |
-| <a id="ref-9"></a>9 | [讓 5G 訊號自己轉彎，一片 2 美元的 3D 列印板輕鬆破解毫米波物理限制](https://www.google.com/search?q=FlowForm+UCSD+3D+列印+毫米波+反射板+SIGCOMM) | 2 美元的被動 3D 列印磚讓室內毫米波速率近乎翻倍，不需供電與協定變更。 | 2026-08-28 | [TechNews 科技新報](https://technews.tw/2026/08/28/2-dollar-reflective-brick-doubles-5g-speed) | 硬體或軟硬整合 |
-| <a id="ref-10"></a>10 | [How we saved 100 terabytes of memory by optimizing 1.1.1.1’s DNS cache](https://www.google.com/search?q=Cloudflare+saved+100+terabytes+memory+optimizing+1.1.1.1+DNS+cache) | 五項資料結構重排讓每筆快取記憶體降 56%，插入吞吐量同時增加 43%。 | 2026-08-27 | [Cloudflare](https://blog.cloudflare.com/dns-cache-memory-optimization-1111/) | 網路/伺服器等基礎 |
-| <a id="ref-11"></a>11 | [BotBase for Operators: A clearer path to joining Cloudflare's directory of bots and agents](https://www.google.com/search?q=Cloudflare+BotBase+for+Operators+directory+of+bots+and+agents) | 機器人身分改為自助申報加自動驗證，IP、反向 DNS 與 Web Bot Auth 簽章自動核對。 | 2026-08-28 | [Cloudflare](https://blog.cloudflare.com/botbase-for-operators/) | 網路/伺服器等基礎 |
-| <a id="ref-12"></a>12 | [中央社金融永續論壇登場　產官學研共同探討 AI 信任與安全](https://www.google.com/search?q=中央社+2026+金融永續論壇+AI+信任與安全+陳彥良) | 金管會強調信任與永續並行，但論壇未發布具體政策條文或量化目標。 | 2026-08-25 | [中央社 CNA](https://www.cna.com.tw/news/afe/202608250168.aspx) | 金融科技 |
-| <a id="ref-13"></a>13 | [衛福部攜手羅氏推 AI 醫療　首波瞄準慢性腎臟病照護](https://www.google.com/search?q=衛福部+羅氏+AI醫療+慢性腎臟病+FHIR+Box) | 以常規檢驗資料做腎功能惡化早期預警，FHIR Box 目前三家醫學中心即時互通。 | 2026-08-21 | [中央社 CNA](https://www.cna.com.tw/news/ahel/202608210280.aspx) | 醫療科技 |
-| <a id="ref-14"></a>14 | [AI 代理即將揮軍物流界？能處理複雜工作比只會寫程式更有商業價值](https://www.google.com/search?q=AI+代理+物流+Anthropic+經濟指數+工具呼叫+0.8%25) | 旅遊與物流僅占公開 API 工具呼叫 0.8%，代理的滲透順序取決於介面可呼叫性。 | 2026-08-17 | [TechNews 科技新報](https://technews.tw/2026/08/17/ai-reached-coding-first-logistics-may-be-the-bigger-opportunity/) | 運輸物流 |
-| <a id="ref-15"></a>15 | [AI 淨零／內政部：273 處社宅已規劃設太陽光電　容量 3755 瓩](https://www.google.com/search?q=內政部+社宅+太陽光電+273處+建築能效標章) | 273 處社宅規劃設置光電、82 案取得能效 1 級，策略順序為節、創、儲、控。 | 2026-08-27 | [中央社 CNA](https://www.cna.com.tw/news/aipl/202608270195.aspx) | 房地產與室內外裝潢 |
-| <a id="ref-16"></a>16 | [大稻埕夏日節　壓軸煙火秀、無人機展演閃耀夜空[影]](https://www.google.com/search?q=大稻埕夏日節+2026+壓軸+煙火+無人機展演) | 8 分鐘煙火與無人機編隊接成約 20 分鐘連續演出，逾 14 萬人到場。 | 2026-08-15 | [中央社 CNA](https://www.cna.com.tw/news/aloc/202608150221.aspx) | 現場表演藝術 |
-| <a id="ref-17"></a>17 | [台中流行影音中心攜手威秀規劃 9 影廳　培育人才、接軌產業](https://www.google.com/search?q=台中流行影音中心+威秀+9影廳+OT+威剛) | 9 廳 1,628 席混編 Dolby Cinema 與 LED 影廳，其中兩廳規劃保留給藝術片、國片與公益放映。 | 2026-08-28 | [中央社 CNA](https://www.cna.com.tw/news/aloc/202608280157.aspx) | 影視音樂 |
-| <a id="ref-18"></a>18 | [AI helps design new materials that work in the real world](https://www.google.com/search?q=MIT+CrysVCD+AI+helps+design+new+materials+that+work+in+the+real+world) | CrysVCD 把化學合價當生成期約束，步驟由約 1,000 降到約 5，機械穩定率 68%。 | 2026-08-26 | [MIT News](https://news.mit.edu/2026/ai-helps-design-new-materials-that-work-in-real-world-0826) | 其他領域科技應用突破 |
-| <a id="ref-19"></a>19 | [OpenAI 大砍 GPT-5.6 Sol 價格逾 20%！正面迎戰 Anthropic 與中國 AI](https://www.google.com/search?q=OpenAI+GPT-5.6+Sol+降價+API+價格+Anthropic) | 未來三個月輸入價降 20%、輸出價降 33%，適用 API、訂閱額度與 Codex，訂閱月費不變。 | 2026-08-22 | [鉅亨網](https://news.cnyes.com/news/id/6584252) | AI 科技 |
-| <a id="ref-20"></a>20 | [Nvidia agrees to buy Hugging Face for $12.9 billion, reports](https://www.google.com/search?q=Nvidia+agrees+to+buy+Hugging+Face+12.9+billion) | 傳以 129 億美元收購開源模型平台，但雙方均未證實、協議尚未簽署。 | 2026-08-27 | [Fortune](https://fortune.com/2026/08/27/nvidia-hugging-face-billion-dollar-deal-open-source-ai/) | AI 科技 |
-| <a id="ref-21"></a>21 | [澎湖花火節雨中謝幕　700 台無人機燈光秀吸睛](https://www.google.com/search?q=澎湖花火節+2026+閉幕+700台無人機+燈光秀) | 700 台無人機加 720 秒煙火於風雨中照常完成，會期橫跨四個月共 33 場。 | 2026-08-25 | [中央社 CNA](https://www.cna.com.tw/news/aloc/202608250359.aspx) | 現場表演藝術 |
+| <a id="ref-1"></a>1 | [Introducing Claude Fable 5.1 and Claude Mythos 5.1](https://www.google.com/search?q=Introducing+Claude+Fable+5.1+and+Claude+Mythos+5.1) | 快取讀取價格降 75%，代理型任務成本最多降約 45%，Mythos 5.1 僅開放通過審查的美國組織。 | 2026-09-01 | [Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-1) | AI 科技 |
+| <a id="ref-2"></a>2 | [OpenAI 推出新模型 GPT-6 Astra　強調資安防護](https://www.google.com/search?q=OpenAI+GPT-6+Astra+資安防護+中央社) | 付費資安客戶當天先拿到存取權，免費方案暫不開放，發表主軸放在防護而非能力。 | 2026-09-04 | [中央社 CNA](https://www.cna.com.tw/news/ait/202609040112.aspx) | AI 科技 |
+| <a id="ref-3"></a>3 | [Developing Enterprise Frontier Safeguards with our customers](https://www.google.com/search?q=Anthropic+Developing+Enterprise+Frontier+Safeguards+with+our+customers) | 監控資料留在客戶自有雲端，警示直送客戶，官方明說不需 Anthropic 人工審閱。 | 2026-09-01 | [Anthropic](https://www.anthropic.com/news/enterprise-frontier-safeguards) | AI 科技 |
+| <a id="ref-4"></a>4 | [歐盟 AI 法規面臨競爭與企業出走壓力　智庫籲重審標準](https://www.google.com/search?q=歐盟+AI法案+Bruegel+風險門檻+重審+中央社) | 10 的 25 次方 FLOPs 門檻被指跟不上技術演進，執委會 9 月 1 日對約 30 家 AI 企業索取資訊。 | 2026-09-03 | [中央社 CNA](https://www.cna.com.tw/news/ait/202609030281.aspx) | AI 科技 |
+| <a id="ref-5"></a>5 | [Copilot code review can now approve pull requests](https://www.google.com/search?q=Copilot+code+review+can+now+approve+pull+requests) | 核准權預設關閉，分企業、組織、儲存庫三層設定，最細可指定可核准的檔案路徑。 | 2026-09-01 | [GitHub Changelog](https://github.blog/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/) | 軟體工程 |
+| <a id="ref-6"></a>6 | [Selected GitHub Copilot models deprecated](https://www.google.com/search?q=Selected+GitHub+Copilot+models+deprecated+September+2026) | 9 月 1 日起停用 Gemini 3.1 Pro、Claude Opus 4.5／4.6、Sonnet 4.5／4.6 與 Raptor Mini。 | 2026-08-31 | [GitHub Changelog](https://github.blog/changelog/2026-08-31-selected-github-copilot-models-deprecated/) | 軟體工程 |
+| <a id="ref-7"></a>7 | [Malicious .git Configs Can Make Claude, Codex, Cursor, and Other AI Agents Run Attacker Code](https://www.google.com/search?q=Malicious+.git+Configs+AI+Agents+Run+Attacker+Code+core.fsmonitor) | 惡意 `core.fsmonitor` 讓代理在沙箱外、無核准提示下以使用者身分執行指令。 | 2026-09-02 | [The Hacker News](https://thehackernews.com/2026/09/malicious-git-configs-can-make-claude.html) | 軟硬體資訊安全 |
+| <a id="ref-8"></a>8 | [台灣新創 Zeabur 環境變數外洩：AI 金鑰遭盜用，創辦人承諾後續賠償](https://www.google.com/search?q=Zeabur+環境變數外洩+API金鑰+林沅霖+賠償) | 內部服務憑證遭未授權存取，造成部分專案環境變數與 AI 金鑰外洩；技術根因尚未定論。 | 2026-08-29 | [動區動趨 BlockTempo](https://www.blocktempo.com/zeabur-environment-variable-leak-openai-anthropic-api-key-stolen-compensation/) | 軟硬體資訊安全 |
+| <a id="ref-9"></a>9 | [Introducing context-aware vulnerability discovery and remediation with Cloudflare Managed Defense and OpenAI Daybreak Models](https://www.google.com/search?q=Cloudflare+context-aware+vulnerability+discovery+remediation+Managed+Defense+Daybreak) | 用 WAF 線上攔阻現況決定修補順序，偵察與驗證使用 OpenAI GPT-5.6 Cyber 模型。 | 2026-09-03 | [Cloudflare](https://blog.cloudflare.com/vulnerability-discovery-remediation/) | 軟硬體資訊安全 |
+| <a id="ref-10"></a>10 | [Previewing the Model Hardware Standard](https://www.google.com/search?q=Anthropic+Previewing+the+Model+Hardware+Standard) | 以標準化驅動層讓代理操作實體儀器，整合時間從典型的數週壓到 8 小時。 | 2026-08-27 | [Anthropic](https://www.anthropic.com/news/model-hardware-standard-research-preview) | 硬體或軟硬整合 |
+| <a id="ref-11"></a>11 | [晶圓一哥啟動 AI 冷革命，新世代「微流道」散熱技術將納入研發藍圖](https://www.google.com/search?q=台積電+微流道+散熱+陳燕銘+異質整合高峰論壇) | 冷卻液直接流經晶片本體，代價是高風險蝕刻製程；CoWoS 電晶體五年成長逾 48 倍。 | 2026-09-04 | [TechNews 科技新報](https://technews.tw/2026/09/04/tsmc-adds-microchannel-cooling-to-rd-roadmap/) | 硬體或軟硬整合 |
+| <a id="ref-12"></a>12 | [晶片愈疊愈熱怎麼辦？德國創浦出手：預告 2028 年將微冷卻結構直接打入 3D 晶片](https://www.google.com/search?q=創浦+TRUMPF+超短脈衝雷射+微冷卻結構+3D晶片+2028) | 以超短脈衝雷射在碳化矽與鑽石上加工微米級冷卻結構，預估 2028 年導入 3D 堆疊。 | 2026-09-05 | [TechNews 科技新報](https://finance.technews.tw/2026/09/05/trumpf/) | 硬體或軟硬整合 |
+| <a id="ref-13"></a>13 | [How we could save petabytes of cache storage with Zstandard and Pingora](https://www.google.com/search?q=Cloudflare+save+petabytes+cache+storage+Zstandard+Pingora) | zstd level 3 壓縮率 2.834 倍，編碼一次 4.31 ns/byte、解碼每次 1.56 ns/byte。 | 2026-09-01 | [Cloudflare](https://blog.cloudflare.com/cache-transcoding/) | 網路/伺服器等基礎 |
+| <a id="ref-14"></a>14 | [軟銀成功測試「會飛的基地台」拚 2027 商業化、有望用於災害](https://www.google.com/search?q=軟銀+HAPS+平流層+會飛的基地台+Sceye+2027) | 16.5 公里高空提供半徑 5 公里 4G 涵蓋，載具自新墨西哥飛抵日本歷時約 13 天。 | 2026-09-02 | [中央社 CNA](https://www.cna.com.tw/news/ait/202609020158.aspx) | 網路/伺服器等基礎 |
+| <a id="ref-15"></a>15 | [印度海底光纜 95% 登陸點集中孟買 6 公里海岸線，恐成斷網高風險處](https://www.google.com/search?q=印度+海底光纜+孟買+Versova+登陸點+95%25) | 18 條電纜中至少 13 條擠在同一段海岸；全球 1,900 座登陸站中印度只有 21 座。 | 2026-09-04 | [TechNews 科技新報](https://technews.tw/2026/09/04/is-indias-internet-boom-running-into-an-undersea-problem/) | 網路/伺服器等基礎 |
+| <a id="ref-16"></a>16 | [金管會主委彭金隆：虛擬資產服務法最快明年首季上路](https://www.google.com/search?q=彭金隆+虛擬資產服務法+九項子法+穩定幣+FinTechOn) | 法案 6 月完成立法，九項子法含穩定幣規範，最快 2027 年第一季公布實施。 | 2026-09-02 | [中央社 CNA](https://www.cna.com.tw/news/afe/202609020089.aspx) | 金融科技 |
+| <a id="ref-17"></a>17 | [New method allows scientists to follow gene activity over time in the same cells](https://www.google.com/search?q=MIT+cellular+self-reporting+gene+activity+over+time+same+cells+Cell) | 細胞把自身 RNA 包進類病毒顆粒釋放到培養液，取樣即可定序，不必殺死細胞。 | 2026-09-04 | [MIT News](https://news.mit.edu/2026/new-method-allows-following-gene-activity-over-time-same-cells-0904) | 醫療科技 |
+| <a id="ref-18"></a>18 | [綠能與數位雙軸轉型　智慧醫院的永續路徑](https://www.google.com/search?q=洪子仁+綠能+數位+雙軸轉型+智慧醫院+永續路徑) | 全球醫療業占總碳排約 4.4%；新光醫院無紙化率逾 88%，結帳可在 30 秒內完成。 | 2026-09-01 | [全球中央](https://newsworld.com.tw/article/20260826n002/) | 醫療科技 |
+| <a id="ref-19"></a>19 | [特斯拉推自動駕駛計程車 Cybercab，服務挑戰一次看](https://www.google.com/search?q=特斯拉+Cybercab+自動駕駛計程車+奧斯汀+NHTSA) | 無方向盤雙座車在奧斯汀部分區域上路；德州註冊 420 輛中僅 45 輛為 Cybercab。 | 2026-09-04 | [TechNews 科技新報](https://technews.tw/2026/09/04/us-auto-safety-regulator-says-evaluating-teslas-cybercab-rollout/) | 運輸物流 |
+| <a id="ref-20"></a>20 | [搶先 Waymo　Wayve 攜 Uber 進軍倫敦自駕計程車市場](https://www.google.com/search?q=Wayve+Uber+倫敦+自駕計程車+Waymo+札格瑞布) | 初期數十輛車保留安全員，倫敦成為歐洲第二個提供商業自駕計程車的城市。 | 2026-09-03 | [中央社 CNA](https://www.cna.com.tw/news/ait/202609030145.aspx) | 運輸物流 |
+| <a id="ref-21"></a>21 | [System helps humans predict when self-driving cars will make mistakes](https://www.google.com/search?q=MIT+Motional+Concept-Wrapper+Network+self-driving+predict+mistakes) | CW-Net 以 1.3 億標註場景訓練，把模型推理轉成概念並要求規劃時實際使用。 | 2026-09-02 | [MIT News](https://news.mit.edu/2026/system-helps-humans-predict-when-self-driving-cars-will-make-mistakes-0902) | 運輸物流 |
+| <a id="ref-22"></a>22 | [How architects turned a hulking brick box into MIT's newest academic hub](https://www.google.com/search?q=MIT+Metropolitan+Storage+Warehouse+Diller+Scofidio+Renfro+academic+hub) | 22 萬平方英尺舊倉庫改造：北側立面切孔換玻璃，工作室懸吊於屋頂桁架。 | 2026-09-04 | [MIT News](https://news.mit.edu/2026/how-architects-turned-hulking-brick-box-newest-academic-hub-0904) | 房地產與室內外裝潢 |
+| <a id="ref-23"></a>23 | [台北藝術節《大象來了》熱血登場 9 月 5 日、6 日基河路交管措施報給你知](https://www.google.com/search?q=台北藝術節+大象來了+基河路+交管+奧波西托劇團) | 三頭巨型機械大象夜行士林街頭，交通管制分五階段升級並保留住戶緊急通道。 | 2026-09-02 | [自由時報](https://news.ltn.com.tw/news/Taipei/breakingnews/5560309) | 現場表演藝術 |
+| <a id="ref-24"></a>24 | [潮台北科技音樂互動展登場　邀民眾體驗音樂文化](https://www.google.com/search?q=潮台北+TRENDY+TAIPEI+科技音樂互動展+松山文創園區) | 臉部辨識控制音訊、八面資料牆呈現逾 1,700 場演出、地標 AR 圖標可體驗刷碟。 | 2026-08-27 | [中央社 CNA](https://www.cna.com.tw/news/ahel/202608270234.aspx) | 現場表演藝術 |
+| <a id="ref-25"></a>25 | [索尼狀告 Anthropic，主張擅自讓 AI 學樂曲](https://www.google.com/search?q=索尼+音樂出版+告+Anthropic+歌詞+樂譜+訓練) | 35 家出版公司提告，爭點在資料是否取自盜版網站，求償每件作品最高 15 萬美元。 | 2026-08-31 | [TechNews 科技新報](https://technews.tw/2026/08/31/sony-sues-anthropic-alleging-unauthorized-ai-music-training/) | 影視音樂 |
+| <a id="ref-26"></a>26 | [CD 黑膠銷售大逆襲 美音樂市場營收年增近 7%](https://www.google.com/search?q=RIAA+2026上半年+CD+黑膠+實體唱片+營收+年增) | 上半年總營收 60 億美元年增 6.9%，實體年增 25.9%，串流僅增 4.7%。 | 2026-09-02 | [TechNews 科技新報](https://finance.technews.tw/2026/09/02/cds-make-a-comeback-boosting-us-recorded-music-revenue/) | 影視音樂 |
+| <a id="ref-27"></a>27 | [New qubit architecture enables faster, more accurate operations](https://www.google.com/search?q=MIT+Arm+Qubit+superconducting+coherence+coupling+Physical+Review+Applied) | Arm Qubit 把同調與耦合一起設計，模擬顯示同時取得頂尖同調時間與更快操作。 | 2026-09-03 | [MIT News](https://news.mit.edu/2026/new-qubit-architecture-enables-faster-more-accurate-operations-0903) | 其他領域科技應用突破 |
+| <a id="ref-28"></a>28 | [Fabrication platform could enable flexible, transparent next-generation photonic chips](https://www.google.com/search?q=MIT+flexible+transparent+silicon+photonics+wafer+Optica+Notaros) | 製程可生產 300 mm 可撓透明晶圓；單顆晶片繞小螺絲粗細圓柱數千次仍無效能下降。 | 2026-09-03 | [MIT News](https://news.mit.edu/2026/fabrication-platform-could-enable-flexible-transparent-next-generation-photonic-chips-0903) | 其他領域科技應用突破 |
+| <a id="ref-29"></a>29 | [政府提AI資安3階段策略　採購、供應商管理納中期防護](https://www.google.com/search?q=政府+AI資安+3階段策略+採購+供應商管理+資安署) | 短期加速防禦、中期管政府採購與供應鏈、長期建立自主 AI 資安防禦能力。 | 2026-09-04 | [中央社 CNA](https://www.cna.com.tw/news/afe/202609040287.aspx) | 軟硬體資訊安全 |
 
 <a id="notes"></a>
 ## 報告說明
-本報告由 Claude Code、Codex 彙整 2026-08-14 至 2026-08-29 的全球科技新聞與官方公告，再依程式設計師與科技讀者常關注的主題整理。來源優先採用官方公告與一手技術部落格，其次是權威科技媒體與台灣主流媒體；候選來源和淘汰原因保留在同一任務資料夾的 `source.md`。本期共蒐集 36 筆候選來源，採用 21 筆，淘汰 15 筆，主要原因是發布日期超出時間窗或上一期已引用。本期與 2026-08-22 期重疊 9 天，篩選前已逐筆比對 `tech/2026-08-22/references.md`。交付前也重新開啟原始網址，核對標題、發布日期、媒體名稱與內文主張。
 
-以下限制需要留意：ref-1 的席次擴充、ref-3 的政策與計費變更、ref-13 的合作備忘錄，以及 ref-17 的影城規劃，都是已宣布但尚未完成或生效的安排。ref-6 的三個 ServiceNow 漏洞目前沒有已知利用或公開利用程式碼，屬預防性修補；ref-7 的 Gateway 選擇器仍標示 experimental。ref-8 的 12 GB + 256 GB 採購報價來自中國數位爆料帳號「數碼閒聊站」，未經原廠或研究機構證實，本文只採用 Counterpoint Research 的 BOM 增幅與出貨預估。ref-5 的 267 台受害實例是掃描觀測值，不是全球普查。ref-9 為二手科技媒體報導，可回溯至 ACM SIGCOMM 2026 論文，但測試只涵蓋五種室內環境。ref-12 是論壇發言彙整，沒有具體政策條文或量化目標，且主辦方同時也是報導方。ref-14 為觀點文，4 兆美元市場規模與六成倉儲滲透率沒有標明原始出處，本文只引用可回溯至 Anthropic 經濟指數報告的 0.8% 工具呼叫占比。ref-15 的 2050 年目標是政策宣示，公布內容沒有中期查核點達成率。ref-16 未揭露無人機數量與飛控方案；ref-18 的方法依研究團隊說明，只適合內部排列高度有序的固體結構。ref-20 的收購案未經 Nvidia 或 Hugging Face 證實，協議也未簽署；消息來自 The Information 的未具名來源，Fortune 表示無法獨立查證，因此本文一律寫成「傳出」，不視為既成交易。cnbc.com 擷取時回 HTTP 403，金額與狀態改以 Fortune、Forbes 同日報導交叉核對。ref-21 與 ref-16 都是活動報導，未揭露飛控方案與備援機制。
+本報告由 Claude Code、Codex 於 2026-09-05 彙整近 15 天內（2026-08-21 至 2026-09-05）的全球科技新聞與媒體報導，再依程式設計師與科技讀者較常關注的主題整理成分類摘要與趨勢觀察。來源優先採用官方公告與一手技術部落格，其次是權威科技媒體與台灣主流媒體；候選來源與淘汰原因保留在同一任務資料夾的 `source.md`。本期共蒐集 52 筆候選來源，採用 29 筆，淘汰 23 筆，主要原因是發布日期超出時間窗、上一期已引用或來源可信度不足。交付前已重新開啟每筆原始網址，核對標題、發布日期、媒體名稱與內文主張。
 
-OpenAI 官方產品頁的原始發布日是 2026-07-09，更新日是 2026-08-21，原始發布日不在本期時間窗內。因此 GPT-5.6 Sol 降價仍以窗內的鉅亨網 2026-08-22 報導（ref-19）作為正式來源；官方產品頁與模型頁只用來交叉核對每百萬 token 輸入 4 美元、輸出 20 美元，以及促銷至少持續到 2026-11-21。現場表演藝術與金融科技是本期最缺乏可查證素材的分類，各只有一筆權重 6 的來源，限制已在 `source.md` 逐筆註明。
+<a id="limitations"></a>
+### 資料限制與判讀提醒
+
+- 所有正式來源的發布日期皆以原始頁面標示為準，並逐篇查核落在 2026-08-21 至 2026-09-05 之間。無法確認精確日期者一律排除，本期無需使用 `*未知時間` 標記。
+- 本期窗期與 2026-08-29 期重疊九天。篩選前已比對 `tech/2026-08-29/references.md`，重複事件即使落在窗內也淘汰，詳見 `source.md` 的淘汰清單 A 至 E。
+- 以下來源權重經刻意壓低，內文僅採用可回溯的部分：ref-8（事件仍在調查中，規模與賠償比例由當事公司單方公布）、ref-18（名家視角專欄，單一醫院數據未經第三方查核）、ref-23 與 ref-24（活動報導，技術規格未揭露）、ref-26（轉載報導，原始數據來自 RIAA）。
+- ref-1 的基準分數、ref-3 的參與客戶數為供應商自行公布，未經獨立複驗；ref-11 與 ref-12 的時程為研發藍圖與廠商預估，非量產承諾；ref-13 標題用 could save，屬原型階段推估；ref-27 的結果來自模擬測試，新聞稿未揭露具體數值。
+- 「實體唱片回升與 AI 生成音樂灌入串流之間存在關聯」為本報告對 ref-25 與 ref-26 並置後的推論，並非來源本身的主張。
+- 科技新報 2026-09-05〈遮蔽恆星光芒尋找第二個地球〉因標題稱 NASA 與 MIT 聯手、內文卻寫執行團隊為加州理工學院，來源內部矛盾未能釐清，已淘汰未予引用。
+- iThome 與 inside.com.tw 對自動抓取回 HTTP 403，Zeabur 事件因此改採可完整核對的動區動趨報導作為正式來源，iThome 的資安日報僅作交叉核對。
 
 <a id="disclaimer"></a>
 ## 免責聲明
+
 本報告內容僅供資訊參考，不構成投資、法律、醫療或其他專業建議。新聞事件與相關資訊可能持續更新，請以原始來源及官方公告為準。
