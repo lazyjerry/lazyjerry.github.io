@@ -20,14 +20,44 @@ DRY = sys.argv[2] == "check"
 problems = []
 changed = []
 
+# 後輪改寫了本輪的新字串或插入段：標記字串已在文中即視為已套用，不再替換或重插
+SUPERSEDED = {
+    # 第三輪查核（apply-weekly-tech-report-029-third-audit.sh）改寫後的樣子
+    "ref-14 limitation": ("iThome 原頁連向 1Password 官方公告與 CSA 警告頁",),
+    "source 61-68": ("州方並稱這個數字高於 OpenAI 迄今公開揭露者",),
+    "highlight 61": ("開發代理的團隊可以留意代理監控與事故揭露",),
+    "highlight 62": ("攻擊者在 18:16 至 18:29 UTC 間送出 69 筆惡意請求",),
+    "highlight 63": ("Aikido 依封裝痕跡研判上傳者持有有效的發布憑證，憑證如何取得尚不清楚；Aikido 建議",),
+    "highlight 64": ("單一 Falcon Flex 合約等整合安排都寫在交割之後",),
+    "highlight 66": ("遠端存取先進「超級智慧」（SI）晶片與伺服器的安排。**",),
+    "ref rows 61-68": ("處理經第三國資料中心遠端存取先進晶片與伺服器的安排。 |",),
+    "trend security registry": ("套件登錄服務與套件發布憑證成為攻擊目標。",),
+    "trend hardware export control": ("新聞稿未說明原因 [[65.",),
+    "limitation second round": ("原頁連向加州檢察長新聞稿，但該站在查核環境無法解析",),
+    "report counts": ("再補入 2 筆（ref-69、ref-70），正式參考資料共 70 筆",),
+    "plan row 2": ("第二輪補入 8 筆、第三輪補入 2 筆，正式共 70 筆） | 完成 |",),
+    "plan row 6": ("完成（ref-1 至 ref-70 與內文一一對應）",),
+    "plan row 11": ("| 12 | 第三輪查核：重抓 68 筆原頁",),
+    "plan error rows": ("| 備註與資料限制的否定式主張（第三輪） |",),
+    "notes tools": ("第三輪查核由 Claude Code（Opus 5.5）主編",),
+    "validator formal": ('assert_count 70 "$formal_sources" "正式來源數"',),
+    "validator refs": ('assert_count 70 "$ref_count" "參考資料筆數"',),
+    "validator loop": ('while [ "$n" -le 70 ]; do',),
+    "validator echo": ("（正式來源 70、淘汰 75、分類 12、引用 ref-1..70 一致）",),
+}
+
+
+def superseded(text: str, label: str) -> bool:
+    return any(a in text for a in SUPERSEDED.get(label, ()))
+
 
 def replace(text: str, old: str, new: str, label: str, count: int = 1) -> str:
-    """舊字串恰好出現 count 次才替換；舊字串已不在且新字串已在視為已套用。新字串不得包含舊字串。"""
+    """舊字串恰好出現 count 次才替換；舊字串已不在且新字串（或後輪標記）已在視為已套用。新字串不得包含舊字串。"""
     if old in new:
         problems.append(f"{label}: 新字串包含舊字串")
         return text
     n_old = text.count(old)
-    if n_old == 0 and new in text:
+    if n_old == 0 and (new in text or superseded(text, label)):
         return text
     if n_old == count:
         changed.append(label)
@@ -109,8 +139,8 @@ for old, new, label, count in fixes:
 
 # ---------- 第二輪補搜補入的 8 筆正式來源（接在表末，不重排編號） ----------
 def insert_before(text: str, anchor: str, addition: str, label: str) -> str:
-    """在唯一錨點前插入一段；該段已在文中視為已套用。"""
-    if addition in text:
+    """在唯一錨點前插入一段；該段（或後輪標記）已在文中視為已套用。"""
+    if addition in text or superseded(text, label):
         return text
     n = text.count(anchor)
     if n != 1:
@@ -249,7 +279,7 @@ for e in NEW:
 
 # 參考資料表：接在 ref-60 列之後（錨點取 ref-60 列尾與其後的空行）
 REF60_TAIL = "[中央社](https://www.cna.com.tw/news/ait/202611250314.aspx) | 其他領域科技應用突破 |\n"
-if ref_rows not in build:
+if ref_rows not in build and not superseded(build, "ref rows 61-68"):
     if build.count(REF60_TAIL + "\n") != 1:
         problems.append("ref rows: ref-60 列尾錨點不是恰好 1 個")
     else:

@@ -1,13 +1,16 @@
 #!/bin/sh
 # weekly-tech-report-029 撰稿後逐筆稽核（三組稽核代理對照本機原頁）：
 # 以斷言式替換修改 canonical build script，再 build → deliver → validate。可重複執行。
+# 用法：sh scripts/apply-weekly-tech-report-029-audit.sh [check]
+#   check：只乾跑替換，不寫檔、不重建。
 
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 BUILD="$ROOT/scripts/build-weekly-tech-report-029.sh"
+MODE=${1:-apply}
 
-python3 - "$BUILD" <<'PY'
+python3 - "$BUILD" "$MODE" <<'PY'
 import sys
 from pathlib import Path
 
@@ -18,7 +21,7 @@ problems = []
 # 後面的刪減項會改寫前面項目的新字串；這裡列出改寫後的樣子，重跑時視為已套用
 SUPERSEDED = {
     "ref-22 source": ("Exchange Online 因規模問題無法，報導指這是它中斷較久的原因",),
-    "ref-25 premium": ("1.1.1zk 與 1.0.2zt（僅限 Premium support 客戶）。\n",),
+    "ref-25 premium": ("1.1.1zk 與 1.0.2zt（僅限 Premium support 客戶）。\n", "另列僅限 Premium support 客戶的 3.0.24、1.1.1zk 與 1.0.2zt。\n"),
     # 以下為第二輪查核（apply-weekly-tech-report-029-second-audit.sh）改寫後的樣子
     "ref-3 report rollout": ("即日起陸續在 Gemini API、Gemini for business，以及 Pro 與 Ultra 訂閱者的 Gemini 應用程式推出",),
     "ref-13 Salesforce": ("並作為預防措施，正在確認預覽與正式環境的 Optimizely 腳本皆已停用",),
@@ -32,6 +35,11 @@ SUPERSEDED = {
     "ref-50 trend": ("蔡依林大巨蛋場次以全實名制對抗黃牛，並設每場次限購",),
     "ref-52 limitation": ("Spotify 報導原頁連向 Spotify 支援頁、Suno Bridge 原頁連向 Suno 公告",),
     "notes audit section": ("ref-1 至 ref-60 一致。\n\n## 第二輪查核",),
+    # 以下為第三輪查核（apply-weekly-tech-report-029-third-audit.sh）改寫後的樣子
+    "ref-21/23/25 trend": ("Apache 據報遭利用的漏洞在 mod_http2",),
+    "ref-25 trim 2": ("另列僅限 Premium support 客戶的 3.0.24、1.1.1zk 與 1.0.2zt。\n",),
+    "ref-27 trend": ("同時認為可以用準備資產的最低流動性要求取代",),
+    "ref-51 report": ("數字為報導引述的 TIDAL 數據，TIDAL 原始公告未取得",),
 }
 
 
@@ -261,6 +269,8 @@ if not DRY:
     build_path.write_text(build, encoding="utf-8")
 print("ok", len(fixes))
 PY
+
+[ "$MODE" = "check" ] && exit 0
 
 sh "$ROOT/scripts/build-weekly-tech-report-029.sh"
 sh "$ROOT/scripts/deliver-weekly-tech-report.sh" weekly-tech-report-029 2026-11-28

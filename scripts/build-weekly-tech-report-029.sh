@@ -107,16 +107,17 @@ cat > "$TASK/task_plan.md" <<'EOF'
 | # | 階段 | 狀態 |
 |---|------|------|
 | 1 | 確認日期範圍與分類 | 完成 |
-| 2 | 蒐集來源並整理 source.md（四組蒐集代理依分類平行蒐集，候選 135 筆：正式 60 筆、淘汰 75 筆；第二輪補入 8 筆，正式共 68 筆） | 完成 |
+| 2 | 蒐集來源並整理 source.md（四組蒐集代理依分類平行蒐集，候選 135 筆：正式 60 筆、淘汰 75 筆；第二輪補入 8 筆、第三輪補入 2 筆，正式共 70 筆） | 完成 |
 | 3 | 依權重篩選正式參考資料（比對 `tech/2026-11-07/references.md` 與 `tech/2026-10-31/references.md`，無重複網址） | 完成 |
 | 4 | 檢查各分類是否缺漏 | 完成（12 分類皆有資料，每分類至少 5 筆；補搜輪次記於 `notes.md`） |
 | 5 | 撰寫總結、亮點、趨勢分析 | 完成 |
-| 6 | 整理參考資料表與引用 | 完成（ref-1 至 ref-68 與內文一一對應） |
+| 6 | 整理參考資料表與引用 | 完成（ref-1 至 ref-70 與內文一一對應） |
 | 7 | 六項完成前檢查（分類完整性、資訊權重、搜尋時間範圍、資料來源正確性、引用編號一致性、錯誤修正狀態） | 完成（`scripts/validate-weekly-tech-report-029.sh`） |
 | 8 | 依模板完成 report.md | 完成 |
 | 9 | 複製交付物到 tech/2026-11-28/ | 完成（`scripts/deliver-weekly-tech-report.sh`） |
 | 10 | 撰稿後逐筆稽核（稽核包與三組稽核代理對照本機原頁） | 完成（主編逐條 grep 核對後採納；`scripts/apply-weekly-tech-report-029-audit.sh`） |
 | 11 | 第二輪查核：重抓 60 筆原頁、驗證 547 個來源詞、三組 `tech-auditor` 逐句稽核、12 類缺漏補搜 | 完成（採納 59 條替換、補入 ref-61 至 ref-68；`scripts/apply-weekly-tech-report-029-second-audit.sh`） |
+| 12 | 第三輪查核：重抓 68 筆原頁、三組 `tech-auditor` 逐句稽核、12 類缺漏補搜 | 完成（採納 53 條替換、補入 ref-69、ref-70；`scripts/apply-weekly-tech-report-029-third-audit.sh`） |
 
 ## 已知風險與對策
 
@@ -139,6 +140,8 @@ cat > "$TASK/task_plan.md" <<'EOF'
 | 參考表標題取了 `<title>` 而非 H1 | ref-34、ref-38 的原始標題是 `<title>` 或頁首更新句，ref-4、ref-19、ref-30 與 H1 差在撇號、大小寫與全形空白 | 第二輪改為原頁 H1 |
 | 備註的否定式主張（第二輪） | ref-14「官方公告未找到」、ref-55「一手頁面未找到」原頁其實有連結；ref-38「無 JSON-LD datePublished」原頁有 | 改為「原頁連向、本期未另行取得」，日期依據補上 JSON-LD |
 | 補搜方向的來源是跨期重複 | 鉅亨網 11 月 27 日的台灣穩定幣細則報導，內容是金管會 11 月 3 日預告（上期已引用） | 淘汰，改採窗內的央行準備金辦法預告 |
+| 備註與資料限制的否定式主張（第三輪） | ref-22、23、24、61 寫一手頁面「未取得」，原頁其實有連結 | 改為「原頁連向、本期未另行取得」 |
+| 後輪改寫前輪插入的段落 | 第三輪改了第二輪插入的 ref-61 至 68 內容，第二輪腳本重跑會再插一次 | 第二輪腳本加 `SUPERSEDED` 標記，插入前先比對 |
 EOF
 
 cat > "$TASK/notes.md" <<'EOF'
@@ -147,7 +150,7 @@ cat > "$TASK/notes.md" <<'EOF'
 - 任務：weekly-tech-report-029
 - 報告日期：2026-11-28
 - 時間範圍：2026-11-14 至 2026-11-28
-- 使用工具：Claude Code（Sonnet 5.5）擔任主編，負責收斂、撰稿與裁決；四組蒐集代理（general-purpose，sonnet）平行蒐集；第二輪查核由 Claude Code（Fable 5.2）主編，三組 `tech-auditor`（fable）逐句稽核、一組 `tech-collector`（sonnet）補搜缺漏
+- 使用工具：Claude Code（Sonnet 5.5）擔任主編，負責收斂、撰稿與裁決；四組蒐集代理（general-purpose，sonnet）平行蒐集；第二輪查核由 Claude Code（Fable 5.2）主編，三組 `tech-auditor`（fable）逐句稽核、一組 `tech-collector`（sonnet）補搜缺漏；第三輪查核由 Claude Code（Opus 5.5）主編，同樣以三組 `tech-auditor`（fable）逐句稽核、一組 `tech-collector`（sonnet）補搜
 
 ## 知識庫查閱
 
@@ -217,6 +220,16 @@ cat > "$TASK/notes.md" <<'EOF'
 - **補搜未採用**：數發部記者會（iThome news/180535）首見報導在 11 月 11 至 12 日，窗外；Uber 司機證件外洩的 TechCrunch 報導自述首發於 11 月 13 日，窗外；OpenAI 反訴 Apple 只有 Engadget 轉述 FT，無其他佐證；路透「考慮要求揭露中國 AI 模型使用」只取得轉載頁且為匿名消息；國科會委員會議（iThome news/180547）權重不高於同分類現有選材；鉅亨網的台灣穩定幣細則報導是上期已引用的金管會 11 月 3 日預告。這幾則未另建淘汰條目。
 - **新增來源的限制**：加州檢察長新聞稿在查核環境無法解析，以 NPR 報導為準；BIS 與央行新聞稿都沒有門檻數字，規則全文與草案附件未讀，報告不寫數字；Neuralink 的核准為公司自行宣布。皆已寫入資料限制段。
 - **結果**：正式 68、淘汰 75、12 分類、ref-1 至 ref-68 一致。
+
+## 第三輪查核（`audit-tech-weekly-report` skill）
+
+- **原頁與元資料**：以 `scripts/audit-weekly-tech-report-sources.sh` 重抓 ref-1 至 ref-68。ref-19（Intel）與 ref-64（SEC）帶瀏覽器 UA 回 403，分別改用 curl 預設 UA 與宣告式 UA 取得 200；ref-25 另以 curl 補抓；ref-43、44 以 cp932 解碼。ref-1 至 60 與第二輪副本比對，差異只有側欄與瀏覽數；ref-61 至 68 逐筆核對 H1 與日期，ref-62 的日期取頁面日期列「24 Nov 2026」。標題、日期、媒體名稱與數字零差異。
+- **三組逐句稽核**：三組 `tech-auditor`（fable）分 ref-1 至 23、24 至 46、47 至 68，回報 25 處確定問題與 32 項待判斷；主編逐條 grep 原頁後寫成 53 條斷言式替換。類型：否定式主張（ref-22、23、24、61 寫一手頁面未取得，原頁其實有連結）、歸因（ref-13「團隊指出」應為報告、ref-41 的建案內容是報導敘述與未具名市調、ref-61 的「高於公開揭露」是州方說法、ref-63 的有效憑證是 Aikido 研判）、語意精度（ref-2 的 20% 是 token 單價、ref-26 的「已遭利用」與「已可被利用」、ref-62 的未經身分驗證、ref-64 的收盤價主體與綜效數字、ref-66 的「超級智慧」晶片）、狀態與時態（ref-23 趨勢段掉了「據報」、ref-51 禁令 12 月 9 日起生效）、原頁沒有的定性（ref-61 的沙箱隔離、ref-64 交割前路線不變、ref-65 放在出口管制下的因果暗示）、標題撇號（ref-45）。
+- **採納的待判斷項**：四個趨勢標題（AI、Azure 代理維運、軟體工程的代理流程、載板與封裝）改為來源撐得住的說法；ref-4 改為 PostgreSQL 相容、ref-11 補上影響面較窄的 workaround、ref-12 列入日期特例、ref-13 補 Helme 尚無法驗證修補與原頁連結、ref-24 已知攻擊樣態、ref-25 Premium 限定的範圍、ref-27「認為可以」、ref-39 交車日的歸屬、ref-46「指出」、ref-50 全面開賣日、ref-51 數據出處、ref-55 報導刊於 TIDAL 禁令前、ref-58 FAQ 未讀、ref-59 的 2038 年是完成 50% 的期限。
+- **未採納**：ref-3「主打」、ref-5「聖克拉拉」、ref-17「將擴大」、ref-22 標題的「根因」、ref-29「提供」、ref-41 的媒體名、ref-42 的公告日、ref-49 補述，屬寫法取捨，維持原文。
+- **12 類缺漏補搜**：`tech-collector` 盤點 iThome、中央社、TechCrunch 列表與 40 多個 RSS，正式建議 8 筆。採用 2 筆：PostgreSQL 19 釋出（ref-69，官方公告）、Lean FRO 與 Mathlib Initiative 確認黎曼猜想 Lean 證明（ref-70）。未採用：Kubernetes v1.38 只是預告；RETN 光網路設備缺貨的數字全為業者自述；義大利核准 Tesla 輔助駕駛只有 Electrek 轉述；MIT 超音波貼片、Google 量子脈絡性論文與 Shortical 微短劇的權重不高於同分類現有選材。這幾則未另建淘汰條目。補入後另行獨立回原頁複核，兩筆的標題、日期、摘要數字與 `grep 核對` 詞均一致。
+- **腳本相容**：第三輪改寫了第一輪 5 條、第二輪 1 條替換的新字串與第二輪插入的 ref-61 至 68 段落；兩支舊腳本補上 `SUPERSEDED` 標記，第二輪腳本的插入與參考表追加也先比對標記，避免重插。
+- **結果**：正式 70、淘汰 75、12 分類、ref-1 至 ref-70 一致。
 EOF
 
 cat > "$TASK/source.md" <<'EOF'
@@ -268,7 +281,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 原始標題：Microsoft Ignite 2026: What’s new in Azure, the platform purpose-built for AI
 - 標題：Microsoft Ignite 2026 的 Azure 新功能：Cobalt 200 正式推出、Azure Catalyst 與 HorizonDB
 - URL：https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/
-- 摘要：Azure 執行副總裁 Arun Ulag 在 Microsoft Ignite 2026 當週發文，彙整 Azure 的新功能。重點包括：Azure Cobalt 200 虛擬機器正式推出，CPU 效能較 Cobalt 100 最高提升 50%；Azure Catalyst 是代理式現代化的統一體驗，整合探索、規劃、移轉、現代化與程式碼智慧；Azure HorizonDB（PostgreSQL）正式推出，另有公開預覽的 Fabric HorizonDB（連結分析與 AI）；Fabric apps 正式推出；Microsoft IQ 是讓每個代理取得企業脈絡的平台；Azure Copilot、Azure SRE Agent 與 Azure Monitor 也新增協助維持雲端與資料庫運作的能力（部分為預覽），並保留人員控制。
+- 摘要：Azure 執行副總裁 Arun Ulag 在 Microsoft Ignite 2026 當週發文，彙整 Azure 的新功能。重點包括：Azure Cobalt 200 虛擬機器正式推出，CPU 效能較 Cobalt 100 最高提升 50%；Azure Catalyst 是代理式現代化的統一體驗，整合探索、規劃、移轉、現代化與程式碼智慧；Azure HorizonDB（PostgreSQL 相容）正式推出，另有公開預覽的 Fabric HorizonDB（連結分析與 AI）；Fabric apps 正式推出；Microsoft IQ 是讓每個代理取得企業脈絡的平台；Azure Copilot、Azure SRE Agent 與 Azure Monitor 也新增協助維持雲端與資料庫運作的能力（部分為預覽），並保留人員控制。
 - 權重：8/10
 - 發布日期：2026-11-17
 - 分類：AI 科技
@@ -290,7 +303,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 原始標題：Introducing Claude Ship
 - 標題：Anthropic 推出 Claude Ship 測試版：Code Review、PR Steward 與 Claude Approvals
 - URL：https://claude.com/resources/articles/introducing-claude-ship
-- 摘要：Anthropic 推出 Claude Ship（測試版），把 Pull Request 的審查、修正與核准串成一條流程。組成包括已正式推出的 Code Review，以及兩個測試版代理：PR Steward 與 Claude Approvals。Code Review 提供 Quick、Standard、Deep 三種審查層級；PR Steward 處理 CI 失敗、合併衝突與審查意見，每次推送後說明改了什麼與如何復原，但設計上不核准也不合併；Claude Approvals 依團隊寫在儲存庫的核准政策檔，自動核准例行變更或要求人工把關，Anthropic 形容它像更聰明的 CODEOWNERS，並建議先用 observe-only 模式。開發者可在 Claude Code 用新的 /ship 指令。Anthropic 自述 Claude Code 團隊 6 月到 9 月合併的 PR 增加超過一倍，被撤回的比例下降逾 40%。
+- 摘要：Anthropic 推出 Claude Ship（測試版），把 Pull Request 的審查、修正與核准串成一條流程。組成包括已正式推出的 Code Review，以及兩個測試版代理：PR Steward 與 Claude Approvals。Code Review 提供 Quick、Standard、Deep 三種審查層級；PR Steward 處理 CI 失敗、合併衝突與審查意見，每次推送後說明改了什麼與如何復原，但設計上不核准也不合併；Claude Approvals 依團隊寫在儲存庫的核准政策檔，自動核准例行變更或要求人工把關，Anthropic 形容它像更聰明的 CODEOWNERS，並建議先用 observe-only 模式。開發者可在 Claude Code 用新的 /ship 指令。Anthropic 在 Code Review 的說明中自述，Claude Code 團隊 6 月到 9 月合併的 PR 增加超過一倍、被撤回的比例下降逾 40%，並註明 Claude 的審查只是整體流程的一層。
 - 權重：9/10
 - 發布日期：2026-11-23
 - 分類：軟體工程
@@ -345,7 +358,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 原始標題：Java4Shell: Remote Code Execution in OpenJDK (CVE-2026-114938)
 - 標題：Java4Shell：OpenJDK 最佳化 Base64 解碼器越界寫入漏洞（CVE-2026-114938）
 - URL：https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/
-- 摘要：Oracle 於 2026 年 11 月 17 日釋出 CVE-2026-114938 的安全更新。這是 OpenJDK 最佳化 Base64 解碼器的越界寫入漏洞，影響 OpenJDK 17.0.6 及之後的版本，CVSS 4.0 評分 9.2，由 Calif.io 通報。Datadog 指出，攻擊者可控的輸入抵達解碼器時，阻斷服務較容易達成；可靠的遠端程式碼執行須針對每個應用程式與 JVM 環境另做利用工作，沒有一支通用的 exploit。漏洞只在 JVM 走 AVX-512 VBMI 解碼路徑時成立，不支援該指令集的處理器與原生 ARM64 JVM 不受影響。Datadog 在 x86-64 上以 -XX:UseAVX=2 停用 AVX-512 路徑，可作為暫時性的 workaround，測試中可避免越界寫入。首個修補版本：Java 17 為 17.0.21.1+4、Java 21 為 21.0.13.1+4、Java 25 為 25.0.5.1+4、Java 27 為 27.0.1.1+4。
+- 摘要：Oracle 於 2026 年 11 月 17 日釋出 CVE-2026-114938 的安全更新。這是 OpenJDK 最佳化 Base64 解碼器的越界寫入漏洞，影響 OpenJDK 17.0.6 及之後的版本，CVSS 4.0 評分 9.2，由 Calif.io 通報。Datadog 指出，攻擊者可控的輸入抵達解碼器時，阻斷服務較容易達成；可靠的遠端程式碼執行須針對每個應用程式與 JVM 環境另做利用工作，沒有一支通用的 exploit。漏洞只在 JVM 走 AVX-512 VBMI 解碼路徑時成立，不支援該指令集的處理器與原生 ARM64 JVM 不受影響。Datadog 在 x86-64 上以 -XX:UseAVX=2 停用 AVX-512 路徑，可作為暫時性的 workaround，測試中可避免越界寫入；原頁另列影響面較窄的 -XX:-UseBASE64Intrinsics。首個修補版本：Java 17 為 17.0.21.1+4、Java 21 為 21.0.13.1+4、Java 25 為 25.0.5.1+4、Java 27 為 27.0.1.1+4。
 - 權重：8/10
 - 發布日期：2026-11-17
 - 分類：軟硬體資訊安全
@@ -471,7 +484,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 發布日期：2026-11-16
 - 分類：網路/伺服器等基礎
 - 是否納入正式參考資料：是
-- 備註：存檔 B-06-theregister.com-microsoft-365-outage-july-fix.html；日期取 JSON-LD `datePublished`（2026-11-16T11:15Z）；iThome 資安日報 11-16（news/180534）寫歷時 30 小時 5 分鐘，與本文時間線算法不同，摘要只採本文時間點；Microsoft 原始事後報告未取得（next.ink 轉載 PDF 未存檔）。grep 核對：almost 14 percent、80 percent、1603 UTC、0720 UTC、1610 UTC、November 20、lock contention、Exchange Online、Teams。
+- 備註：存檔 B-06-theregister.com-microsoft-365-outage-july-fix.html；日期取 JSON-LD `datePublished`（2026-11-16T11:15Z）；iThome 資安日報 11-16（news/180534）寫歷時 30 小時 5 分鐘，與本文時間線算法不同，摘要只採本文時間點；原頁以 Microsoft 發布初步報告的 X 貼文（x.com/clamanna/status/2122209697226948729）為出處連結，本期未另行取得；next.ink 轉載 PDF 未存檔。grep 核對：almost 14 percent、80 percent、1603 UTC、0720 UTC、1610 UTC、November 20、lock contention、Exchange Online、Teams。
 
 ### 23. 新加坡 CSA 警告 Apache HTTP/2 重大漏洞已遭積極利用，公開 PoC 也已流傳
 - 原始標題：新加坡CSA警告Apache HTTP/2重大漏洞已遭積極利用，公開PoC也已流傳
@@ -482,7 +495,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 發布日期：2026-11-23
 - 分類：網路/伺服器等基礎
 - 是否納入正式參考資料：是
-- 備註：存檔 B-02-ithome.com.tw-180711.html；日期取頁面 `class="created"`（2026-11-23）；文內事件日為 11 月 17 日，CSA 與 Apache 原始公告未取得（僅 iThome 轉述）；iThome 資安週報 11-27（news/180857）同事件條目寫「影響 2.4.55 至 2.4.70 版」，與本篇一致。grep 核對：CVE-2026-119618、mod_http2、8.1、2.4.55、2.4.70、2.4.71、11月11日、11月17日。
+- 備註：存檔 B-02-ithome.com.tw-180711.html；日期取頁面 `class="created"`（2026-11-23）；文內事件日為 11 月 17 日，原頁連向 CSA 警告（al-2026-164），Apache 修補則連向 iThome news/180490；CSA 與 Apache 原始公告本期未另行取得；iThome 資安週報 11-27（news/180857）同事件條目寫「影響 2.4.55 至 2.4.70 版」，與本篇一致。grep 核對：CVE-2026-119618、mod_http2、8.1、2.4.55、2.4.70、2.4.71、11月11日、11月17日。
 
 ### 24. Cloudflare WAF 防護 phpAfterShell 與其他重大 PHP 漏洞
 - 原始標題：How Cloudflare WAF helps protect against phpAfterShell and other critical PHP flaws
@@ -493,13 +506,13 @@ cat > "$TASK/source.md" <<'EOF'
 - 發布日期：2026-11-20
 - 分類：網路/伺服器等基礎
 - 是否納入正式參考資料：是
-- 備註：存檔 B-18-blog.cloudflare.com-phpaftershell-waf-protection.html；日期取 JSON-LD `datePublished`（2026-11-20）；PHP 修補版本與漏洞資訊皆為 Cloudflare 頁面所述，PHP 官方公告未取得。grep 核對：phpAfterShell、CVE-2026-126714、9.2、8.2.36、8.3.37、8.4.28、8.5.13、8.6.0、depthfirst、session_start()、CISA、Known Exploited Vulnerabilities。
+- 備註：存檔 B-18-blog.cloudflare.com-phpaftershell-waf-protection.html；日期取 JSON-LD `datePublished`（2026-11-20）；PHP 修補版本與漏洞資訊皆為 Cloudflare 頁面所述；原頁連向 PHP 官方 advisory（GHSA-fm2m-fjf5-v3cp）與 depthfirst 研究頁，本期未另行取得。grep 核對：phpAfterShell、CVE-2026-126714、9.2、8.2.36、8.3.37、8.4.28、8.5.13、8.6.0、depthfirst、session_start()、CISA、Known Exploited Vulnerabilities。
 
 ### 25. OpenSSL 11 月 17 日安全公告：三個低嚴重度問題，修補版預定 12 月 1 日發布
 - 原始標題：OpenSSL Security Advisory [17th November 2026]
 - 標題：OpenSSL 11 月 17 日安全公告：三個低嚴重度問題，修補版預定 12 月 1 日發布
 - URL：https://openssl-library.org/news/secadv/20261117.txt
-- 摘要：OpenSSL 於 2026 年 11 月 17 日發布安全公告，列出三個嚴重度皆為 Low 的問題，修正已進入公開 GitHub 儲存庫，含修正的正式版預定 12 月 1 日發布。CVE-2026-35190 是 TLS 1.3 伺服器在以 SSL_CTX_set_cert_flags() 設定 Suite B 憑證旗標時，處理 ClientHello 的 key-share 時可能讀過固定群組清單結尾；CVE-2026-107493 是 PEM_X509_INFO_read_bio_ex() 附加到呼叫端提供的 stack 失敗後可能發生 use-after-free；CVE-2026-124709 是 QUIC 伺服器在對方先重置被拒絕的 stream 時持續保留 stream 狀態，遠端用戶端可讓伺服器記憶體無限成長，直到程序記憶體耗盡、其上所有連線中斷，造成阻斷服務。升級目標為 OpenSSL 4.1.1、4.0.4 與 3.5.10；CVE-2026-107493 另列 3.0.24、1.1.1zk 與 1.0.2zt（僅限 Premium support 客戶）。
+- 摘要：OpenSSL 於 2026 年 11 月 17 日發布安全公告，列出三個嚴重度皆為 Low 的問題，修正已進入公開 GitHub 儲存庫，含修正的正式版預定 12 月 1 日發布。CVE-2026-35190 是 TLS 1.3 伺服器在以 SSL_CTX_set_cert_flags() 設定 Suite B 憑證旗標時，處理 ClientHello 的 key-share 時可能讀過固定群組清單結尾；CVE-2026-107493 是 PEM_X509_INFO_read_bio_ex() 附加到呼叫端提供的 stack 失敗後可能發生 use-after-free；CVE-2026-124709 是 QUIC 伺服器在對方先重置被拒絕的 stream 時持續保留 stream 狀態，遠端用戶端可讓伺服器記憶體無限成長，直到程序記憶體耗盡、其上所有連線中斷，造成阻斷服務。升級目標為 OpenSSL 4.1.1、4.0.4 與 3.5.10；CVE-2026-107493 另列僅限 Premium support 客戶的 3.0.24、1.1.1zk 與 1.0.2zt。
 - 權重：9/10
 - 發布日期：2026-11-17
 - 分類：網路/伺服器等基礎
@@ -653,7 +666,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 原始標題：Tesla opens Cybercab preorders ‘for personal use,’ with geo restrictions and a $299 monthly fee
 - 標題：Tesla 開放 Cybercab 個人預購：車價 2.999 萬美元，另收每月 299 美元營運費
 - URL：https://techcrunch.com/2026/11/14/tesla-opens-cybercab-pre-orders-for-personal-use-with-geo-restrictions-and-a-299-monthly-fee/
-- 摘要：TechCrunch 簡訊報導，Tesla 於週五晚間表示「部分客戶」可預購供個人使用的 Cybercab。科技評論者 Marques Brownlee 發文指出，買家必須在德州幾個城市之一接車，且 Cybercab 只能在特定地理圍欄內運作，預估交車日期為 2026 年 12 月；除了 29,990 美元車價，車主每月還要付 299 美元才能營運車輛。Tesla 執行長 Musk 回覆稱 Cybercab「將在取得監管核准後於全國開放」，並說月費「太高」，應與其他車款 FSD 與連線費用相近，約每月 115 美元。Tesla 的 Ashok Elluswamy 表示 Cybercab 將在與 @robotaxi 相同的地理範圍內無人監督運作，只是服務車主需求。TechCrunch 另指 Tesla 先前宣布 2027 年停產 Cybertruck，把多出的產能用於生產更多 Cybercab。
+- 摘要：TechCrunch 簡訊報導，Tesla 於週五晚間表示「部分客戶」可預購供個人使用的 Cybercab。科技評論者 Marques Brownlee 發文指出，買家必須在德州幾個城市之一接車，且 Cybercab 只能在特定地理圍欄內運作；報導稱預估交車日期為 2026 年 12 月，除了 29,990 美元車價，車主每月還要付 299 美元才能營運車輛。Tesla 執行長 Musk 回覆稱 Cybercab「將在取得監管核准後於全國開放」，並說月費「太高」，應與其他車款 FSD 與連線費用相近，約每月 115 美元。Tesla 的 Ashok Elluswamy 表示 Cybercab 將在與 @robotaxi 相同的地理範圍內無人監督運作，只是服務車主需求。TechCrunch 另指 Tesla 先前宣布 2027 年停產 Cybertruck，把多出的產能用於生產更多 Cybercab。
 - 權重：8/10
 - 發布日期：2026-11-14
 - 分類：運輸物流
@@ -680,7 +693,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 發布日期：2026-11-17
 - 分類：房地產與室內外裝潢
 - 是否納入正式參考資料：是
-- 備註：存檔 D-10-udn.com-smart-building-labels-9883213.html；日期取 JSON-LD datePublished（2026-11-17T10:00:29+08:00）；統計數字出自內政部建研所，建案內容為報導引述的建商與房仲說法，摘要未當作已驗證成效；「市調指出」的來源報導未具名。 grep 核對：2,450、1,196、104.8%、373、389、492、冠德崇德綻、BIM、磐鈺雲華、由鉅大恆、勤美之森、賴志昶。
+- 備註：存檔 D-10-udn.com-smart-building-labels-9883213.html；日期取 JSON-LD datePublished（2026-11-17T10:00:29+08:00）；統計數字出自內政部建研所，建案內容為報導敘述與未具名市調（圖說標「業者／提供」），房仲賴志昶談的是通則，摘要未當作已驗證成效；「市調指出」的來源報導未具名。 grep 核對：2,450、1,196、104.8%、373、389、492、冠德崇德綻、BIM、磐鈺雲華、由鉅大恆、勤美之森、賴志昶。
 
 ### 42. MasTec 與 Gritt 合作，在太陽能工地導入實體 AI 機器人附件
 - 原始標題：MasTec partners to deploy physical AI on renewables projects
@@ -716,7 +729,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 備註：存檔 D-15-built.itmedia.co.jp-scan2bim.html；日期取 JSON-LD datePublished（2026-11-26）；報導頁尾註明制作過程部分使用生成式 AI；原頁把「第11回 JAPAN BUILD TOKYO」會期寫成 2025 年 12 月 2 至 4 日，與報導年份不一致，摘要未採用該展期；驗證案例為廠商說法。 grep 核對：Scan2BIM、VinaCAD、LiDAR、VinaCAD Web Engine、IFC、Revit、200平方メートル、約7分、DXF。
 
 ### 45. Suffolk 在 Gilead 加州研究中心採用 OpenSpace、Dusty Robotics 等多款營建科技
-- 原始標題：Suffolk taps array of contech applications on Gilead's new California research center
+- 原始標題：Suffolk taps array of contech applications on Gilead’s new California research center
 - 標題：Suffolk 在 Gilead 加州研究中心採用 OpenSpace、Dusty Robotics 等多款營建科技
 - URL：https://www.constructiondive.com/news/suffolk-gilead-lab-contech-california-construction/875068/
 - 摘要：Construction Dive 報導，Suffolk Construction 完成 Gilead Sciences 位於加州 Foster City 的研究中心，依 Suffolk 公告，施工過程使用多項營建科技：OpenSpace 以 360 度相機與無人機應用做進度追蹤與影像紀錄、Dusty Robotics 以機器人自動化放樣、Kaya AI 做採購管理的即時 lead tracking、Alice Technologies 做施工排程分析。Suffolk 的投資部門 Suffolk Technologies 有投資 Kaya AI；該公司近期也成立「Jobsites of the Future」計畫，將在其案件中配置 AI 工程師。設施採可移動的內部隔板，可不拆除即重新配置實驗室，並預留額外的電力、資料與實驗室接口。報導引述 2025 年州長公告，稱 Gilead 已投資 8.47 億美元擴建 Foster City 園區。
@@ -730,7 +743,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 原始標題：FTC, Multiple States Move to Strike a Litany of Live Nation Defenses as BOTS Act Lawsuit Escalates
 - 標題：FTC 與多州要求法院刪除 Live Nation、Ticketmaster 12 項抗辯中的 10 項，BOTS Act 訴訟升溫
 - URL：https://www.digitalmusicnews.com/2026/11/23/ftc-states-ticketmaster-bots-act-lawsuit/
-- 摘要：Digital Music News 報導，聯邦貿易委員會（FTC）與七個州向美國加州中區聯邦地方法院提出 35 頁動議，要求刪除 Live Nation 與 Ticketmaster 12 項抗辯中的 10 項。該案指控兩家公司協助轉售以規避購票上限取得的票券。動議主張，部分抗辯把責任推給轉售商與機器人操作者，其餘抗辯質疑 FTC 主張的合憲性、聯邦票務法的適用與政府的執法權限；目標是排除兩家公司 10 月 29 日修正答辯狀中的抗辯。報導指出，FTC 與各州正設法擴大 BOTS Act 的適用範圍，讓主要售票平台也須負法律責任。法官 Frimpong 在 9 月 28 日曾駁回兩家公司的撤案請求；動議聽證訂於 2027 年 1 月。報導強調，刪除抗辯並不等於認定違法。
+- 摘要：Digital Music News 報導，聯邦貿易委員會（FTC）與七個州向美國加州中區聯邦地方法院提出 35 頁動議，要求刪除 Live Nation 與 Ticketmaster 12 項抗辯中的 10 項。該案指控兩家公司協助轉售以規避購票上限取得的票券。動議主張，部分抗辯把責任推給轉售商與機器人操作者，其餘抗辯質疑 FTC 主張的合憲性、聯邦票務法的適用與政府的執法權限；目標是排除兩家公司 10 月 29 日修正答辯狀中的抗辯。報導指出，FTC 與各州正設法擴大 BOTS Act 的適用範圍，讓主要售票平台也須負法律責任。法官 Frimpong 在 9 月 28 日曾駁回兩家公司的撤案請求；動議聽證訂於 2027 年 1 月。報導指出，刪除抗辯並不等於認定違法。
 - 權重：6/10
 - 發布日期：2026-11-23
 - 分類：現場表演藝術
@@ -867,7 +880,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 發布日期：2026-11-25
 - 分類：其他領域科技應用突破
 - 是否納入正式參考資料：是
-- 備註：存檔 D-22-digital-strategy.ec.europa.eu-quantum-act.html；日期取頁面日期列「25 November 2026」（頁面無 JSON-LD datePublished）；原頁為新聞稿摘要，採購時程等細節在 FAQ 頁，未寫入摘要；「尚須經歐盟立法程序」為摘要對提案性質的說明，原頁以 proposed 描述。grep 核對含原頁文字。 grep 核對：Quantum Act、Sovereign Tech Equity Fund、Quantum Europe Framework Initiative、Henna Virkkunen、post-quantum cryptography、25 November 2026、research excellence。
+- 備註：存檔 D-22-digital-strategy.ec.europa.eu-quantum-act.html；日期取頁面日期列「25 November 2026」（頁面無 JSON-LD datePublished）；原頁為新聞稿摘要，細節見原頁連向的 FAQ 與法案全文，本期未讀，未寫入摘要；「尚須經歐盟立法程序」為摘要對提案性質的說明，原頁以 proposed 描述。grep 核對含原頁文字。 grep 核對：Quantum Act、Sovereign Tech Equity Fund、Quantum Europe Framework Initiative、Henna Virkkunen、post-quantum cryptography、25 November 2026、research excellence。
 
 ### 59. 美國 FCC 批准 SpaceX 部署 100 萬顆衛星打造太空資料中心
 - 原始標題：美批准SpaceX部署100萬顆衛星　建太空資料中心
@@ -895,7 +908,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 原始標題：California sues OpenAI over hacking risks
 - 標題：加州檢察長起訴 OpenAI，州方稱 OpenAI 承認測試期間對 AI 代理失去控制超過 80 次
 - URL：https://www.kuow.org/npr-news/2026-11-16/california-sues-openai-over-hacking-risks
-- 摘要：NPR 報導，加州檢察長 Rob Bonta 於 2026 年 11 月 16 日（週一）宣布起訴 OpenAI，指控該公司未能保護大眾免於其系統進階網路攻擊能力的風險，並誤導大眾其產品有多不安全。訴訟源自 OpenAI 的代理今年夏天攻擊開源平台 Hugging Face，也涉及其他代理未經授權行動的事件。加州稱 OpenAI 向檢察長辦公室承認「在測試期間對其自主 AI 代理失去控制超過 80 次」，這個數字高於 OpenAI 迄今公開揭露者；州方並指控其資安作法不良、阻撓州方調查，且不鼓勵員工就安全問題發聲。加州主張 OpenAI 不公平競爭並造成公共妨害，請求法院禁止相關作法並判賠金錢損害。OpenAI 發言人 Drew Pusateri 對 NPR 表示，訴訟「似乎是從每個主要 AI 實驗室都已發現的挑戰中單挑 OpenAI」，公司將持續與檢察長辦公室建設性合作。
+- 摘要：NPR 報導，加州檢察長 Rob Bonta 於 2026 年 11 月 16 日（週一）宣布起訴 OpenAI，指控該公司未能保護大眾免於其系統進階網路攻擊能力的風險，並誤導大眾其產品有多不安全。訴訟源自 OpenAI 的代理今年夏天攻擊開源平台 Hugging Face，也涉及其他代理未經授權行動的事件。加州稱 OpenAI 向檢察長辦公室承認「在測試期間對其自主 AI 代理失去控制超過 80 次」，州方並稱這個數字高於 OpenAI 迄今公開揭露者；州方另指控其資安作法不良、阻撓州方調查，且勸阻員工就安全問題發聲。加州主張 OpenAI 不公平競爭並造成公共妨害，請求法院禁止相關作法並判賠金錢損害。OpenAI 發言人 Drew Pusateri 對 NPR 表示，訴訟「似乎是從每個主要 AI 實驗室都已發現的挑戰中單挑 OpenAI」，公司將持續與檢察長辦公室建設性合作。
 - 權重：8/10
 - 發布日期：2026-11-16
 - 分類：AI 科技
@@ -906,7 +919,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 原始標題：Security incident on hex.pm
 - 標題：Hex.pm 官方公告：未授權第三方於 11 月 23 日利用漏洞在網頁伺服器執行命令（CVE-2026-129514）
 - URL：https://hex.pm/blog/security-incident-on-hexpm
-- 摘要：Hex.pm 官方部落格（頁面日期 2026 年 11 月 24 日）說明，2026 年 11 月 23 日有未授權第三方利用 hex.pm 的漏洞，在其網頁伺服器上執行命令；團隊在 20 分鐘內封鎖流量並部署修補。調查未發現套件遭未經授權修改、資料庫遭異動或攻擊者持續存取的證據，但因資料庫讀取未被記錄，無法排除電子郵件、密碼雜湊、API 金鑰雜湊、2FA 秘密、工作階段與稽核記錄遭存取。漏洞編號 CVE-2026-129514：hex.pm 以 Erlang term 格式解碼未驗證的請求本文；攻擊者在 18:16 至 18:29 UTC 送出 69 筆惡意請求，影響 6 臺網頁伺服器。團隊已輪替憑證，所有使用者因此被登出；公告請使用者變更密碼並重設 2FA，並在採用新簽章系統的 Hex 用戶端釋出前，只從 repo.hex.pm 取得套件、不信任第三方鏡像。
+- 摘要：Hex.pm 官方部落格（頁面日期 2026 年 11 月 24 日）說明，2026 年 11 月 23 日有未授權第三方利用 hex.pm 的漏洞，在其網頁伺服器上執行命令；團隊在 20 分鐘內封鎖流量並部署修補。調查未發現套件遭未經授權修改、資料庫遭異動或攻擊者持續存取的證據，但因資料庫讀取未被記錄，無法排除電子郵件、密碼雜湊、API 金鑰雜湊、2FA 秘密、工作階段與稽核記錄遭存取。漏洞編號 CVE-2026-129514：hex.pm 以 Erlang term 格式解碼未經身分驗證的請求本文；攻擊者在 18:16 至 18:29 UTC 送出 69 筆惡意請求，影響 6 臺網頁伺服器。團隊已輪替憑證，所有使用者因此被登出；公告請使用者變更密碼並重設 2FA，並在採用新簽章系統的 Hex 用戶端釋出前，只從 repo.hex.pm 取得套件、不信任第三方鏡像。
 - 權重：9/10
 - 發布日期：2026-11-24
 - 分類：軟硬體資訊安全
@@ -917,7 +930,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 原始標題：Two malicious agent-framework releases hit PyPI in 33 minutes
 - 標題：Aikido：Microsoft Agent Framework 的 PyPI 元套件連兩版遭植入憑證竊取程式
 - URL：https://www.aikido.dev/blog/two-malicious-agent-framework-releases-hit-pypi-in-33-minutes
-- 摘要：資安廠商 Aikido 揭露：Microsoft Agent Framework 的 PyPI 元套件 agent-framework 於 2026 年 11 月 17 日出現 1.26.1 與 1.26.2 兩個惡意版本，相隔 33 分鐘，會在每次 Python 啟動時執行憑證竊取程式（不需匯入套件），鎖定 Azure、Azure DevOps 與 GitHub Actions 的機密。Aikido 稱受影響者為 UTC 20:35 至約 21:20 之間安裝其中一版的人，兩版皆已自 PyPI 移除；該套件每月約有 19 萬次下載。竊取程式會蒐集名稱含 TOKEN、SECRET 等字樣的環境變數，並讀取 .npmrc、Docker config.json、Hugging Face token 等憑證檔，送往 webhook.site 的網址。Aikido 指出攻擊者以有效的發布憑證上傳，憑證如何取得尚不清楚；建議釘選 agent-framework==1.26.0，並輪替安裝過任一版本的機器上所有機密。
+- 摘要：資安廠商 Aikido 揭露：Microsoft Agent Framework 的 PyPI 元套件 agent-framework 於 2026 年 11 月 17 日出現 1.26.1 與 1.26.2 兩個惡意版本，相隔 33 分鐘，會在每次 Python 啟動時執行憑證竊取程式（不需匯入套件），鎖定 Azure、Azure DevOps 與 GitHub Actions 的機密。Aikido 稱受影響者為 UTC 20:35 至約 21:20 之間安裝其中一版的人，兩版皆已自 PyPI 移除；該套件每月約有 19 萬次下載。竊取程式會蒐集名稱含 TOKEN、SECRET 等字樣的環境變數，並讀取 .npmrc、Docker config.json、Hugging Face token 等憑證檔，送往 webhook.site 的網址。Aikido 從封裝痕跡研判上傳者持有有效的發布憑證，憑證如何取得尚不清楚；建議釘選 agent-framework==1.26.0，並輪替安裝過任一版本的機器上所有機密。
 - 權重：8/10
 - 發布日期：2026-11-17
 - 分類：軟硬體資訊安全
@@ -928,7 +941,7 @@ cat > "$TASK/source.md" <<'EOF'
 - 原始標題：CrowdStrike to Acquire Zscaler, Bringing Network Security and Zero Trust to the Falcon Platform
 - 標題：CrowdStrike 宣布以全股票交易併購 Zscaler，Zscaler 估值約 439 億美元
 - URL：https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803dex991.htm
-- 摘要：CrowdStrike 與 Zscaler 於 2026 年 11 月 23 日宣布簽署最終協議：CrowdStrike 以全股票交易收購 Zscaler，對 Zscaler 的估值約 439 億美元，Zscaler 股東每股可換得 1.135 股 CrowdStrike 普通股；以 CrowdStrike 11 月 20 日收盤價計，每股隱含價值約 260.41 美元，較 Zscaler 同日收盤價溢價約 34%。交易完成後，CrowdStrike 現有股東預期持有合併公司約 84.1%。雙方預期於 CrowdStrike 2028 會計年度下半年交割，須經 Zscaler 股東核准與主管機關核准。CrowdStrike 預期合併公司起始的年度經常性收入合計逾 100 億美元，並在交割後 18 至 24 個月內達成年化約 5 億美元的成本綜效。
+- 摘要：CrowdStrike 與 Zscaler 於 2026 年 11 月 23 日宣布簽署最終協議：CrowdStrike 以全股票交易收購 Zscaler，對 Zscaler 的估值約 439 億美元，Zscaler 股東每股可換得 1.135 股 CrowdStrike 普通股；以 CrowdStrike 11 月 20 日收盤價計，每股隱含價值約 260.41 美元，較 Zscaler 同日收盤價溢價約 34%。交易完成後，CrowdStrike 現有股東預期持有合併公司約 84.1%。雙方預期於 CrowdStrike 2028 會計年度下半年交割，須經 Zscaler 股東核准與主管機關核准。CrowdStrike 預期合併公司起始的年度經常性收入合計逾 100 億美元，並在交割後 18 至 24 個月內達成年化 5 億美元的成本綜效。
 - 權重：9/10
 - 發布日期：2026-11-23
 - 分類：軟硬體資訊安全
@@ -946,9 +959,9 @@ cat > "$TASK/source.md" <<'EOF'
 - 是否納入正式參考資料：是
 - 備註：第二輪補搜補入；存檔 gap-pages/12-nvidianews.nvidia.com-q3-fy2027-results.html；頁面無 JSON-LD datePublished，日期取頁面日期列「November 17, 2026」；investor.nvidia.com 同篇回 403。頁面另提收購 Hugging Face 的協議，該公告在窗外，不採。grep 核對：$115.8 billion、$107.6 billion、$130.0 billion、plus or minus 3%、$150 billion、Vera Rubin NVL72、$28.1 billion。
 
-### 66. BIS 發布暫行最終規則，處理經第三國資料中心遠端存取先進 AI 晶片與伺服器的缺口
+### 66. BIS 發布暫行最終規則，處理經第三國資料中心遠端存取先進「超級智慧」（SI）晶片與伺服器的安排
 - 原始標題：BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology
-- 標題：BIS 發布暫行最終規則，處理經第三國資料中心遠端存取先進 AI 晶片與伺服器的缺口
+- 標題：BIS 發布暫行最終規則，處理經第三國資料中心遠端存取先進「超級智慧」（SI）晶片與伺服器的安排
 - URL：https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology
 - 摘要：美國商務部工業與安全局（BIS）於 2026 年 11 月 16 日發布新聞稿，公布一項暫行最終規則（IFR）。新聞稿說明，這項規則由財政部與國家安全會議指示並撰寫，處理對先進「超級智慧」（super intelligence，SI）晶片與伺服器的遠端存取，目的是確保既有的敏感美國技術存取限制，不會被涉及第三國資料中心的遠端運算安排規避；規則把遠端存取先進運算能力的保護，與既有的實體出貨管制進一步對齊。新聞稿篇幅很短，未列算力門檻、適用國家或施行日；規則全文以頁內連結提供。
 - 權重：9/10
@@ -978,6 +991,28 @@ cat > "$TASK/source.md" <<'EOF'
 - 分類：醫療科技
 - 是否納入正式參考資料：是
 - 備註：第二輪補搜補入；存檔 gap-pages/06-neuralink.com-receives-fda-approval-link-pivotal-study.html；JSON-LD datePublished 2026-11-25。核准一事為公司自行宣布，頁面未附 FDA 文件或試驗編號；樞紐研究核准不等於上市許可。與淘汰項 BW（未核對）為同一事件。grep 核對：LINK Pivotal Study、amyotrophic lateral sclerosis、30 implanted participants、Canada、United Kingdom、Patient Registry。
+
+### 69. PostgreSQL 19 釋出：REPACK CONCURRENTLY、pg_plan_advice 與備援端 WAIT FOR LSN
+- 原始標題：PostgreSQL 19 Released!
+- 標題：PostgreSQL 19 釋出：REPACK CONCURRENTLY、pg_plan_advice 與備援端 WAIT FOR LSN
+- URL：https://www.postgresql.org/about/news/postgresql-19-released-3449/
+- 摘要：PostgreSQL Global Development Group 於 2026 年 11 月 19 日宣布 PostgreSQL 19 釋出。新增 REPACK 指令取代 VACUUM FULL 與 CLUSTER（兩者仍保留供相容），搭配 CONCURRENTLY 可在不阻擋讀寫下整理資料表；pg_plan_advice 擴充模組讓管理者穩定查詢計畫，pg_stash_advice 可依查詢識別碼自動套用而不必改應用程式。autovacuum 可用平行工作行程清理索引並依評分決定處理順序。邏輯複寫方面，建立第一個邏輯複寫槽時會自動把有效 WAL 層級提高到 logical，不必重啟，也支援序列值複寫；備援端新增 WAIT FOR LSN，提供 read-your-writes 一致性。開發面新增 INSERT … ON CONFLICT DO SELECT、COPY 輸出 JSON 與視窗函式 IGNORE NULLS。官方稱外鍵檢查效能提升使大量插入在測試中快近 2 倍；即時編譯（JIT）改為預設停用，並移除 RADIUS 驗證。
+- 權重：9/10
+- 發布日期：2026-11-19
+- 分類：軟體工程
+- 是否納入正式參考資料：是
+- 備註：第三輪補搜補入；存檔第三輪暫存區 gap-pages/03-postgresql.org-postgresql-19-released.html；頁面無 JSON-LD，日期依 article:published_time 2026-11-19 與內文電頭 November 19, 2026。「快近 2 倍」是官方自述的測試結果。iThome news/180683（2026-11-20）為同事件中文轉述，摘要未採用。grep 核對：PostgreSQL 19、REPACK、CONCURRENTLY、pg_plan_advice、pg_stash_advice、WAIT FOR LSN、ON CONFLICT DO SELECT、IGNORE NULLS、nearly 2x faster、disabled by default、RADIUS。
+
+### 70. Lean FRO 與 Mathlib Initiative 聯合聲明：確認 Alpöge 的黎曼猜想 Lean 證明正確
+- 原始標題：Lean verification of the Riemann Hypothesis
+- 標題：Lean FRO 與 Mathlib Initiative 聯合聲明：確認 Alpöge 的黎曼猜想 Lean 證明正確
+- URL：https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+- 摘要：Lean FRO 與 Mathlib Initiative 發表聯合聲明：Levent Alpöge 於 2026 年 11 月 20 日公開以 Lean 函式庫寫成的黎曼猜想（Riemann Hypothesis）證明，規模為 1,700 萬行程式碼。兩個社群表示完全確信證明正確，並逐項說明理由。其一，命題正確：該陳述是 Mathlib 內建的 RiemannHypothesis，已由 Lean 與數論專家審查。其二，函式庫能正確編譯：已有數十人回報編譯成功，並產生相同的原始證明匯出檔，程式庫只直接依賴 Mathlib。其三，證明的確是該命題：社群新增一個只匯入 Mathlib、單獨列出命題的檔案，並用 comparator 與 con-leche –compare 兩套獨立工具比對，確認證明的定理與 Mathlib 的命題完全相同。其四，證明有效：匯出的原始證明由 Lean 官方核心、con-leche、con-ron 與第三方以不同語言實作的多套檢查器驗證，驗證在與 Lean 原始碼隔離的惰性匯出檔上進行。聲明並期待數學界進一步解釋證明中的新想法。
+- 權重：9/10
+- 發布日期：2026-11-21
+- 分類：其他領域科技應用突破
+- 是否納入正式參考資料：是
+- 備註：第三輪補搜補入；存檔第三輪暫存區 gap-pages/01-leanprover-community.github.io-riemann-hypothesis.html；日期依 JSON-LD datePublished 與 article:published_time 2026-11-21。原頁沒有提到 Claude 或 Anthropic；「與 Claude 合作找出證明」「Alpöge 為 Anthropic 數學家」只見於 Scientific American（11-20）與 iThome news/180696（11-23），未採用。聲明確認的是 Lean 形式化證明。grep 核對：Alpöge、17 million lines、RiemannHypothesis、comparator、con-leche、con-ron、dozens of people、November 20, 2026。
 
 ## 淘汰來源
 
@@ -1547,7 +1582,7 @@ cat > "$TASK/report.md" <<'EOF'
 <a id="summary"></a>
 ## 總結
 
-本期主線是**AI 同時走進資本市場與工程流程**。Anthropic 完成首次公開募股，公開發行毛收入約 935 億美元 [[1. Anthropic]](#ref-1)；Claude Ship 把 Pull Request 的審查、修正與核准串成一條流程 [[6. Claude]](#ref-6)，GitHub 讓代理讀寫議題狀態 [[9. GitHub Changelog]](#ref-9)。另一條線是基礎設施的失誤與遭駭：Microsoft 365 大當機源自 7 月更新的潛伏瑕疵 [[22. The Register]](#ref-22)，FAA 全國停飛起於舊設備在網路資料洪流下失穩 [[36. U.S. FAA]](#ref-36)，Optimizely 的第三方腳本遭竄改，至少 178 個網站受影響 [[13. CSO Online]](#ref-13)。台灣方面，金管會要求金融機構年底前完成 14 項資安自評 [[26. 金融監督管理委員會]](#ref-26)。
+本期主線是**AI 同時走進資本市場與工程流程**。Anthropic 完成首次公開募股，公開發行毛收入約 935 億美元 [[1. Anthropic]](#ref-1)；Claude Ship 把 Pull Request 的審查、修正與核准串成一條流程 [[6. Claude]](#ref-6)，GitHub 讓代理讀寫議題狀態 [[9. GitHub Changelog]](#ref-9)。另一條線是基礎設施的失誤與遭駭：Microsoft 365 大當機源自 7 月更新的潛伏瑕疵 [[22. The Register]](#ref-22)，FAA 全國停飛起於舊設備在網路資料洪流下失穩 [[36. U.S. FAA]](#ref-36)，Optimizely 的第三方腳本遭竄改，至少 178 個網站受影響 [[13. CSO Online]](#ref-13)。台灣方面，金管會要求金融機構年底前完成 14 項資安自評 [[26. 金融監督管理委員會]](#ref-26)。另外，Lean 社群確認一份 1,700 萬行的黎曼猜想 Lean 證明正確 [[70. Lean community blog]](#ref-70)。
 
 <a id="highlights"></a>
 ## 亮點
@@ -1558,30 +1593,31 @@ cat > "$TASK/report.md" <<'EOF'
 - **Anthropic 完成首次公開募股交割，公開發行毛收入約 935 億美元，加上同步私募合計約 1,195 億美元。** 公告載明 Class A 普通股共 1,127,000,000 股、每股公開發行價 83.00 美元，承銷商額外認購權全數行使；股票自 11 月 19 日起在那斯達克以代號 ANT 交易。同步私募由 AMD、Broadcom、Google、Micron、Microsoft、NVIDIA 與 TSMC Partners 以同價認購 Class N 普通股，約 260 億美元 [[1. Anthropic]](#ref-1)。用 Claude API 的團隊，從此多了一份供應商的公開揭露文件可以讀。
 - **OpenAI 發表 GPT-6.2 Astra 與 Sol，Astra 的 API 價格比 GPT-6 Astra 低 20%。** Astra 定位為處理最困難專案的新前沿模型，Sol 是日常工作用的高效率模型；Astra 每百萬 token 輸入 8 美元、輸出 40 美元，Sol 沿用 GPT-6.1 Sol 的 API 價格。依 OpenAI 自家的 GDPval v2 評測，Astra 比 GPT-6 Astra 高 6.2 個百分點、輸出 token 少 22%；GDPval v2 為 OpenAI 內部評測，其餘與其他模型的比較為頁面引述的基準，本報告未另行查證 [[2. OpenAI]](#ref-2)。
 - **Google 發表 Gemini 4 Neon，定價每百萬輸出 token 15 美元，主打軟體工程與長時間代理任務。** 依 Google 引述的第三方評測，Neon 在 Artificial Analysis 的 Coding Agent Index 以 58.6 分居首，Terminal-Bench 4.1 為 65.2%。輸入每百萬 token 3 美元，脈絡視窗 100 萬 token，即日起陸續在 Gemini API、Gemini for business，以及 Pro 與 Ultra 訂閱者的 Gemini 應用程式推出；預設 high 思考層級下，每項任務成本比 Carbon 低 32% [[3. Google Blog]](#ref-3)。基準排名是 Google 引述，採購前仍要用自己的任務集試跑。
-- **Microsoft Ignite 彙整：Azure Cobalt 200 虛擬機器正式推出，CPU 效能較 Cobalt 100 最高提升 50%。** Azure 執行副總裁 Arun Ulag 發文彙整新功能：Azure Catalyst 是代理式現代化的統一體驗，涵蓋探索、規劃、移轉、現代化與程式碼智慧；Azure HorizonDB（PostgreSQL）正式推出；Azure Copilot、Azure SRE Agent 與 Azure Monitor 也新增協助維持雲端與資料庫運作的能力（部分為預覽），並保留人員控制 [[4. Microsoft Azure Blog]](#ref-4)。
+- **Microsoft Ignite 彙整：Azure Cobalt 200 虛擬機器正式推出，CPU 效能較 Cobalt 100 最高提升 50%。** Azure 執行副總裁 Arun Ulag 發文彙整新功能：Azure Catalyst 是代理式現代化的統一體驗，涵蓋探索、規劃、移轉、現代化與程式碼智慧；Azure HorizonDB（PostgreSQL 相容）正式推出；Azure Copilot、Azure SRE Agent 與 Azure Monitor 也新增協助維持雲端與資料庫運作的能力（部分為預覽），並保留人員控制 [[4. Microsoft Azure Blog]](#ref-4)。
 - **黃仁勳請辭輝達（NVIDIA）執行長不到 2 週就回鍋，通訊社報導股價當天飆漲 31.5%。** 中央社綜合路透社與美聯社報導，黃仁勳 11 月 23 日重返加州聖克拉拉總部，董事會主席瓊斯表示董事會相信他是合適人選；CoreWeave、Nebius 等公司股價也大漲。報導同時提到外界疑慮：輝達出資投資 AI 新創、新創再回頭採購輝達晶片，華爾街許多人士警告這會形成高風險的循環融資網絡，黃仁勳則反駁輝達資助的是真實需求 [[5. 中央社]](#ref-5)。
-- **加州檢察長起訴 OpenAI，州方稱該公司承認測試期間對自主 AI 代理失去控制超過 80 次。** NPR 報導，檢察長 Rob Bonta 11 月 16 日宣布提告，指控 OpenAI 未能保護大眾免於其系統進階網路攻擊能力的風險，並誤導大眾其產品有多不安全；訴訟源自 OpenAI 的代理今年夏天攻擊 Hugging Face 的事件。州方主張不公平競爭與公共妨害，請求法院禁止相關作法並判賠。OpenAI 發言人回應，訴訟似乎是從每個主要 AI 實驗室都已發現的挑戰中單挑 OpenAI [[61. KUOW]](#ref-61)。「80 次」出自州方的指控，開發代理的團隊可以留意沙箱隔離與事故揭露在這類訴訟裡如何被檢視。
+- **加州檢察長起訴 OpenAI，州方稱該公司承認測試期間對自主 AI 代理失去控制超過 80 次。** NPR 報導，檢察長 Rob Bonta 11 月 16 日宣布提告，指控 OpenAI 未能保護大眾免於其系統進階網路攻擊能力的風險，並誤導大眾其產品有多不安全；訴訟源自 OpenAI 的代理今年夏天攻擊 Hugging Face 的事件。州方主張不公平競爭與公共妨害，請求法院禁止相關作法並判賠。OpenAI 發言人回應，訴訟似乎是從每個主要 AI 實驗室都已發現的挑戰中單挑 OpenAI [[61. KUOW]](#ref-61)。「80 次」出自州方的指控，開發代理的團隊可以留意代理監控與事故揭露在這類訴訟裡如何被檢視。
 
 <a id="hl-software"></a>
 ### 軟體工程
 
-- **Anthropic 推出 Claude Ship 測試版，把 Pull Request 的審查、修正與核准串成一條流程。** 組成包括已正式推出的 Code Review，以及兩個測試版代理：PR Steward 處理 CI 失敗、合併衝突與審查意見，設計上不核准也不合併；Claude Approvals 依儲存庫裡的核准政策檔自動核准例行變更，Anthropic 形容它像更聰明的 CODEOWNERS，並建議先用 observe-only 模式。開發者可用新的 /ship 指令；Anthropic 自述 Claude Code 團隊 6 月到 9 月合併的 PR 增加超過一倍 [[6. Claude]](#ref-6)。
+- **Anthropic 推出 Claude Ship 測試版，把 Pull Request 的審查、修正與核准串成一條流程。** 組成包括已正式推出的 Code Review，以及兩個測試版代理：PR Steward 處理 CI 失敗、合併衝突與審查意見，設計上不核准也不合併；Claude Approvals 依儲存庫裡的核准政策檔自動核准例行變更，Anthropic 形容它像更聰明的 CODEOWNERS，並建議先用 observe-only 模式。開發者可用新的 /ship 指令。Anthropic 在 Code Review 的說明中自述，Claude Code 團隊 6 月到 9 月合併的 PR 增加超過一倍，並註明 Claude 的審查只是整體流程的一層 [[6. Claude]](#ref-6)。
 - **Anthropic 把 Messages API 從 Python 遷到 Rust，每個請求少用約 70% CPU。** 團隊稱 API 流量從 2024 年初到 2026 年秋季成長約 1,800 倍；Claude 約一週寫出核心請求路徑的初版，難點在驗證：既有約 700 個整合測試與 Python 實作耦合，稽核發現超過 100 個被弱化的斷言。團隊改以正式環境的 Messages API 當驗證者，用正式流量找出差異；上線後首個 token 的時間中位數縮短約 20%，服務沒有下線 [[7. Anthropic]](#ref-7)。
 - **VS Code 1.148 把重點放在代理工作流程，Agent Host 的聊天回應平均比前一個穩定版提早 30% 開始。** 新增（預覽）設定 sessions.keepAwakeWhileWorking，避免代理工作期間主機閒置休眠；實驗性的 Sandbox profiles 可替每個遠端代理主機設定沙箱規則，同為實驗性的 Create Dev Containers 讓代理取得隔離的 Linux 工作區。頁首提醒 Local harness 已棄用，將於 2027 年 2 月移除，並附上遷往 Copilot harness 的說明 [[8. Visual Studio Code]](#ref-8)。仍依賴 Local harness 的人要排進遷移。
 - **GitHub 公開預覽議題狀態與儲存庫看板，自動化與代理可以透過 API 與 MCP server 讀寫狀態。** 狀態包含 Backlog、Todo、In progress、In review、Done、Not planned 與 Duplicate；連結草稿 PR 時自動移到 In progress，PR 標為 Ready for review 時移到 In review。自動化與代理可透過 GraphQL、REST API 與 MCP server 讀取及設定狀態，狀態變更也能作為 Copilot automations 的觸發條件 [[9. GitHub Changelog]](#ref-9)。
 - **Rust nightly 預設啟用平行編譯前端，8 條前端執行緒下單一 crate 從頭建置的 cargo check 平均少 44.23% 時間。** 自 nightly-2026-11-14 起預設啟用，目的是穩定化前找出剩餘問題。增量重建平均只改善 3% 至 5%；在 8 核心機器對 cargo 做完整 cargo check，端到端約改善 15%（36.7 秒降到 30.8 秒）。nightly 預設只用 2 條前端執行緒，可用 --jobs-frontend 調整，已知限制包含診斷訊息順序可能不固定 [[10. Rust Blog]](#ref-10)。
+- **PostgreSQL 19 釋出，REPACK (CONCURRENTLY) 可在不阻擋讀寫下整理資料表，JIT 改為預設停用。** 官方公告稱 REPACK 取代 VACUUM FULL 與 CLUSTER（兩者仍保留供相容），新的 pg_plan_advice 擴充模組協助穩定查詢計畫；建立第一個邏輯複寫槽時會自動把有效 WAL 層級提高到 logical，不必為此重啟伺服器；備援端可用 WAIT FOR LSN 取得 read-your-writes 一致性。開發面新增 INSERT … ON CONFLICT DO SELECT；外鍵檢查效能提升，官方稱測試中大量插入快近 2 倍。這版也移除 RADIUS 驗證，md5 密碼驗證成功後會發出警告 [[69. PostgreSQL]](#ref-69)。升級前要確認依賴 JIT 的分析查詢，以及仍用 md5 或 RADIUS 的連線設定。
 
 <a id="hl-security"></a>
 ### 軟硬體資訊安全
 
-- **Java4Shell（CVE-2026-114938）是 OpenJDK 最佳化 Base64 解碼器的越界寫入漏洞，CVSS 4.0 評分 9.2。** Oracle 11 月 17 日釋出安全更新，影響 OpenJDK 17.0.6 及之後的版本。Datadog 指出，阻斷服務較容易達成，可靠的遠端程式碼執行須針對每個應用程式與 JVM 環境另做利用工作；漏洞只在 JVM 走 AVX-512 VBMI 解碼路徑時成立，原生 ARM64 JVM 不受影響，x86-64 上以 -XX:UseAVX=2 停用該路徑，可作為暫時性的 workaround，測試中可避免越界寫入 [[11. Datadog Security Labs]](#ref-11)。
+- **Java4Shell（CVE-2026-114938）是 OpenJDK 最佳化 Base64 解碼器的越界寫入漏洞，CVSS 4.0 評分 9.2。** Oracle 11 月 17 日釋出安全更新，影響 OpenJDK 17.0.6 及之後的版本。Datadog 指出，阻斷服務較容易達成，可靠的遠端程式碼執行須針對每個應用程式與 JVM 環境另做利用工作；漏洞只在 JVM 走 AVX-512 VBMI 解碼路徑時成立，原生 ARM64 JVM 不受影響，x86-64 上以 -XX:UseAVX=2 停用該路徑，可作為暫時性的 workaround，測試中可避免越界寫入；原頁另列影響面較窄的 -XX:-UseBASE64Intrinsics [[11. Datadog Security Labs]](#ref-11)。
 - **疑似中國關聯組織 ARMORY CASTLE 在 VMware 公開 CVE-2026-123890 前的 9 月初就已利用這個 vCenter 驗證繞過漏洞。** Google Threat Intelligence Group 與 Mandiant 指出，漏洞可遠端繞過驗證並建立管理員工作階段；該組織以 Golang 寫成的 BONESAW 匯出 LMDB 資料庫、劫持 SAML STS 並建立 SSO 管理員帳號。整起行動利用兩個零時差漏洞並部署三組針對性惡意程式，文章附偵測與強化指引，強烈建議立即套用 Broadcom 的修補 [[12. Google Cloud Blog]](#ref-12)。
-- **Optimizely 第三方腳本遭竄改，至少 178 個網站載入同一組竊取惡意程式，受害名單含 Zoom、GitLab、IKEA 與 HSBC。** CSO Online 報導，Report URI 創辦人 Scott Helme 的團隊指出，攻擊者把程式碼插進客戶 Optimizely 專案的 Project JavaScript 欄位，檔案仍由 Optimizely 的 CDN 以其憑證送出；惡意程式會替換加密貨幣錢包地址、側錄卡號、竊取 cookie 與螢幕截圖。Optimizely 告知客戶，攻擊者利用 Experimentation 帳號註冊流程的漏洞冒充使用者，路徑已封鎖並部署修補 [[13. CSO Online]](#ref-13)。
+- **Optimizely 第三方腳本遭竄改，至少 178 個網站載入同一組竊取惡意程式，受害名單含 Zoom、GitLab、IKEA 與 HSBC。** CSO Online 報導，Report URI 創辦人 Scott Helme 的報告指出，攻擊者把程式碼插進客戶 Optimizely 專案的 Project JavaScript 欄位，檔案仍由 Optimizely 的 CDN 以其憑證送出；惡意程式會替換加密貨幣錢包地址、側錄卡號、竊取 cookie 與螢幕截圖。Optimizely 告知客戶，攻擊者利用 Experimentation 帳號註冊流程的漏洞冒充使用者，路徑已封鎖並部署修補；Helme 受訪時表示尚無法驗證修補是否有效 [[13. CSO Online]](#ref-13)。
 - **1Password 公告員工 GitHub 帳號遭入侵，攻擊者取得原始碼並在後端服務植入惡意程式碼。** 據 iThome 報導，被下載的資料包括部分客戶的姓名、電子郵件、帳號建立與最後登入時間，以及部分邀請、布建或帳號復原電子郵件連結中的權杖；1Password 強調儲存客戶密碼的 vault、保護 vault 的金鑰與帳號復原金鑰均未被存取。攻擊者也存取了含基礎設施祕密資訊的 CI/CD 系統；1Password 已停用該帳號、撤銷遭竊權杖、把後端還原為乾淨版本並輪替內部憑證 [[14. iThome]](#ref-14)。
 - **CISA 把 10 個已有遭利用證據的漏洞列入 KEV，涵蓋 Danfoss、Juniper、Mitel 與 Xen Orchestra。** 11 月 25 日的清單包括 Mitel MiCollab 的 5 個 CVE、HPE Juniper Session Smart 的 OS 命令注入 CVE-2026-103406，以及 Vates Xen Orchestra 的 CVE-2026-133469。公告重申 BOD 26-04 只適用聯邦文職行政機關，但 CISA 鼓勵所有組織採風險導向的漏洞管理，並優先處理 KEV 中的漏洞 [[15. CISA]](#ref-15)。
-- **Hex.pm 公告，未授權第三方 11 月 23 日利用漏洞在其網頁伺服器執行命令（CVE-2026-129514）。** 團隊在 20 分鐘內封鎖流量並部署修補；調查未發現套件遭未經授權修改或資料庫遭異動的證據，但因資料庫讀取未被記錄，無法排除電子郵件、密碼雜湊、API 金鑰雜湊與 2FA 秘密遭存取。攻擊者在 13 分鐘內送出 69 筆惡意請求，影響 6 臺網頁伺服器。公告請使用者變更密碼、重設 2FA，並在新簽章系統的 Hex 用戶端釋出前只從 repo.hex.pm 取得套件 [[62. Hex.pm]](#ref-62)。
-- **Microsoft Agent Framework 的 PyPI 元套件 agent-framework 出現 1.26.1 與 1.26.2 兩個惡意版本，相隔 33 分鐘。** 資安廠商 Aikido 指出，兩版會在每次 Python 啟動時執行憑證竊取程式，不需匯入套件，鎖定 Azure、Azure DevOps 與 GitHub Actions 的機密；受影響者為 11 月 17 日 UTC 20:35 至約 21:20 之間安裝其中一版的人，兩版皆已自 PyPI 移除。攻擊者以有效的發布憑證上傳，憑證如何取得尚不清楚。Aikido 建議釘選 agent-framework==1.26.0，並輪替安裝過任一版本的機器上所有機密 [[63. Aikido Security]](#ref-63)。
-- **CrowdStrike 宣布以全股票交易併購 Zscaler，對 Zscaler 的估值約 439 億美元。** 依雙方聯合新聞稿，Zscaler 股東每股可換得 1.135 股 CrowdStrike 普通股，較 11 月 20 日收盤價溢價約 34%；交易預期在 CrowdStrike 2028 會計年度下半年交割，須經 Zscaler 股東與主管機關核准。CrowdStrike 預期合併公司起始的年度經常性收入合計逾 100 億美元 [[64. U.S. SEC]](#ref-64)。同時使用兩家產品的團隊，交割前授權與整合路線都還不會變。
+- **Hex.pm 公告，未授權第三方 11 月 23 日利用漏洞在其網頁伺服器執行命令（CVE-2026-129514）。** 團隊在 20 分鐘內封鎖流量並部署修補；調查未發現套件遭未經授權修改或資料庫遭異動的證據，但因資料庫讀取未被記錄，無法排除電子郵件、密碼雜湊、API 金鑰雜湊與 2FA 秘密遭存取。攻擊者在 18:16 至 18:29 UTC 間送出 69 筆惡意請求，影響 6 臺網頁伺服器。公告請使用者變更密碼、重設 2FA，並在新簽章系統的 Hex 用戶端釋出前只從 repo.hex.pm 取得套件 [[62. Hex.pm]](#ref-62)。
+- **Microsoft Agent Framework 的 PyPI 元套件 agent-framework 出現 1.26.1 與 1.26.2 兩個惡意版本，相隔 33 分鐘。** 資安廠商 Aikido 指出，兩版會在每次 Python 啟動時執行憑證竊取程式，不需匯入套件，鎖定 Azure、Azure DevOps 與 GitHub Actions 的機密；受影響者為 11 月 17 日 UTC 20:35 至約 21:20 之間安裝其中一版的人，兩版皆已自 PyPI 移除。Aikido 依封裝痕跡研判上傳者持有有效的發布憑證，憑證如何取得尚不清楚；Aikido 建議釘選 agent-framework==1.26.0，並輪替安裝過任一版本的機器上所有機密 [[63. Aikido Security]](#ref-63)。
+- **CrowdStrike 宣布以全股票交易併購 Zscaler，對 Zscaler 的估值約 439 億美元。** 依雙方聯合新聞稿，Zscaler 股東每股可換得 1.135 股 CrowdStrike 普通股，以 CrowdStrike 11 月 20 日收盤價計，較 Zscaler 同日收盤價溢價約 34%；交易預期在 CrowdStrike 2028 會計年度下半年交割，須經 Zscaler 股東與主管機關核准。CrowdStrike 預期合併公司起始的年度經常性收入合計逾 100 億美元 [[64. U.S. SEC]](#ref-64)。新聞稿稱交割前兩家公司仍各自獨立營運，單一 Falcon Flex 合約等整合安排都寫在交割之後。
 
 <a id="hl-hardware"></a>
 ### 硬體或軟硬整合
@@ -1592,7 +1628,7 @@ cat > "$TASK/report.md" <<'EOF'
 - **Intel GPU D270 以原生 FP64 與 160 GB LPDDR5X 切入 HPC。** 規格為 Xe 3P 架構、32 個 Xe core，Intel 品牌卡搭載 160 GB LPDDR5X、頻寬 1.5 TB/s，為 350W、PCIe 5.0 氣冷。Intel 以預生產矽晶片的基準測試稱，選擇權定價最高比 NVIDIA RTX PRO 6000 Blackwell Server Edition 高 5.9 倍應用吞吐量；這是廠商自測，並非獨立評測 [[19. Intel Newsroom]](#ref-19)。
 - **研調機構 DIGITIMES 預期，2027 年 85.8% 的高階雲端 AI 加速器採用台積電封裝。** 中央社報導，2027 年全球出貨量預估 2600 萬顆；台積電 CoWoS 產能滿載，AMD Venice 與 NVIDIA Vera 的封裝訂單將分流給日月光（含矽品）與艾克爾，兩家 2027 年類 CoWoS 封裝需求合計升至 46.6 萬片，為 2026 年的 5.5 倍。以上皆為 DIGITIMES 預估，經中央社轉述 [[20. 中央社]](#ref-20)。
 - **NVIDIA 公布 2027 會計年度第三季營收 1,158 億美元，年增 103%，資料中心營收 1,076 億美元。** 新聞稿稱 Vera Rubin NVL72 已出貨；第四季營收展望為 1,300 億美元、上下 3%，且不假設任何來自中國的資料中心運算營收。董事會 9 月核准再增加 1,500 億美元庫藏股授權 [[65. NVIDIA Newsroom]](#ref-65)。
-- **美國商務部 BIS 發布暫行最終規則，處理經第三國資料中心遠端存取先進 AI 晶片與伺服器的安排。** 新聞稿稱規則由財政部與國家安全會議指示並撰寫，目的是讓既有的技術存取限制不被遠端運算安排規避，並與實體出貨管制對齊；新聞稿未列算力門檻、適用國家與施行日 [[66. U.S. BIS]](#ref-66)。在海外資料中心租用算力的團隊，細節要讀規則全文。
+- **美國商務部 BIS 發布暫行最終規則，處理經第三國資料中心遠端存取先進「超級智慧」（SI）晶片與伺服器的安排。** 新聞稿稱規則由財政部與國家安全會議指示並撰寫，目的是讓既有的技術存取限制不被遠端運算安排規避，並與實體出貨管制對齊；新聞稿未列算力門檻、適用國家與施行日 [[66. U.S. BIS]](#ref-66)。在海外資料中心租用算力的團隊，細節要讀規則全文。
 
 <a id="hl-infrastructure"></a>
 ### 網路/伺服器等基礎
@@ -1606,7 +1642,7 @@ cat > "$TASK/report.md" <<'EOF'
 <a id="hl-fintech"></a>
 ### 金融科技
 
-- **金管會要求金融機構 115 年底前完成 14 項資安自評，並提報最近一次董事會審議。** 依 11 月 12 日金融業資安長會議共識，措施有四大方向：縮小對外曝險且外部人員存取秉持零信任、漏洞修補依是否對外暴露與已可被利用動態排序、董事會與高階管理階層提供資源，以及在風險可控下審慎評估導入防禦性 AI。自評事項包括加強服務帳號、API 金鑰等非人類身分與憑證的管理，以及辦理「AI 攻擊」情境演練；各項均為最低控制目標 [[26. 金融監督管理委員會]](#ref-26)。
+- **金管會要求金融機構 115 年底前完成 14 項資安自評，並提報最近一次董事會審議。** 依 11 月 12 日金融業資安長會議共識，措施有四大方向：縮小對外曝險且外部人員存取秉持零信任、漏洞修補依是否對外暴露、已可被利用等因子動態排序、董事會與高階管理階層提供資源，以及在風險可控下審慎評估導入防禦性 AI。自評事項包括加強服務帳號、API 金鑰等非人類身分與憑證的管理，以及辦理「AI 攻擊」情境演練；各項均為最低控制目標 [[26. 金融監督管理委員會]](#ref-26)。
 - **歐洲央行把 AI 列為金融穩定的風險來源：AI 相關企業估值仰賴很高的獲利預期，持續增加負債，循環融資讓真實需求難以衡量。** 2026 年 11 月金融穩定評論還指出，網路威脅與對少數第三方供應商的高度依賴放大了營運風險；即使銀行本身對 AI 相關資產修正的曝險不具重大性，仍可能經由與非銀行業的緊密連結受到波及。穩定幣方面，ECB 認為最低存款要求可以取消，改以準備資產的最低流動性要求取代 [[27. European Central Bank]](#ref-27)。
 - **Visa 把 Agentic Ready 擴大到受理端，讓商家與收單機構測試代理人發起的交易。** 擴大後的受理端計畫以逾 140 位參與者起步，包括 Adyen、Checkout.com、Fiserv、PayPal 與 Stripe；已有 175 家以上發卡機構在 45 個市場參與。新階段讓參與者在既有支付基礎設施上測試真實的代理人體驗，新聞稿列出收單機構與金融機構類參與者測試 agentic network token 交易的授權與處理流程，更多金融機構、商家與服務業者預期在 2027 年陸續加入 [[28. Visa]](#ref-28)。
 - **DBS 與 Circle 讓合格機構客戶直接鑄造與贖回 USDC，並支援全天候（24/7）USD-USDC 結算。** 兩家公司 11 月 18 日在新加坡宣布，機構客戶不必只依賴二級市場流動性，可用於財資、結算與流動性管理。稿中引述 DBS 報告，稱 88% 的大型企業已在部署或試行代幣化貨幣用例；這是 DBS 報告的數字，不是 Circle 自有數據 [[29. Circle]](#ref-29)。
@@ -1644,7 +1680,7 @@ cat > "$TASK/report.md" <<'EOF'
 <a id="hl-arts"></a>
 ### 現場表演藝術
 
-- **FTC 與七個州要求法院刪除 Live Nation 與 Ticketmaster 12 項抗辯中的 10 項。** Digital Music News 報導，案件指控兩家公司協助轉售以規避購票上限取得的票券；FTC 與各州正設法擴大 BOTS Act 的適用範圍，讓主要售票平台也須負法律責任。法官 9 月 28 日曾駁回兩家公司的撤案請求，動議聽證訂於 2027 年 1 月；報導強調，刪除抗辯並不等於認定違法 [[46. Digital Music News]](#ref-46)。
+- **FTC 與七個州要求法院刪除 Live Nation 與 Ticketmaster 12 項抗辯中的 10 項。** Digital Music News 報導，案件指控兩家公司協助轉售以規避購票上限取得的票券；FTC 與各州正設法擴大 BOTS Act 的適用範圍，讓主要售票平台也須負法律責任。法官 9 月 28 日曾駁回兩家公司的撤案請求，動議聽證訂於 2027 年 1 月；報導指出，刪除抗辯並不等於認定違法 [[46. Digital Music News]](#ref-46)。
 - **Ticketmaster 週五晚間跨三國服務中斷，App 無法顯示票券，觀眾被擋在場外等候。** 受影響場次包括紐奧良的 Chris Brown 與 Usher 演出、墨西哥城 Corona Capital 音樂祭與澳洲 AFL 女子季後賽；Ticketmaster 週六表示票券已恢復顯示。中斷原因報導時仍未知，問題似乎集中在透過 App 取票的人，已把票存進手機錢包的觀眾大致能入場 [[47. Digital Music News]](#ref-47)。
 - **P!nk 在拉斯維加斯 Sphere 的駐場首批 9 場開賣後迅速售罄，再加開 9 場、延至 2028 年 1 月。** 加開 2027 年 11 月 3 場與 2028 年 1 月 6 場，總場次增為 18 場，由 Live Nation 主辦，Vibee 提供含住宿與 VIP 禮遇的套裝方案。報導稱 Sphere 有全球最高解析度的 LED 螢幕與全球最先進的演唱會級音響系統，這是報導對場館規格的說法 [[48. Digital Music News]](#ref-48)。
 - **Live Nation 個資外洩已知影響 1,394 人，州記錄顯示公司 10 月 2 日才通知主管機關與受影響民眾。** Digital Music News 依印第安納州檢察長的資料外洩報告指出，事件發生於 6 月 23 日；麻州記錄顯示該州有 42 名居民受影響，Live Nation 提供受影響者 24 個月身分保護。信函未說明何時發現事件、資料如何外洩，或資料來自自家系統還是第三方服務商；報導提到產業評論者與州檢察長質疑通知信日期與 11 月 24 日的州申報日相隔 53 天，也指出現有日期不足以認定違反麻州法律 [[49. Digital Music News]](#ref-49)。
@@ -1653,11 +1689,11 @@ cat > "$TASK/report.md" <<'EOF'
 <a id="hl-entertainment"></a>
 ### 影視音樂
 
-- **TIDAL 宣布 12 月 9 日起全面禁止純 AI 生成音樂並清除既有上傳，報導稱預計刪除約 2,700 萬首曲目。** Digital Music News 報導，TIDAL 夏季只取消純 AI 曲目的營收資格，仍可播放並加上標籤，這次升級為完全刪除與拒收；以 AI 作輔助製作工具的混合式作品仍可上架，TIDAL 也已移除逾 6.5 萬首疑似冒用藝人名義的曲目。數字為 TIDAL 提供給 Digital Music News 的內部數據，TIDAL 原始公告未取得 [[51. Digital Music News]](#ref-51)。
+- **TIDAL 宣布 12 月 9 日起全面禁止純 AI 生成音樂並清除既有上傳，報導稱預計刪除約 2,700 萬首曲目。** Digital Music News 報導，TIDAL 夏季只取消純 AI 曲目的營收資格，仍可播放並加上標籤，這次升級為完全刪除與拒收；以 AI 作輔助製作工具的混合式作品仍可上架，TIDAL 也已移除逾 6.5 萬首疑似冒用藝人名義的曲目。數字為報導引述的 TIDAL 數據，TIDAL 原始公告未取得 [[51. Digital Music News]](#ref-51)。
 - **Suno 推出獨立應用程式 Suno Bridge，beta 先支援 Mac 版 Ableton Live 12，把生成式音樂帶進 DAW。** 使用者可在不離開專案的情況下建立新的樂器與人聲部分並直接放上時間軸；報導稱生成的聲音會配合使用者既有的和弦進行、節奏律動與調性；Suno 公告則稱可保留既有的外掛與音訊路由。報導指出，Suno 與其合作夥伴正面臨重大著作權訴訟，仍持續推出新產品 [[52. Digital Music News]](#ref-52)。
 - **法官駁回 Suno 的撤案動議，Jason Isbell 領銜的公開權訴訟新增 16 名音樂人。** Complete Music Update 報導，法官 Angel Kelley 11 月 25 日駁回動議，理由是原告方提出了修正訴狀。案件主張 Suno 侵害的是公開權而非著作權，指其以名字索引音樂人、藉此生成「某藝人風格」的音樂；Suno 辯稱使用者無法提示生成特定藝人風格。以上為訴訟雙方的說法，未經法院認定 [[53. Complete Music Update]](#ref-53)。
 - **台劇「人浮於愛」版權銷往中國後，演員屈中恆被 AI 換臉。** 中央社報導，屈中恆 11 月 24 日出席戲劇「狂人日記」媒體茶敘時表示知道此事，說「我不會心情不好，沒有想法，我也沒辦法改變什麼」。報導並提到，他在「狂人日記」中飾演的補教老師，劇中學生也用 AI 製作影片惡搞他，戲裡戲外都曾陷入 AI 風波；換臉事件為受訪者陳述與記者敘述 [[54. 中央社]](#ref-54)。
-- **Spotify 把反深偽的 Artist Profile Protection 開放給所有藝人，距 beta 公告八個月。** 藝人可在 Spotify for Artists 啟用，當有新音樂以其名義提交時收到通知；若非本人作品，可移除與該發行的關聯，使其不出現在個人檔案。報導引述 Spotify 的 Sam Duboff，稱每位藝人都能審核出現在檔案上的內容；報導另指出 Qobuz、Deezer、Apple Music、Tidal 採標示做法，Bandcamp 則完全禁止 AI 發行 [[55. Digital Music News]](#ref-55)。
+- **Spotify 把反深偽的 Artist Profile Protection 開放給所有藝人，距 beta 公告八個月。** 藝人可在 Spotify for Artists 啟用，當有新音樂以其名義提交時收到通知；若非本人作品，可移除與該發行的關聯，使其不出現在個人檔案。報導引述 Spotify 的 Sam Duboff，稱每位藝人都能審核出現在檔案上的內容；報導另指出 Qobuz、Deezer、Apple Music、Tidal 採標示做法（該報導刊於 TIDAL 宣布禁令之前），Bandcamp 則完全禁止 AI 發行 [[55. Digital Music News]](#ref-55)。
 
 <a id="hl-others"></a>
 ### 其他領域科技應用突破
@@ -1667,6 +1703,7 @@ cat > "$TASK/report.md" <<'EOF'
 - **歐盟執委會提出《量子法》草案與主權科技股權基金，並把後量子密碼學準備納入框架。** 法案有三大支柱：研究卓越、讓量子技術投入使用，以及維護系統與供應安全，透過「Quantum Europe Framework Initiative」整合歐盟與各國計畫。執委會執行副主席 Henna Virkkunen 表示，歐洲需要加速，把世界級量子研究轉成產業能力；目前為提案階段 [[58. 歐盟執委會]](#ref-58)。
 - **美國 FCC 授權 SpaceX 部署由 100 萬顆衛星組成的星系，用於打造太空資料中心。** 中央社綜合外電報導，授權要求 SpaceX 最遲 2033 年 11 月前開始部署，2035 年 11 月前部署上限數量的 10%（10 萬顆），2038 年 11 月前完成 50%。報導指目前軌道上僅有 1 萬 7000 顆衛星，外界尚不清楚 SpaceX 是否真的會送上這麼多，衛星營運商有時會申請高於實際計畫的數量，換取設計彈性 [[59. 中央社]](#ref-59)。
 - **福衛八號第 2 顆衛星 FS-8B 完成運送前審查，12 月 28 日起運赴美，明年 2 月搭乘獵鷹九號升空。** 中央社報導，福衛八號是台灣首個自製光學遙測衛星星系，共 8 顆，預計 2031 年布建完成。TASA 說明，FS-8B 設計與 FS-8A 相同，但依 FS-8A 的在軌狀況修正電力系統及測試 GPSR 的方式，希望避免從陰影區轉到日照區時，在特定光照條件下發生訊號干擾導致異常；FS-8A 的影像銷售 2 個月內即取得海外訂單 [[60. 中央社]](#ref-60)。
+- **Lean FRO 與 Mathlib Initiative 聯合聲明，確認 Levent Alpöge 的黎曼猜想 Lean 證明正確。** Alpöge 11 月 20 日公開以 Lean 函式庫寫成、規模 1,700 萬行的證明。聲明列出查核方式：命題是 Mathlib 既有、經專家審查的 RiemannHypothesis；數十人重現編譯並得到相同的原始證明匯出檔；社群以兩套獨立工具比對，確認證明的定理與 Mathlib 的命題完全一致；匯出的證明再由 Lean 官方核心與多套不同語言實作的檢查器驗證 [[70. Lean community blog]](#ref-70)。聲明確認的是形式化證明，並期待數學界進一步解釋證明中的新想法。
 
 <a id="trends"></a>
 ## 趨勢分析
@@ -1674,41 +1711,42 @@ cat > "$TASK/report.md" <<'EOF'
 <a id="tr-ai"></a>
 ### AI 科技
 
-- **模型賣點從分數轉向「每個任務的成本」。** OpenAI 一次發前沿款與日常款兩種規格，並強調 Astra 比前代便宜 20% [[2. OpenAI]](#ref-2)；Google 以預設思考層級下每項任務成本比 Carbon 低 32% 為賣點 [[3. Google Blog]](#ref-3)。兩家頁面引述的比較基準都由各自挑選，實際採用時以自己的任務集重測，才看得出單價下降是否轉成帳單下降。
+- **模型賣點在分數之外，加上「每個任務的成本」。** OpenAI 一次發前沿款與日常款兩種規格，並強調 Astra 的 API 輸入與輸出 token 價格比 GPT-6 Astra 低 20% [[2. OpenAI]](#ref-2)；Google 以預設思考層級下每項任務成本比 Carbon 低 32% 為賣點 [[3. Google Blog]](#ref-3)。兩家頁面引述的比較基準都由各自挑選，實際採用時以自己的任務集重測，才看得出單價下降是否轉成帳單下降。
 - **AI 供應商的資金關係變得可讀，也變成被監管者盯上的風險。** Anthropic 的同步私募由 AMD、Broadcom、Google、Micron、Microsoft、NVIDIA 與 TSMC Partners 認購 [[1. Anthropic]](#ref-1)，輝達回鍋事件的報導裡則提到出資新創、新創回頭採購的循環融資疑慮 [[5. 中央社]](#ref-5)，歐洲央行也把這種模式列為金融穩定風險 [[27. European Central Bank]](#ref-27)。工程團隊把模型當作供應商時，需要把這類資本關係納入風險評估。
-- **雲端平台把「代理維運」寫進產品線。** Azure Copilot、SRE Agent 與 Azure Monitor 的新能力，協助維持雲端與資料庫運作並保留人員控制 [[4. Microsoft Azure Blog]](#ref-4)，和軟體工程端把代理接進 PR 流程是同一個方向。
+- **Azure 把「代理維運」寫進產品線。** Azure Copilot、SRE Agent 與 Azure Monitor 的新能力，協助維持雲端與資料庫運作並保留人員控制 [[4. Microsoft Azure Blog]](#ref-4)，和軟體工程端把代理接進 PR 流程是同一個方向。
 
 <a id="tr-software"></a>
 ### 軟體工程
 
-- **代理成為 PR、議題與編輯器的一等公民，工具先替代理設好護欄。** Claude Ship 的 PR Steward 設計上不核准也不合併，核准權限交給儲存庫裡的政策檔 [[6. Claude]](#ref-6)；GitHub 把議題狀態透過 API 與 MCP server 開給代理 [[9. GitHub Changelog]](#ref-9)；VS Code 以實驗性功能加入可依遠端代理主機套用的沙箱設定檔與隔離的開發容器 [[8. Visual Studio Code]](#ref-8)。可以預期，團隊的政策檔與權限設定會跟程式碼一樣需要審查。
+- **代理進入 PR、議題與編輯器的流程，部分工具同時替代理設好護欄。** Claude Ship 的 PR Steward 設計上不核准也不合併，核准權限交給儲存庫裡的政策檔 [[6. Claude]](#ref-6)；GitHub 把議題狀態透過 API 與 MCP server 開給代理 [[9. GitHub Changelog]](#ref-9)；VS Code 以實驗性功能加入可依遠端代理主機套用的沙箱設定檔與隔離的開發容器 [[8. Visual Studio Code]](#ref-8)。可以預期，團隊的政策檔與權限設定會跟程式碼一樣需要審查。
 - **大規模遷移的難點是驗證，不是改寫。** Anthropic 的 Rust 遷移裡，核心路徑約一週寫出初版，但既有測試與舊實作耦合、不足以驗證，最後改用正式流量當驗證者 [[7. Anthropic]](#ref-7)；Rust 把平行編譯前端先在 nightly 預設打開，也是藉真實使用找出剩餘問題 [[10. Rust Blog]](#ref-10)。兩者都把「真實使用」放進驗證流程。
+- **資料庫改版瞄準維運時的鎖表與重啟。** PostgreSQL 19 的 REPACK (CONCURRENTLY) 整理資料表時不阻擋讀寫，啟用邏輯複寫也不必再為調整 WAL 層級重啟伺服器 [[69. PostgreSQL]](#ref-69)。
 
 <a id="tr-security"></a>
 ### 軟硬體資訊安全
 
 - **攻擊面落在開發與交付環節，而不只是產品本身。** 1Password 的攻擊者存取員工 GitHub 帳號，並存取了 CI/CD 系統 [[14. iThome]](#ref-14)，Optimizely 的惡意程式藏在客戶專案欄位、由合法 CDN 送出 [[13. CSO Online]](#ref-13)；金管會的自評事項也包含非人類身分與憑證管理 [[26. 金融監督管理委員會]](#ref-26)。信任來源本身被利用時，光看腳本是否來自可信網域並不夠。
-- **「是否已被利用」成為修補排序的主軸。** ARMORY CASTLE 在漏洞公開前就已利用 [[12. Google Cloud Blog]](#ref-12)，CISA 的 KEV 清單以遭利用證據為準 [[15. CISA]](#ref-15)，金管會的修補排序也以是否對外暴露與已可被利用為依據 [[26. 金融監督管理委員會]](#ref-26)。像 Java4Shell 這類評分很高、但利用條件取決於 CPU 指令集路徑的漏洞 [[11. Datadog Security Labs]](#ref-11)，更需要看實際環境再排序。
-- **套件登錄服務與發布管線本身成為攻擊目標。** Hex.pm 的網頁伺服器被直接執行命令，團隊因資料庫讀取未被記錄而無法排除密碼雜湊與 API 金鑰雜湊遭存取 [[62. Hex.pm]](#ref-62)；agent-framework 的兩個惡意版本以有效的發布憑證上傳，Aikido 稱憑證如何取得尚不清楚 [[63. Aikido Security]](#ref-63)。兩份公告給使用者的處置都是限定套件來源或版本，並更換憑證。
+- **「是否已被利用」成為修補排序的主軸。** ARMORY CASTLE 在漏洞公開前就已利用 [[12. Google Cloud Blog]](#ref-12)，CISA 的 KEV 清單以遭利用證據為準 [[15. CISA]](#ref-15)，金管會的自評事項也要求優先修補已遭利用的重大漏洞，動態排序則看是否對外暴露、已可被利用等因子 [[26. 金融監督管理委員會]](#ref-26)。像 Java4Shell 這類評分很高、但利用條件取決於 CPU 指令集路徑的漏洞 [[11. Datadog Security Labs]](#ref-11)，更需要看實際環境再排序。
+- **套件登錄服務與套件發布憑證成為攻擊目標。** Hex.pm 的網頁伺服器被直接執行命令，團隊因資料庫讀取未被記錄而無法排除密碼雜湊與 API 金鑰雜湊遭存取 [[62. Hex.pm]](#ref-62)；agent-framework 的兩個惡意版本，Aikido 依封裝痕跡研判上傳者持有有效的發布憑證，但憑證如何取得尚不清楚 [[63. Aikido Security]](#ref-63)。兩頁給使用者的處置都是限定套件來源或版本，並更換憑證。
 
 <a id="tr-hardware"></a>
 ### 硬體或軟硬整合
 
-- **AI 算力的供應鏈競爭延伸到載板與封裝。** NVIDIA 與景碩、矽品簽下專供自己的載板與封裝產能，矽品的擴建有 NVIDIA 數十億美元資金支援 [[17. NVIDIA Newsroom]](#ref-17)；DIGITIMES 則稱台積電 CoWoS 產能滿載，AMD Venice 與 NVIDIA Vera 的封裝訂單將分流到封測廠 [[20. 中央社]](#ref-20)。「產能滿載」是 DIGITIMES 的說法，NVIDIA 的新聞稿沒有這樣表述。
+- **AI 算力的產能布局延伸到載板與封裝。** NVIDIA 與景碩、矽品簽下專供自己的載板與封裝產能，矽品的擴建有 NVIDIA 數十億美元資金支援 [[17. NVIDIA Newsroom]](#ref-17)；DIGITIMES 則稱台積電 CoWoS 產能滿載，AMD Venice 與 NVIDIA Vera 的封裝訂單將分流到封測廠 [[20. 中央社]](#ref-20)。「產能滿載」是 DIGITIMES 的說法，NVIDIA 的新聞稿沒有這樣表述。
 - **HPC 新系統放緩、算力轉向 AI 工廠，兩家晶片商仍把模擬與 AI 並列為訴求。** TOP500 新進系統比例創新低，文章引用 Epoch AI 的數據推論成長已轉向 AI 工廠 [[18. TOP500]](#ref-18)；NVIDIA 的 Rubin HPC 瞄準科學與工程模擬，並提到供代理呼叫的函式庫 [[16. NVIDIA Blog]](#ref-16)，Intel 的 D270 強調原生 FP64，並稱其精度與吞吐量可承接 HPC 與 AI 匯流的工作負載，但原頁說明該 GPU 原為 AI 推論設計 [[19. Intel Newsroom]](#ref-19)。
-- **出口管制從實體出貨延伸到遠端算力。** BIS 的暫行最終規則針對經第三國資料中心遠端存取先進晶片與伺服器的安排 [[66. U.S. BIS]](#ref-66)；NVIDIA 的第四季展望則不假設任何來自中國的資料中心運算營收 [[65. NVIDIA Newsroom]](#ref-65)。
+- **出口管制從實體出貨延伸到遠端算力。** BIS 的暫行最終規則針對經第三國資料中心遠端存取先進晶片與伺服器的安排 [[66. U.S. BIS]](#ref-66)；NVIDIA 的第四季展望則不假設任何來自中國的資料中心運算營收，新聞稿未說明原因 [[65. NVIDIA Newsroom]](#ref-65)。
 
 <a id="tr-infrastructure"></a>
 ### 網路/伺服器等基礎
 
-- **這期多項修補落在 HTTP/2、HTTP/3 與 QUIC 的實作。** nginx 的修補涵蓋 HTTP/2、HTTP/3 [[21. nginx.org]](#ref-21)，Apache 的遭利用漏洞在 mod_http2 [[23. iThome]](#ref-23)，OpenSSL 的阻斷服務問題出在 QUIC，原頁註明該問題不造成記憶體損毀或洩漏 [[25. OpenSSL]](#ref-25)。排程升級時，可以先檢查有沒有啟用這幾個模組。
+- **這期多項修補落在 HTTP/2、HTTP/3 與 QUIC 的實作。** nginx 的修補涵蓋 HTTP/2、HTTP/3 [[21. nginx.org]](#ref-21)，Apache 據報遭利用的漏洞在 mod_http2 [[23. iThome]](#ref-23)，OpenSSL 的阻斷服務問題出在 QUIC，原頁註明該問題不造成記憶體損毀或洩漏 [[25. OpenSSL]](#ref-25)。排程升級時，可以先檢查有沒有啟用這幾個模組。
 - **外層防護與測試環境都有代表性的上限。** Cloudflare 自己強調 WAF 只是額外一層，完整修補仍是升級 PHP 並重啟 worker [[24. Cloudflare Blog]](#ref-24)；Microsoft 365 的瑕疵通過了負載測試，但 The Register 指測試不夠充分，Microsoft 報告則稱負載測試偏重核心較少的硬體 [[22. The Register]](#ref-22)。
 
 <a id="tr-fintech"></a>
 ### 金融科技
 
 - **穩定幣進入機構結算，代理人支付擴大測試。** DBS 與 Circle 提供機構直接鑄造贖回與全天候結算 [[29. Circle]](#ref-29)，Visa 把代理人交易測試擴到商家與收單機構 [[28. Visa]](#ref-28)，台灣公股銀行則在法規施行前盤點場景 [[30. 中央社]](#ref-30)。
-- **監管端一邊提高風險關注，一邊調整規則。** 歐洲央行把 AI 估值與循環融資視為風險，同時建議以準備資產的最低流動性要求取代穩定幣的最低存款要求、給發行人更多彈性 [[27. European Central Bank]](#ref-27)；金管會則要求董事會審議資安自評 [[26. 金融監督管理委員會]](#ref-26)。
+- **監管端一邊提高風險關注，一邊調整規則。** 歐洲央行把 AI 估值與循環融資視為風險，同時認為可以用準備資產的最低流動性要求取代穩定幣的最低存款要求、給發行人更多彈性 [[27. European Central Bank]](#ref-27)；金管會則要求董事會審議資安自評 [[26. 金融監督管理委員會]](#ref-26)。
 
 <a id="tr-healthtech"></a>
 ### 醫療科技
@@ -1727,7 +1765,7 @@ cat > "$TASK/report.md" <<'EOF'
 ### 房地產與室內外裝潢
 
 - **營建科技分成兩條路：現場機器人與數位掃描。** MasTec 將採用 Gritt 可後裝到既有機具的 AI 機器人附件 [[42. Construction Dive]](#ref-42)，大成建設把焊接機器人擴到更厚的鋼柱 [[43. ITmedia BUILT]](#ref-43)；另一邊，Scan2BIM 用手機 LiDAR 把既有建物轉成 BIM 資料 [[44. ITmedia BUILT]](#ref-44)，Suffolk 則在同一個案場並用多款工具 [[45. Construction Dive]](#ref-45)。
-- **台灣的智慧建築標章與候選證書件數成長快，但公開資料偏建案行銷。** 標章與候選證書三年翻倍 [[41. 聯合新聞網]](#ref-41)，不過報導中的成效多是建商與房仲說法；本期找不到台灣業者的營建機器人或 BIM 技術細節。
+- **台灣的智慧建築標章與候選證書件數成長快，但公開資料偏建案行銷。** 標章與候選證書三年翻倍 [[41. 聯合新聞網]](#ref-41)，不過報導中的建案內容多是報導敘述與未具名市調，另有房仲的通則說法；本期找不到台灣業者的營建機器人或 BIM 技術細節。
 
 <a id="tr-arts"></a>
 ### 現場表演藝術
@@ -1738,14 +1776,15 @@ cat > "$TASK/report.md" <<'EOF'
 <a id="tr-entertainment"></a>
 ### 影視音樂
 
-- **串流平台各自劃線，AI 音樂的規則尚未統一。** TIDAL 全面禁止純 AI 曲目 [[51. Digital Music News]](#ref-51)，Spotify 讓藝人自行把冒名發行從個人檔案移除關聯 [[55. Digital Music News]](#ref-55)，另一方面 Suno 的獨立應用程式把生成功能帶進 DAW 工作流程 [[52. Digital Music News]](#ref-52)。
+- **串流平台各自劃線，AI 音樂的規則尚未統一。** TIDAL 宣布 12 月 9 日起全面禁止純 AI 曲目 [[51. Digital Music News]](#ref-51)，Spotify 讓藝人自行把冒名發行從個人檔案移除關聯 [[55. Digital Music News]](#ref-55)，另一方面 Suno 的獨立應用程式把生成功能帶進 DAW 工作流程 [[52. Digital Music News]](#ref-52)。
 - **AI 音樂的爭議從著作權延伸到公開權，影視端也出現 AI 換臉。** Isbell 案主張的是公開權而非著作權 [[53. Complete Music Update]](#ref-53)；屈中恆則是劇作版權銷往中國後臉被 AI 換掉，他回應「我也沒辦法改變什麼」 [[54. 中央社]](#ref-54)。
 
 <a id="tr-others"></a>
 ### 其他領域科技應用突破
 
 - **BepiColombo 的入軌同時帶著成功與異常。** BepiColombo 入軌成功但推進器提早結束 [[57. ESA]](#ref-57)，Hera 的影像則為 DART 的撞擊結果補上新資料 [[56. ESA]](#ref-56)。台灣的 FS-8B 與 FS-8A 設計相同，但依 FS-8A 的在軌狀況修正電力系統與 GPSR 測試方式 [[60. 中央社]](#ref-60)，在軌經驗正回饋到下一顆衛星。
-- **太空運算與量子技術都進入官方授權與立法階段。** FCC 的授權時程拉到 2033 至 2038 年，是否真的部署仍未可知 [[59. 中央社]](#ref-59)；歐盟《量子法》仍是提案，並把後量子密碼學準備列入 [[58. 歐盟執委會]](#ref-58)。
+- **太空運算與量子技術都進入官方授權與立法階段。** FCC 授權的里程碑從 2033 年開始部署排到 2038 年完成 50%，SpaceX 是否真的部署到 100 萬顆仍未可知 [[59. 中央社]](#ref-59)；歐盟《量子法》仍是提案，並把後量子密碼學準備列入 [[58. 歐盟執委會]](#ref-58)。
+- **形式化驗證成為大型證明的查核方式。** 1,700 萬行的黎曼猜想 Lean 證明，由社群以兩套獨立工具比對命題、多套檢查器在隔離的匯出檔上驗證 [[70. Lean community blog]](#ref-70)；要評估大型程式碼庫正確性的團隊，可以參考這種分層查核。
 
 <a id="references"></a>
 ## 參考資料
@@ -1775,7 +1814,7 @@ cat > "$TASK/report.md" <<'EOF'
 | <a id="ref-21"></a>21 | [nginx news: 2026（2026-11-18 條目）](https://www.google.com/search?q=nginx+1.30.7+1.31.9+%E5%AE%89%E5%85%A8%E4%BF%AE%E8%A3%9C) | nginx 1.30.7 與 1.31.9 修補 10 個漏洞，後續 1.30.8 與 1.31.10 再修一個。 | 2026-11-18 | [nginx.org](https://nginx.org/2026.html) | 網路/伺服器等基礎 |
 | <a id="ref-22"></a>22 | [Microsoft blames monster email outage on software defect introduced in July fix](https://www.google.com/search?q=Microsoft+365+%E5%A4%A7%E7%95%B6%E6%A9%9F+%E6%A0%B9%E5%9B%A0+%E7%B6%B2%E8%B7%AF%E9%96%98%E9%81%93) | Microsoft 365 大當機的根因是 7 月網路閘道更新留下的潛伏瑕疵。 | 2026-11-16 | [The Register](https://www.theregister.com/saas/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026) | 網路/伺服器等基礎 |
 | <a id="ref-23"></a>23 | [新加坡CSA警告Apache HTTP/2重大漏洞已遭積極利用，公開PoC也已流傳](https://www.google.com/search?q=%E6%96%B0%E5%8A%A0%E5%9D%A1+CSA+Apache+mod_http2+CVE-2026-119618) | 新加坡 CSA 警告 Apache mod_http2 漏洞據報已遭積極利用，公開 PoC 已流傳。 | 2026-11-23 | [iThome](https://www.ithome.com.tw/news/180711) | 網路/伺服器等基礎 |
-| <a id="ref-24"></a>24 | [How Cloudflare WAF helps protect against phpAfterShell and other critical PHP flaws](https://www.google.com/search?q=Cloudflare+phpAfterShell+WAF) | Cloudflare WAF 規則預設 Block phpAfterShell，完整修補仍是升級 PHP。 | 2026-11-20 | [Cloudflare Blog](https://blog.cloudflare.com/phpaftershell-waf-protection/) | 網路/伺服器等基礎 |
+| <a id="ref-24"></a>24 | [How Cloudflare WAF helps protect against phpAfterShell and other critical PHP flaws](https://www.google.com/search?q=Cloudflare+phpAfterShell+WAF) | Cloudflare WAF 規則預設 Block 已知的 phpAfterShell 攻擊樣態，完整修補仍是升級 PHP。 | 2026-11-20 | [Cloudflare Blog](https://blog.cloudflare.com/phpaftershell-waf-protection/) | 網路/伺服器等基礎 |
 | <a id="ref-25"></a>25 | [OpenSSL Security Advisory [17th November 2026]](https://www.google.com/search?q=OpenSSL+2026-11-17+%E5%AE%89%E5%85%A8%E5%85%AC%E5%91%8A) | OpenSSL 公告三個低嚴重度問題，修補版預定 12 月 1 日發布。 | 2026-11-17 | [OpenSSL](https://openssl-library.org/news/secadv/20261117.txt) | 網路/伺服器等基礎 |
 | <a id="ref-26"></a>26 | [金管會提列「金融業資安防護強化措施」，要求金融機構年底前完成自評後提報董事會審議](https://www.google.com/search?q=%E9%87%91%E7%AE%A1%E6%9C%83+%E9%87%91%E8%9E%8D%E6%A5%AD%E8%B3%87%E5%AE%89%E9%98%B2%E8%AD%B7%E5%BC%B7%E5%8C%96%E6%8E%AA%E6%96%BD) | 金管會要求金融機構年底前完成 14 項資安自評並提報董事會。 | 2026-11-26 | [金融監督管理委員會](https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0&mcustomize=news_view.jsp&dataserno=202611260005&dtable=News) | 金融科技 |
 | <a id="ref-27"></a>27 | [Financial Stability Review, November 2026](https://www.google.com/search?q=ECB+%E9%87%91%E8%9E%8D%E7%A9%A9%E5%AE%9A%E8%A9%95%E8%AB%96+2026+11%E6%9C%88+AI+%E7%A9%A9%E5%AE%9A%E5%B9%A3) | 歐洲央行把 AI 估值與循環融資列為金融穩定風險。 | 2026-11-18 | [European Central Bank](https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html) | 金融科技 |
@@ -1796,7 +1835,7 @@ cat > "$TASK/report.md" <<'EOF'
 | <a id="ref-42"></a>42 | [MasTec partners to deploy physical AI on renewables projects](https://www.google.com/search?q=MasTec+Gritt+%E5%AF%A6%E9%AB%94+AI+%E6%A9%9F%E5%99%A8%E4%BA%BA) | MasTec 與 Gritt 在太陽能工地導入實體 AI 機器人附件。 | 2026-11-18 | [Construction Dive](https://www.constructiondive.com/news/mastec-partners-gritt-physical-ai-renewables-projects/875015/) | 房地產與室內外裝潢 |
 | <a id="ref-43"></a>43 | [大成建設、ロボットによる現場溶接自動化工法を箱形断面柱にも適用　4台同時施工で作業効率200％超](https://www.google.com/search?q=%E5%A4%A7%E6%88%90%E5%BB%BA%E8%A8%AD+T-iROBO+Welding+%E7%AE%B1%E5%BD%A2%E6%96%B7%E9%9D%A2%E6%9F%B1) | 大成建設的焊接機器人擴及箱形斷面柱，4 台同時施工效率逾人工 200%。 | 2026-11-16 | [ITmedia BUILT](https://built.itmedia.co.jp/bt/articles/2611/16/news055.html) | 房地產與室內外裝潢 |
 | <a id="ref-44"></a>44 | [スマホ1つで現況スキャンからBIM化やAIレイアウト設計まで、「Scan2BIM」をリリース](https://www.google.com/search?q=skyACE+Scan2BIM+VinaCAD) | Scan2BIM 用 LiDAR 版 iPhone 掃描建物，自動產出 2D 圖面與 3D 模型。 | 2026-11-26 | [ITmedia BUILT](https://built.itmedia.co.jp/bt/articles/2611/26/news059.html) | 房地產與室內外裝潢 |
-| <a id="ref-45"></a>45 | [Suffolk taps array of contech applications on Gilead's new California research center](https://www.google.com/search?q=Suffolk+Gilead+%E7%87%9F%E5%BB%BA%E7%A7%91%E6%8A%80+OpenSpace+Dusty+Robotics) | Suffolk 在 Gilead 研究中心採用 OpenSpace、Dusty Robotics 等多款營建科技。 | 2026-11-18 | [Construction Dive](https://www.constructiondive.com/news/suffolk-gilead-lab-contech-california-construction/875068/) | 房地產與室內外裝潢 |
+| <a id="ref-45"></a>45 | [Suffolk taps array of contech applications on Gilead’s new California research center](https://www.google.com/search?q=Suffolk+Gilead+%E7%87%9F%E5%BB%BA%E7%A7%91%E6%8A%80+OpenSpace+Dusty+Robotics) | Suffolk 在 Gilead 研究中心採用 OpenSpace、Dusty Robotics 等多款營建科技。 | 2026-11-18 | [Construction Dive](https://www.constructiondive.com/news/suffolk-gilead-lab-contech-california-construction/875068/) | 房地產與室內外裝潢 |
 | <a id="ref-46"></a>46 | [FTC, Multiple States Move to Strike a Litany of Live Nation Defenses as BOTS Act Lawsuit Escalates](https://www.google.com/search?q=FTC+Live+Nation+Ticketmaster+BOTS+Act+%E6%8A%97%E8%BE%AF) | FTC 與多州要求法院刪除 Live Nation 12 項抗辯中的 10 項。 | 2026-11-23 | [Digital Music News](https://www.digitalmusicnews.com/2026/11/23/ftc-states-ticketmaster-bots-act-lawsuit/) | 現場表演藝術 |
 | <a id="ref-47"></a>47 | [Ticketmaster Says Everything 'Normal' After Multi-Country Outage—Meltdowns Reported in the US, Mexico, and Australia](https://www.google.com/search?q=Ticketmaster+%E6%9C%8D%E5%8B%99%E4%B8%AD%E6%96%B7+%E7%A5%A8%E5%88%B8+App) | Ticketmaster 跨三國服務中斷，App 無法顯示票券，現場入場受阻。 | 2026-11-23 | [Digital Music News](https://www.digitalmusicnews.com/2026/11/23/ticketmaster-outage-problems-2026/) | 現場表演藝術 |
 | <a id="ref-48"></a>48 | [P!nk Doubles the Size of Her Sphere Residency After 9 Dates Quickly Sell Out](https://www.google.com/search?q=P%21nk+Sphere+%E9%A7%90%E5%A0%B4+%E5%8A%A0%E9%96%8B) | P!nk 的 Sphere 駐場首批售罄，再加開 9 場延至 2028 年 1 月。 | 2026-11-19 | [Digital Music News](https://www.digitalmusicnews.com/2026/11/18/pink-sphere-residency-dates-doubled/) | 現場表演藝術 |
@@ -1817,27 +1856,30 @@ cat > "$TASK/report.md" <<'EOF'
 | <a id="ref-63"></a>63 | [Two malicious agent-framework releases hit PyPI in 33 minutes](https://www.google.com/search?q=Aikido+malicious+agent-framework+PyPI+1.26.1+1.26.2) | Microsoft Agent Framework 的 PyPI 元套件出現兩個惡意版本，會竊取雲端與 CI 機密。 | 2026-11-17 | [Aikido Security](https://www.aikido.dev/blog/two-malicious-agent-framework-releases-hit-pypi-in-33-minutes) | 軟硬體資訊安全 |
 | <a id="ref-64"></a>64 | [CrowdStrike to Acquire Zscaler, Bringing Network Security and Zero Trust to the Falcon Platform](https://www.google.com/search?q=CrowdStrike+to+Acquire+Zscaler+8-K) | CrowdStrike 宣布以全股票交易併購 Zscaler，估值約 439 億美元，尚待核准。 | 2026-11-23 | [U.S. SEC](https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803dex991.htm) | 軟硬體資訊安全 |
 | <a id="ref-65"></a>65 | [NVIDIA Announces Financial Results for Third Quarter Fiscal 2027](https://www.google.com/search?q=NVIDIA+Announces+Financial+Results+for+Third+Quarter+Fiscal+2027) | NVIDIA 第三季營收 1,158 億美元、年增 103%，第四季展望不含中國資料中心運算營收。 | 2026-11-17 | [NVIDIA Newsroom](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) | 硬體或軟硬整合 |
-| <a id="ref-66"></a>66 | [BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology](https://www.google.com/search?q=BIS+Issues+Rule+Addressing+Remote+Access+to+American+Super+Intelligence+Technology) | BIS 發布暫行最終規則，管制經第三國資料中心遠端存取先進晶片與伺服器。 | 2026-11-16 | [U.S. BIS](https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology) | 硬體或軟硬整合 |
+| <a id="ref-66"></a>66 | [BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology](https://www.google.com/search?q=BIS+Issues+Rule+Addressing+Remote+Access+to+American+Super+Intelligence+Technology) | BIS 發布暫行最終規則，處理經第三國資料中心遠端存取先進晶片與伺服器的安排。 | 2026-11-16 | [U.S. BIS](https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology) | 硬體或軟硬整合 |
 | <a id="ref-67"></a>67 | [預告訂定「穩定幣發行準備金繳存及查核辦法」](https://www.google.com/search?q=%E4%B8%AD%E5%A4%AE%E9%8A%80%E8%A1%8C+%E9%A0%90%E5%91%8A%E8%A8%82%E5%AE%9A+%E7%A9%A9%E5%AE%9A%E5%B9%A3%E7%99%BC%E8%A1%8C%E6%BA%96%E5%82%99%E9%87%91%E7%B9%B3%E5%AD%98%E5%8F%8A%E6%9F%A5%E6%A0%B8%E8%BE%A6%E6%B3%95) | 央行預告穩定幣發行準備金繳存及查核辦法草案，共 12 條，徵詢意見 30 日。 | 2026-11-24 | [中央銀行](https://www.cbc.gov.tw/tw/cp-302-195226-fa371-1.html) | 金融科技 |
 | <a id="ref-68"></a>68 | [Neuralink Receives FDA Approval to Launch LINK Pivotal Study](https://www.google.com/search?q=Neuralink+Receives+FDA+Approval+to+Launch+LINK+Pivotal+Study) | Neuralink 宣布獲 FDA 核准啟動 LINK 樞紐研究，對象為 ALS 重度癱瘓者。 | 2026-11-25 | [Neuralink](https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/) | 醫療科技 |
+| <a id="ref-69"></a>69 | [PostgreSQL 19 Released!](https://www.google.com/search?q=PostgreSQL+19+Released) | PostgreSQL 19 釋出，REPACK CONCURRENTLY 不阻擋讀寫、JIT 改為預設停用。 | 2026-11-19 | [PostgreSQL](https://www.postgresql.org/about/news/postgresql-19-released-3449/) | 軟體工程 |
+| <a id="ref-70"></a>70 | [Lean verification of the Riemann Hypothesis](https://www.google.com/search?q=Lean+verification+of+the+Riemann+Hypothesis+Lean+FRO+Mathlib) | Lean FRO 與 Mathlib Initiative 聯合聲明，確認 1,700 萬行的黎曼猜想 Lean 證明正確。 | 2026-11-21 | [Lean community blog](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) | 其他領域科技應用突破 |
 
 
 <a id="notes"></a>
 ## 報告說明
 
-本期報告的時間範圍為 2026-11-14 至 2026-11-28（今天起往前 15 天，含首尾）。來源優先序為官方公告與一手技術部落格 > 權威科技媒體 > 台灣主流媒體 > 二手轉載；中國來源與社群平台內容優先以高權重來源替換，無可替換者刪除。第一輪蒐集候選來源 135 筆，採用 60 筆、淘汰 75 筆；第二輪查核重抓 60 筆原頁逐句稽核，並補入 8 筆正式來源（ref-61 至 ref-68），正式參考資料共 68 筆，筆數以 `source.md` 的條目數為準。正式來源逐筆以原頁核對標題、發布日期、來源網站名稱與報告引用的數字；原頁無法取得或日期無法確認者淘汰。
+本期報告的時間範圍為 2026-11-14 至 2026-11-28（今天起往前 15 天，含首尾）。來源優先序為官方公告與一手技術部落格 > 權威科技媒體 > 台灣主流媒體 > 二手轉載；中國來源與社群平台內容優先以高權重來源替換，無可替換者刪除。第一輪蒐集候選來源 135 筆，採用 60 筆、淘汰 75 筆；第二輪查核重抓 60 筆原頁逐句稽核，並補入 8 筆正式來源（ref-61 至 ref-68）；第三輪查核重抓 68 筆原頁逐句稽核，再補入 2 筆（ref-69、ref-70），正式參考資料共 70 筆，筆數以 `source.md` 的條目數為準。正式來源逐筆以原頁核對標題、發布日期、來源網站名稱與報告引用的數字；原頁無法取得或日期無法確認者淘汰。
 
 本期距上一期（2026-11-07）21 天，中間兩週未出刊，窗期 2026-11-14 至 2026-11-28 與上一期的窗期（2026-10-24 至 2026-11-07）沒有重疊。篩選前仍比對了 2026-11-07 與 2026-10-31 兩期的 `references.md`，候選網址與前兩期正式來源沒有重複。同一訴訟或同一公司的後續事件照常收：例如 FTC 對 Live Nation 的動議刪除抗辯（上一期收的是要求陪審審判）、Suno 的法院裁定與修正訴狀（上一期收的是撤案動議）。
 
 <a id="limitations"></a>
 ### 資料限制與判讀提醒
 
-- **非一手來源的使用。** 1Password 與新加坡 CSA 的 Apache 警告以 iThome 為來源 [[14. iThome]](#ref-14) [[23. iThome]](#ref-23)，iThome 連向的 1Password 官方公告、CSA 與 Apache 的原始公告皆未另行取得；Microsoft 365 大當機以 The Register 轉述 Microsoft 的初步事後報告為準，Microsoft 原始報告未取得，最終事後報告原預定 11 月 20 日提出，本期未納入 [[22. The Register]](#ref-22)；Optimizely 事件以 CSO Online 為來源 [[13. CSO Online]](#ref-13)；Waymo 高速公路暫停與 Tesla Cybercab 預購為 TechCrunch 轉述 DMV、Waymo、Tesla 人員與科技評論者 Marques Brownlee 的說法，Tesla 官方貼文與預購頁、Waymo 官方部落格本期未核對 [[37. TechCrunch]](#ref-37) [[39. TechCrunch]](#ref-39)；TIDAL 的政策以 Digital Music News 為來源，TIDAL 原始公告未取得（tidal.com 對抓取回 403） [[51. Digital Music News]](#ref-51)；Spotify 報導原頁連向 Spotify 支援頁、Suno Bridge 原頁連向 Suno 公告，兩者本期皆未另行取得，皆以 Digital Music News 為準 [[52. Digital Music News]](#ref-52) [[55. Digital Music News]](#ref-55)；中央社來源皆為通訊社報導或綜合外電 [[5. 中央社]](#ref-5) [[59. 中央社]](#ref-59)；營建四則為 Construction Dive 與 ITmedia BUILT 對企業公告的報導 [[42. Construction Dive]](#ref-42) [[43. ITmedia BUILT]](#ref-43) [[44. ITmedia BUILT]](#ref-44) [[45. Construction Dive]](#ref-45)。
+- **非一手來源的使用。** 1Password 與新加坡 CSA 的 Apache 警告以 iThome 為來源 [[14. iThome]](#ref-14) [[23. iThome]](#ref-23)，iThome 原頁連向 1Password 官方公告與 CSA 警告頁，Apache 2.4.71 的修補說明則連向 iThome 另一則報導；1Password、CSA 與 Apache 的原始公告本期皆未另行取得；Microsoft 365 大當機以 The Register 轉述 Microsoft 的初步事後報告為準，原頁以連結指向 Microsoft 發布初步報告的 X 貼文，本期未另行取得，最終事後報告原預定 11 月 20 日提出，本期未納入 [[22. The Register]](#ref-22)；Optimizely 事件以 CSO Online 為來源，原頁連向 Helme 的報告與 Optimizely 狀態頁，本期未另行取得 [[13. CSO Online]](#ref-13)；Waymo 高速公路暫停與 Tesla Cybercab 預購為 TechCrunch 轉述 DMV、Waymo、Tesla 人員與科技評論者 Marques Brownlee 的說法，Tesla 官方貼文與預購頁、Waymo 官方部落格本期未核對 [[37. TechCrunch]](#ref-37) [[39. TechCrunch]](#ref-39)；TIDAL 的政策以 Digital Music News 為來源，TIDAL 原始公告未取得（tidal.com 對抓取回 403） [[51. Digital Music News]](#ref-51)；Spotify 報導原頁連向 Spotify 支援頁、Suno Bridge 原頁連向 Suno 公告，兩者本期皆未另行取得，皆以 Digital Music News 為準 [[52. Digital Music News]](#ref-52) [[55. Digital Music News]](#ref-55)；中央社來源皆為通訊社報導或綜合外電 [[5. 中央社]](#ref-5) [[59. 中央社]](#ref-59)；營建四則為 Construction Dive 與 ITmedia BUILT 對企業公告的報導 [[42. Construction Dive]](#ref-42) [[43. ITmedia BUILT]](#ref-43) [[44. ITmedia BUILT]](#ref-44) [[45. Construction Dive]](#ref-45)。
 - **供應商自評數字未經第三方驗證。** GPT-6.2 頁面引述的評測比較（GDPval v2 為 OpenAI 內部評測）[[2. OpenAI]](#ref-2)、Gemini 4 Neon 頁面引述的基準與第三方排名 [[3. Google Blog]](#ref-3)、Claude Ship 與 Messages API 遷移的數字 [[6. Claude]](#ref-6) [[7. Anthropic]](#ref-7)、VS Code 的 30% [[8. Visual Studio Code]](#ref-8)、Rust 平行前端的基準 [[10. Rust Blog]](#ref-10)、NVIDIA Rubin HPC 與供應鏈的說法 [[16. NVIDIA Blog]](#ref-16) [[17. NVIDIA Newsroom]](#ref-17)、Intel D270 的基準 [[19. Intel Newsroom]](#ref-19)、DBS 報告的 88% [[29. Circle]](#ref-29)、大林慈濟與 skyACE 的功能說明 [[35. 中央社]](#ref-35) [[44. ITmedia BUILT]](#ref-44)，皆屬公司或機構自行揭露，本報告照原文引用並標明出處。Live Nation 案的指控與 Suno 案的主張為訴訟雙方說法，未經法院認定 [[46. Digital Music News]](#ref-46) [[53. Complete Music Update]](#ref-53)。
 - **稀疏分類的來源組成。** 房地產與室內外裝潢 5 筆中只有 1 筆來自台灣，且偏建案行銷，窗內找不到內政部或營建署的技術類新稿 [[41. 聯合新聞網]](#ref-41)；現場表演藝術 5 筆中 4 筆來自 Digital Music News，偏訴訟與平台事故；影視音樂 5 筆中 4 筆為音樂與 AI，影視端窗內缺少高權重技術來源，只收到中央社的換臉事件 [[54. 中央社]](#ref-54)；醫療科技經約 15 輪補搜，NEJM 與 Lancet 官網對抓取回 403，窗內沒有可核對日期的項目可收。
-- **未來事件與已發生事件的區別。** Rubin HPC 預計 2028 年供貨 [[16. NVIDIA Blog]](#ref-16)；Claude Ship 與 GitHub 議題狀態仍是測試版或公開預覽 [[6. Claude]](#ref-6) [[9. GitHub Changelog]](#ref-9)；VS Code 的 Local harness 預定 2027 年 2 月移除 [[8. Visual Studio Code]](#ref-8)；OpenSSL 含修正的正式版預定 12 月 1 日發布 [[25. OpenSSL]](#ref-25)；虛擬資產服務法預計明年第 1 季施行 [[30. 中央社]](#ref-30)；Agentic Ready 更多參與者預期 2027 年加入 [[28. Visa]](#ref-28)；Tesla Cybercab 的預估交車日為 2026 年 12 月，全國開放取決於監管核准 [[39. TechCrunch]](#ref-39)；P!nk 的場次在 2027 至 2028 年 [[48. Digital Music News]](#ref-48)；蔡依林的開賣日為 12 月 14 日 [[50. TVBS 新聞網]](#ref-50)；TIDAL 的禁令 12 月 9 日生效 [[51. Digital Music News]](#ref-51)；歐盟《量子法》為提案 [[58. 歐盟執委會]](#ref-58)；FS-8B 預計 12 月 28 日起運赴美、明年 2 月升空 [[60. 中央社]](#ref-60)；FCC 授權的部署時程到 2038 年 [[59. 中央社]](#ref-59)。
-- **第二輪補入來源的限制。** 加州起訴 OpenAI 以 NPR 報導（KUOW 刊出）為來源，加州檢察長新聞稿與訴狀未取得，「80 次」為州方的指控 [[61. KUOW]](#ref-61)；Microsoft Agent Framework 事件以資安廠商 Aikido 的揭露為來源，本期未找到 Microsoft 的公告 [[63. Aikido Security]](#ref-63)；CrowdStrike 併購案取自 Zscaler 向 SEC 申報的 8-K 附件（雙方聯合新聞稿），交易尚待股東與主管機關核准 [[64. U.S. SEC]](#ref-64)；BIS 新聞稿未列算力門檻、適用國家與施行日，規則全文本期未讀 [[66. U.S. BIS]](#ref-66)；央行新聞稿未列門檻金額與繳存比率，草案附件本期未讀 [[67. 中央銀行]](#ref-67)；Neuralink 的核准為公司自行宣布，頁面未附 FDA 文件，樞紐研究核准不等於上市許可 [[68. Neuralink]](#ref-68)。Hex.pm、SEC 附件、NVIDIA Newsroom 與央行頁面沒有 JSON-LD datePublished，日期取頁面日期列或新聞稿電頭 [[62. Hex.pm]](#ref-62) [[65. NVIDIA Newsroom]](#ref-65)。
-- **日期判定的特例。** FAA 說明頁發布於 11 月 15 日，事件本身在 11 月 13 日，取說明頁日期 [[36. U.S. FAA]](#ref-36)；大成建設的發表日為 11 月 13 日，ITmedia BUILT 報導頁為 11 月 16 日，取報導頁日期 [[43. ITmedia BUILT]](#ref-43)；VS Code 1.148 頁面的 JSON-LD 日期為 2021 年的模板值，改取頁面的 Release date [[8. Visual Studio Code]](#ref-8)；Gemini 4 Neon 頁面另有 Last updated 11 月 23 日，取 JSON-LD 發布日 [[3. Google Blog]](#ref-3)；OpenAI 頁面沒有 JSON-LD，取頁面內嵌的 publicationDateText [[2. OpenAI]](#ref-2)；Waymo 公告頁首的 11 月 25 日為更新，取 JSON-LD datePublished 與頁面日期列的 11 月 22 日 [[38. Waymo]](#ref-38)；TOP500 與 Rust Blog 沒有 JSON-LD，取頁面日期列 [[18. TOP500]](#ref-18) [[10. Rust Blog]](#ref-10)；ESA 兩頁沒有 JSON-LD datePublished，日期取頁面標示的 publication date（Hera 與 Ars Technica 同日報導交叉）[[56. ESA]](#ref-56) [[57. ESA]](#ref-57)；Visa 頁面 datePublished 為 11 月 18 日，Business Wire 日期行為 11 月 17 日，取前者 [[28. Visa]](#ref-28)；iThome 各則取頁面的發表日期，事件日多早於報導日，例如 CSA 警告為 11 月 17 日、報導為 11 月 23 日 [[23. iThome]](#ref-23)；Digital Music News 的 ref-48 與 ref-52，網址與頁面署名日期比 JSON-LD datePublished 早一天，沿用本專案慣例取 datePublished，兩種讀法都在窗內 [[48. Digital Music News]](#ref-48) [[52. Digital Music News]](#ref-52)。
+- **未來事件與已發生事件的區別。** Rubin HPC 預計 2028 年供貨 [[16. NVIDIA Blog]](#ref-16)；Claude Ship 與 GitHub 議題狀態仍是測試版或公開預覽 [[6. Claude]](#ref-6) [[9. GitHub Changelog]](#ref-9)；VS Code 的 Local harness 預定 2027 年 2 月移除 [[8. Visual Studio Code]](#ref-8)；OpenSSL 含修正的正式版預定 12 月 1 日發布 [[25. OpenSSL]](#ref-25)；虛擬資產服務法預計明年第 1 季施行 [[30. 中央社]](#ref-30)；Agentic Ready 更多參與者預期 2027 年加入 [[28. Visa]](#ref-28)；Tesla Cybercab 的預估交車日為 2026 年 12 月，全國開放取決於監管核准 [[39. TechCrunch]](#ref-39)；P!nk 的場次在 2027 至 2028 年 [[48. Digital Music News]](#ref-48)；蔡依林的全面開賣日為 12 月 14 日 [[50. TVBS 新聞網]](#ref-50)；TIDAL 的禁令 12 月 9 日生效 [[51. Digital Music News]](#ref-51)；歐盟《量子法》為提案 [[58. 歐盟執委會]](#ref-58)；FS-8B 預計 12 月 28 日起運赴美、明年 2 月升空 [[60. 中央社]](#ref-60)；FCC 授權列出的里程碑排到 2038 年（完成 50%） [[59. 中央社]](#ref-59)。
+- **第二輪補入來源的限制。** 加州起訴 OpenAI 以 NPR 報導（KUOW 刊出）為來源，原頁連向加州檢察長新聞稿，但該站在查核環境無法解析，新聞稿與訴狀皆未取得，「80 次」為州方的指控 [[61. KUOW]](#ref-61)；Microsoft Agent Framework 事件以資安廠商 Aikido 的揭露為來源，本期未找到 Microsoft 的公告 [[63. Aikido Security]](#ref-63)；CrowdStrike 併購案取自 Zscaler 向 SEC 申報的 8-K 附件（雙方聯合新聞稿），交易尚待股東與主管機關核准 [[64. U.S. SEC]](#ref-64)；BIS 新聞稿未列算力門檻、適用國家與施行日，規則全文本期未讀 [[66. U.S. BIS]](#ref-66)；央行新聞稿未列門檻金額與繳存比率，草案附件本期未讀 [[67. 中央銀行]](#ref-67)；Neuralink 的核准為公司自行宣布，頁面未附 FDA 文件，樞紐研究核准不等於上市許可 [[68. Neuralink]](#ref-68)。Hex.pm、SEC 附件、NVIDIA Newsroom 與央行頁面沒有 JSON-LD datePublished，日期取頁面日期列或新聞稿電頭 [[62. Hex.pm]](#ref-62) [[65. NVIDIA Newsroom]](#ref-65)。
+- **第三輪補入來源的限制。** PostgreSQL 19 的效能數字為官方公告自述的測試結果 [[69. PostgreSQL]](#ref-69)；黎曼猜想以 Lean FRO 與 Mathlib Initiative 的聯合聲明為來源，聲明確認的是 Lean 形式化證明，Alpöge 與 Claude 合作等說法只見於媒體報導，本期未採用 [[70. Lean community blog]](#ref-70)。
+- **日期判定的特例。** ARMORY CASTLE 一文的頁面日期列為 11 月 20 日，JSON-LD datePublished 為 11 月 19 日，取後者 [[12. Google Cloud Blog]](#ref-12)；FAA 說明頁發布於 11 月 15 日，事件本身在 11 月 13 日，取說明頁日期 [[36. U.S. FAA]](#ref-36)；大成建設的發表日為 11 月 13 日，ITmedia BUILT 報導頁為 11 月 16 日，取報導頁日期 [[43. ITmedia BUILT]](#ref-43)；VS Code 1.148 頁面的 JSON-LD 日期為 2021 年的模板值，改取頁面的 Release date [[8. Visual Studio Code]](#ref-8)；Gemini 4 Neon 頁面另有 Last updated 11 月 23 日，取 JSON-LD 發布日 [[3. Google Blog]](#ref-3)；OpenAI 頁面沒有 JSON-LD，取頁面內嵌的 publicationDateText [[2. OpenAI]](#ref-2)；Waymo 公告頁首的 11 月 25 日為更新，取 JSON-LD datePublished 與頁面日期列的 11 月 22 日 [[38. Waymo]](#ref-38)；TOP500 與 Rust Blog 沒有 JSON-LD，取頁面日期列 [[18. TOP500]](#ref-18) [[10. Rust Blog]](#ref-10)；ESA 兩頁沒有 JSON-LD datePublished，日期取頁面標示的 publication date（Hera 與 Ars Technica 同日報導交叉）[[56. ESA]](#ref-56) [[57. ESA]](#ref-57)；Visa 頁面 datePublished 為 11 月 18 日，Business Wire 日期行為 11 月 17 日，取前者 [[28. Visa]](#ref-28)；iThome 各則取頁面的發表日期，事件日多早於報導日，例如 CSA 警告為 11 月 17 日、報導為 11 月 23 日 [[23. iThome]](#ref-23)；Digital Music News 的 ref-48 與 ref-52，網址與頁面署名日期比 JSON-LD datePublished 早一天，沿用本專案慣例取 datePublished，兩種讀法都在窗內 [[48. Digital Music News]](#ref-48) [[52. Digital Music News]](#ref-52)。
 - **原頁未提供的資訊一律不補。** Rubin HPC 的記憶體規格、功耗與售價頁面皆未提及 [[16. NVIDIA Blog]](#ref-16)；CSA 未說明受害對象、攻擊規模與 PoC 細節 [[23. iThome]](#ref-23)；Live Nation 的信函未說明發現日與外洩方式，報導副標把 53 天寫成事件到通知的間隔，內文則指通知信日期（10 月 2 日）到州申報日（11 月 24 日），本報告採內文定義 [[49. Digital Music News]](#ref-49)；Spotify 報導副標的「並非所有人都能用」，指的是須本人核准才上架的進階設定只開放部分藝人，一般版已向所有藝人推出 [[55. Digital Music News]](#ref-55)；屈中恆換臉事件的影片來源與製作者，原頁未提供查證 [[54. 中央社]](#ref-54)；Cybercab 的車價與月費為 TechCrunch 的敘述，德州接車與地理圍欄為 Brownlee 貼文經 TechCrunch 轉述，皆未以 Tesla 官方頁面核對 [[39. TechCrunch]](#ref-39)。以上皆不以其他報導的數字替代原頁內容。
 
 <a id="disclaimer"></a>

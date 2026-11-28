@@ -3,7 +3,7 @@
 - 任務：weekly-tech-report-029
 - 報告日期：2026-11-28
 - 時間範圍：2026-11-14 至 2026-11-28
-- 使用工具：Claude Code（Sonnet 5.5）擔任主編，負責收斂、撰稿與裁決；四組蒐集代理（general-purpose，sonnet）平行蒐集；第二輪查核由 Claude Code（Fable 5.2）主編，三組 `tech-auditor`（fable）逐句稽核、一組 `tech-collector`（sonnet）補搜缺漏
+- 使用工具：Claude Code（Sonnet 5.5）擔任主編，負責收斂、撰稿與裁決；四組蒐集代理（general-purpose，sonnet）平行蒐集；第二輪查核由 Claude Code（Fable 5.2）主編，三組 `tech-auditor`（fable）逐句稽核、一組 `tech-collector`（sonnet）補搜缺漏；第三輪查核由 Claude Code（Opus 5.5）主編，同樣以三組 `tech-auditor`（fable）逐句稽核、一組 `tech-collector`（sonnet）補搜
 
 ## 知識庫查閱
 
@@ -73,3 +73,13 @@
 - **補搜未採用**：數發部記者會（iThome news/180535）首見報導在 11 月 11 至 12 日，窗外；Uber 司機證件外洩的 TechCrunch 報導自述首發於 11 月 13 日，窗外；OpenAI 反訴 Apple 只有 Engadget 轉述 FT，無其他佐證；路透「考慮要求揭露中國 AI 模型使用」只取得轉載頁且為匿名消息；國科會委員會議（iThome news/180547）權重不高於同分類現有選材；鉅亨網的台灣穩定幣細則報導是上期已引用的金管會 11 月 3 日預告。這幾則未另建淘汰條目。
 - **新增來源的限制**：加州檢察長新聞稿在查核環境無法解析，以 NPR 報導為準；BIS 與央行新聞稿都沒有門檻數字，規則全文與草案附件未讀，報告不寫數字；Neuralink 的核准為公司自行宣布。皆已寫入資料限制段。
 - **結果**：正式 68、淘汰 75、12 分類、ref-1 至 ref-68 一致。
+
+## 第三輪查核（`audit-tech-weekly-report` skill）
+
+- **原頁與元資料**：以 `scripts/audit-weekly-tech-report-sources.sh` 重抓 ref-1 至 ref-68。ref-19（Intel）與 ref-64（SEC）帶瀏覽器 UA 回 403，分別改用 curl 預設 UA 與宣告式 UA 取得 200；ref-25 另以 curl 補抓；ref-43、44 以 cp932 解碼。ref-1 至 60 與第二輪副本比對，差異只有側欄與瀏覽數；ref-61 至 68 逐筆核對 H1 與日期，ref-62 的日期取頁面日期列「24 Nov 2026」。標題、日期、媒體名稱與數字零差異。
+- **三組逐句稽核**：三組 `tech-auditor`（fable）分 ref-1 至 23、24 至 46、47 至 68，回報 25 處確定問題與 32 項待判斷；主編逐條 grep 原頁後寫成 53 條斷言式替換。類型：否定式主張（ref-22、23、24、61 寫一手頁面未取得，原頁其實有連結）、歸因（ref-13「團隊指出」應為報告、ref-41 的建案內容是報導敘述與未具名市調、ref-61 的「高於公開揭露」是州方說法、ref-63 的有效憑證是 Aikido 研判）、語意精度（ref-2 的 20% 是 token 單價、ref-26 的「已遭利用」與「已可被利用」、ref-62 的未經身分驗證、ref-64 的收盤價主體與綜效數字、ref-66 的「超級智慧」晶片）、狀態與時態（ref-23 趨勢段掉了「據報」、ref-51 禁令 12 月 9 日起生效）、原頁沒有的定性（ref-61 的沙箱隔離、ref-64 交割前路線不變、ref-65 放在出口管制下的因果暗示）、標題撇號（ref-45）。
+- **採納的待判斷項**：四個趨勢標題（AI、Azure 代理維運、軟體工程的代理流程、載板與封裝）改為來源撐得住的說法；ref-4 改為 PostgreSQL 相容、ref-11 補上影響面較窄的 workaround、ref-12 列入日期特例、ref-13 補 Helme 尚無法驗證修補與原頁連結、ref-24 已知攻擊樣態、ref-25 Premium 限定的範圍、ref-27「認為可以」、ref-39 交車日的歸屬、ref-46「指出」、ref-50 全面開賣日、ref-51 數據出處、ref-55 報導刊於 TIDAL 禁令前、ref-58 FAQ 未讀、ref-59 的 2038 年是完成 50% 的期限。
+- **未採納**：ref-3「主打」、ref-5「聖克拉拉」、ref-17「將擴大」、ref-22 標題的「根因」、ref-29「提供」、ref-41 的媒體名、ref-42 的公告日、ref-49 補述，屬寫法取捨，維持原文。
+- **12 類缺漏補搜**：`tech-collector` 盤點 iThome、中央社、TechCrunch 列表與 40 多個 RSS，正式建議 8 筆。採用 2 筆：PostgreSQL 19 釋出（ref-69，官方公告）、Lean FRO 與 Mathlib Initiative 確認黎曼猜想 Lean 證明（ref-70）。未採用：Kubernetes v1.38 只是預告；RETN 光網路設備缺貨的數字全為業者自述；義大利核准 Tesla 輔助駕駛只有 Electrek 轉述；MIT 超音波貼片、Google 量子脈絡性論文與 Shortical 微短劇的權重不高於同分類現有選材。這幾則未另建淘汰條目。補入後另行獨立回原頁複核，兩筆的標題、日期、摘要數字與 `grep 核對` 詞均一致。
+- **腳本相容**：第三輪改寫了第一輪 5 條、第二輪 1 條替換的新字串與第二輪插入的 ref-61 至 68 段落；兩支舊腳本補上 `SUPERSEDED` 標記，第二輪腳本的插入與參考表追加也先比對標記，避免重插。
+- **結果**：正式 70、淘汰 75、12 分類、ref-1 至 ref-70 一致。
