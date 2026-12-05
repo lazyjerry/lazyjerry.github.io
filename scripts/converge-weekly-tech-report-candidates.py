@@ -84,6 +84,8 @@ def main():
                 field, value = ("摘要", parts[1]) if len(parts) == 2 else (parts[1], parts[2])
                 if url in by_url:
                     by_url[url]["fields"][field] = value.strip()
+                    if field not in by_url[url]["order"]:
+                        by_url[url]["order"].append(field)
 
     errors = []
     formal_out = []
