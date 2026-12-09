@@ -43,3 +43,12 @@ _ignore/*
 # 科技週記排程腳本只留在本機，不進版控
 scripts/weekly-auto.sh
 scripts/test-weekly-auto.sh
+
+# 工作區、工具與過程檔只留在本機，不進版控
+docs/
+scripts/
+social-post/
+weekly_report.py
+pre_weekly_report.py
+Tech/*/note.md
+Tech/*/task_plan.md
