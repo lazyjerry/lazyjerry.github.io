@@ -40,3 +40,6 @@ _ignore/*
 .opencode/commands
 .opencode/skills
 .opencode/agents
+# 科技週記排程腳本只留在本機，不進版控
+scripts/weekly-auto.sh
+scripts/test-weekly-auto.sh
