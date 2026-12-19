@@ -32,7 +32,7 @@
 
 - **最新內容**：[`weekly-report/`](./weekly-report/)
 - **線上瀏覽（GitHub Pages）**：[https://lazyjerry.github.io/weekly-report/](https://lazyjerry.github.io/weekly-report/)
-- 歷史資料與原始整理檔案，依日期存放於 [`tech/`](./tech/) 目錄下。
+- 歷史資料與原始整理檔案，依日期存放於 [`Tech/`](./Tech/) 目錄下。
 
 ## 專題報告總覽
 
@@ -45,10 +45,9 @@
 
 ## 主要內容位置
 
-- **最新週記內容**：[weekly-report/index.md](/weekly-report/index.md)
-- **週記歷史資料**：[tech/](./tech/)
+- **最新週記內容**：[weekly-report/](./weekly-report/)
+- **週記歷史資料**：[Tech/](./Tech/)
 - **專題列表首頁**：[topic/index.html](./topic/index.html)
 - **各專題資料夾**：位於 [topic/](./topic/) 底下各子目錄
-- **社群貼文素材**：[social-post/](./social-post/)
 
 其餘原始檔案與歷史存檔，可至 [GitHub 儲存庫](https://github.com/lazyjerry/lazyjerry.github.io/) 查看。
